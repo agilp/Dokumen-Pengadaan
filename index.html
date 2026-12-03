@@ -1785,19 +1785,27 @@ ${ttd2(p,80)}
 </div></div>`;
   return pg1+pg2}
 V.spklamp=()=>{const p=pkg(cur);return docView('Lampiran SPK','Lampiran SPK',spkLampDoc(p),kpmiss(p),'flat')};
+/* Rincian item kontrak: hasil nego bila ada, kalau tidak penawaran pemenang */
+function kItems(p){const T=p.twItems||{};let a=T.neg;if(!(a&&a.some(x=>x.t==='i'))){const R=rank(p);a=R.length?T[R[0].n]:null}return a&&a.some(x=>x.t==='i')?a:null}
+const f2n=v=>Number(v).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}),f2d=v=>v>0?f2n(v):'-';
 function spkLampDoc(p){
   const d=rowOf(p,'Lampiran SPK'),spk=spkNilai(p),c='border:1px solid #000;padding:4px 6px';
-  const blank=Array.from({length:8},()=>`<tr>${('<td style="'+c+';height:24px"></td>').repeat(8)}</tr>`).join('');
-  return `<div class="pg nf aw"><div style="padding:10px 0;line-height:1.45">${kopTop(100,280)}<div style="clear:both"></div>
+  const KI=kItems(p),ST=KI?KI.find(x=>x.t==='t'):null;let su=0,sb=0,tu=0,tb=0,L=null,nI=0;
+  const R=v=>`<td style="${c};text-align:right;white-space:nowrap">${v}</td>`,cl=()=>{if(!L||!nI){L=null;return}const t='Jumlah '+esc(L.l||'')+' '+esc(L.uraian||'');out+=`<tr><td colspan="6" style="${c};text-align:right"><b>${t}</b></td>${R('<b>'+f2d(su)+'</b>')}${R('<b>'+f2d(sb)+'</b>')}</tr>`;tu+=su;tb+=sb;su=sb=0;nI=0;L=null};let out='';
+  if(KI){KI.forEach(x=>{if(x.t==='h'){cl();L=x;out+=`<tr><td style="${c};text-align:center"><b>${esc(x.l||'')}</b></td><td style="${c}"></td><td style="${c}"></td><td style="${c}"><b>${esc(x.uraian||'')}</b></td>${('<td style="'+c+'"></td>').repeat(4)}</tr>`;return}if(x.t!=='i')return;
+    nI++;const v=Number(x.vol)||0,hu=Number(x.hu)||0,hb=Number(x.hb)||0;su+=v*hu;sb+=v*hb;out+=`<tr><td style="${c};text-align:center">${esc(String(x.no||''))}</td>${R(v?f2n(v):'')}<td style="${c};text-align:center">${esc(x.sat||'')}</td><td style="${c}">${esc(x.uraian||'')}</td>${R(f2d(hu))}${R(f2d(hb))}${R(f2d(v*hu))}${R(f2d(v*hb))}</tr>`});cl()}
+  const sub=ST&&ST.s?ST.s:KI?[tu,tb]:null,bul=ST&&ST.r?ST.r:sub?sub.map(Math.round):null;
+  const blank=KI?out+`<tr><td colspan="6" style="${c};text-align:right"><b>JUMLAH SUB TOTAL</b></td>${R('<b>'+f2d(sub[0])+'</b>')}${R('<b>'+f2d(sub[1])+'</b>')}</tr>`:Array.from({length:8},()=>`<tr>${('<td style="'+c+';height:24px"></td>').repeat(8)}</tr>`).join('');
+  return `<div class="pg nf aw"${KI?' style="height:auto!important;min-height:297mm!important;overflow:visible!important"':''} ><div style="padding:10px 0;line-height:1.45">${kopTop(100,280)}<div style="clear:both"></div>
 <p style="text-align:center;margin:0"><b>LAMPIRAN SURAT PERINTAH KERJA (SPK)</b></p>
 <p style="text-align:center;margin:0 0 14px">Nomor : ${esc(d.no)}</p>
 <p style="margin:0">PEKERJAAN : <b>${esc(nmK(p))}</b></p><p style="margin:0 0 10px">LOKASI&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: DAOP 2 BANDUNG</p>
-<table style="width:100%;border-collapse:collapse;font-size:13px">
+<table style="width:100%;border-collapse:collapse;font-size:${KI?'10px':'13px'}">
 <tr><td rowspan="2" style="${c};text-align:center;width:40px"><b>NO</b></td><td rowspan="2" style="${c};text-align:center;width:50px"><b>VOL</b></td><td rowspan="2" style="${c};text-align:center;width:50px"><b>SAT</b></td><td rowspan="2" style="${c};text-align:center"><b>ITEM PEKERJAAN</b></td><td colspan="2" style="${c};text-align:center"><b>Harga Satuan (Rp)</b></td><td colspan="2" style="${c};text-align:center"><b>Jumlah Harga (Rp)</b></td></tr>
 <tr>${['Upah','Bahan','Upah','Bahan'].map(x=>`<td style="${c};text-align:center;width:90px"><b>${x}</b></td>`).join('')}</tr>
 ${blank}
-<tr><td colspan="4" style="${c};text-align:right"><b>JUMLAH SUB TOTAL (PEMBULATAN)</b></td><td colspan="2" style="${c}"></td><td style="${c};text-align:center">-</td><td style="${c};text-align:center">-</td></tr>
-<tr><td colspan="4" style="${c};text-align:right"><b>JUMLAH TOTAL (SEBELUM PPN)</b></td><td colspan="4" style="${c};text-align:right"><b>${spk?spk.toLocaleString('id-ID'):'-'}</b></td></tr>
+<tr><td colspan="${KI?6:4}" style="${c};text-align:right"><b>JUMLAH SUB TOTAL (PEMBULATAN)</b></td>${KI?'':`<td colspan="2" style="${c}"></td>`}${bul?R('<b>'+f2d(bul[0])+'</b>')+R('<b>'+f2d(bul[1])+'</b>'):`<td style="${c};text-align:center">-</td><td style="${c};text-align:center">-</td>`}</tr>
+<tr><td colspan="4" style="${c};text-align:right"><b>JUMLAH TOTAL (SEBELUM PPN)</b></td><td colspan="4" style="${c};text-align:right"><b>${spk?(KI?f2n(spk):spk.toLocaleString('id-ID')):'-'}</b></td></tr>
 <tr><td colspan="8" style="${c}">Terbilang : <i>${spk?esc(Terb(spk))+' Rupiah':''}</i></td></tr></table>
 <div style="margin-top:20px">${ttd2(p,80)}</div>
 </div></div>`}
@@ -1864,12 +1872,13 @@ function bappDoc(p){
 V.bapplamp=()=>{const p=pkg(cur);return docView('Lampiran BA Pengujian','Lampiran BA Pengujian',bappLampDoc(p),[],'flat')};
 function bappLampDoc(p){
   const d=rowOf(p,'Lampiran BA Pengujian'),t=d.tgl,c='border:1px solid #000;padding:4px 6px;text-align:center',th=x=>`<td style="${c}"><b>${x}</b></td>`;
-  const blank=Array.from({length:8},()=>`<tr>${('<td style="'+c+';height:24px"></td>').repeat(9)}</tr>`).join('');
-  return `<div class="pg lp nf"><div style="padding:6px 12px;line-height:1.45;font-size:13px">
+  const KI=kItems(p),cl=c.replace('padding:4px 6px','padding:1px 4px')+';line-height:1.2';
+  const blank=KI?KI.filter(x=>x.t==='h'||x.t==='i').map(x=>x.t==='h'?`<tr><td style="${cl}"><b>${esc(x.l||'')}</b></td><td style="${cl};text-align:left"><b>${esc(x.uraian||'')}</b></td>${('<td style="'+cl+'"></td>').repeat(7)}</tr>`:`<tr><td style="${cl}">${esc(String(x.no||''))}</td><td style="${cl};text-align:left">${esc(x.uraian||'')}</td><td style="${cl}">${f2n(Number(x.vol)||0)}</td><td style="${cl}">${esc(x.sat||'')}</td><td style="${cl}">${f2n(Number(x.vol)||0)}</td><td style="${cl}">${esc(x.sat||'')}</td><td style="${cl}">-</td><td style="${cl}">${esc(x.sat||'')}</td><td style="${cl}"></td></tr>`).join(''):Array.from({length:8},()=>`<tr>${('<td style="'+c+';height:24px"></td>').repeat(9)}</tr>`).join('');
+  return `<div class="pg lp nf"${KI?' style="height:auto!important;min-height:297mm!important;overflow:visible!important"':''}><div style="padding:6px 12px;line-height:1.45;font-size:13px">
 <div style="border:1px solid #000;padding:0 0 6px"><div style="text-align:center;padding:4px;border-bottom:1px solid #000"><b>PT. KERETA API INDONESIA (PERSERO)</b></div><div style="text-align:center;padding:5px;border-bottom:1px solid #000"><b>LAMPIRAN BERITA ACARA PENGUJIAN BARANG/JASA</b></div>
 <div style="padding:0 8px"><table style="margin-left:42%;margin-top:4px"><tr><td style="width:130px">Nomor Dokumen</td><td>: ${esc(d.no)}</td></tr><tr><td>Tanggal</td><td>: ${fmtL(t)}</td></tr></table>
 <p style="margin:8px 0">PEKERJAAN : <b>${esc(nmK(p))}</b></p>
-<table style="width:100%;border-collapse:collapse"><tr><td rowspan="2" style="${c};width:40px"><b>NO</b></td><td rowspan="2" style="${c}"><b>URAIAN PEKERJAAN</b></td><td colspan="2" style="${c}"><b>VOLUME KONTRAK</b></td><td colspan="2" style="${c}"><b>VOLUME REALISASI</b></td><td colspan="2" style="${c}"><b>VOLUME SISA</b></td><td rowspan="2" style="${c};width:110px"><b>KETERANGAN</b></td></tr>
+<table style="width:100%;border-collapse:collapse${KI?';font-size:9px':''}"><tr><td rowspan="2" style="${c};width:40px"><b>NO</b></td><td rowspan="2" style="${c}"><b>URAIAN PEKERJAAN</b></td><td colspan="2" style="${c}"><b>VOLUME KONTRAK</b></td><td colspan="2" style="${c}"><b>VOLUME REALISASI</b></td><td colspan="2" style="${c}"><b>VOLUME SISA</b></td><td rowspan="2" style="${c};width:110px"><b>KETERANGAN</b></td></tr>
 <tr>${['VOLUME','SATUAN','VOLUME','SATUAN','VOLUME','SATUAN'].map(th).join('')}</tr>${blank.replace(/(<td[^>]*><\/td>){9}/g,m=>m)}</table>
 <table style="width:100%;margin-top:10px"><tr><td style="width:150px;vertical-align:top">Kesimpulan Penguji :</td><td style="text-align:justify">Seluruh / sebagian*) barang / jasa yang diuji baik mutu / maupun jumlah barang telah / belum*) memenuhi persyaratan teknis sebagaimana yang ditetapkan di dalam Surat Perintah Kerja / Surat Perjanjian sebagaimana butir 1 huruf a.</td></tr></table>
 <p style="text-align:center;margin:8px 0 2px">Bandung, ${fmtL(t)}</p><p style="text-align:center;margin:0 0 2px"><b>Panitia Penguji Barang / Jasa</b></p>
