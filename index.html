@@ -902,7 +902,7 @@ async function readMitra(file){
     const sheets=wb.SheetNames.slice(0,6).map(n=>({name:n,rows:XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''})}));
     const imp=parseMitra(sheets);
     if(!imp.length)mitState={name:file.name,err:'Kolom Mitra tidak ditemukan. Pastikan baris judul memuat kolom PT (atau Nama PT) dan Direktur.'};
-    else{let add=0,upd=0;imp.forEach(o=>{const i=MIT.findIndex(x=>x.nama.toLowerCase()===o.nama.toLowerCase());if(i>=0){MIT[i]=o;upd++}else{MIT.push(o);add++}});mitState={name:file.name,add,upd}}
+    else{let add=0,upd=0;imp.forEach(o=>{const i=MIT.findIndex(x=>x.nama.toLowerCase()===o.nama.toLowerCase());if(i>=0){mitRename(MIT[i].nama,o.nama);MIT[i]=o;upd++}else{MIT.push(o);add++}});mitState={name:file.name,add,upd}}
   }catch(e){mitState={name:file.name,err:'File tidak dapat dibaca. Pastikan formatnya .xlsx, .xls, atau .csv.'}}
   mSel=null;render(true)}
 const RABVAL=id=>document.getElementById(id).value;
@@ -1395,7 +1395,7 @@ function rksDoc(p){
   const tgl=fmtL(d.tgl),dots='. . . . . . . . . . . . . . . . . .',jam=s=>s?esc(s):'. . . . . .';
   const dtl=s=>s?DAYS[d0(s).getUTCDay()]+', '+fmtL(d0(s)):dots;
   const nama=esc(p.nama),ppnW=terb(p.ppn)+' perseratus';
-  const peserta=[0,1,2].map(n=>{const nm=k.peserta[n],m=nm?MIT.find(x=>x.nama===nm):null;
+  const peserta=[0,1,2].map(n=>{const nm=k.peserta[n],m=nm?mitF(nm):null;
     return RK_I(0,(n+1)+'.','<b>'+(nm?esc(nm):'(belum dipilih)')+'</b>')+RK_KV('Alamat',m&&m.alamat?esc(m.alamat):'-')+RK_KV('E-mail',m&&m.email?esc(m.email):'-')}).join('');
   const row=(a,b)=>`<tr><td style="width:150px">${a}</td><td style="width:14px">:</td><td>${b}</td></tr>`;
   return `
@@ -1613,7 +1613,7 @@ V.daftar=()=>{const p=pkg(cur),k=rks(p),miss=[];if(!k.peserta.some(Boolean))miss
 function daftarDoc(p){
   const k=rks(p),g=gen(p),r=g.find(x=>x.dok.startsWith('Rencana Kerja dan Syarat')),u=g.find(x=>x.dok==='Surat Undangan Pemilihan Langsung');
   const hd=(a,b,c)=>`<tr><td style="width:120px">${a}</td><td style="width:14px">:</td><td>${esc(b)}</td><td style="text-align:right;width:150px">${fmtL(c)}</td></tr>`;
-  const row=n=>{const nm=k.peserta[n],m=nm?MIT.find(x=>x.nama===nm):null;
+  const row=n=>{const nm=k.peserta[n],m=nm?mitF(nm):null;
     const ln=(l,v)=>`<div>${l}</div><div>${v?esc(v):''}</div>`;
     const lbl=(l)=>`<div style="padding-top:3px">${l}&nbsp;&nbsp;&nbsp;:</div>`;
     const pen=`${lbl('Nama')}<div></div>${lbl('Alamat')}<div></div>${lbl('E-Mail')}<div></div>${lbl('No. Telephone')}`;
@@ -1656,7 +1656,7 @@ ${li('4.','Kami telah melaksanakan proses tersebut dengan pemahaman yang cukup t
 const rpx=v=>'Rp '+(Number(v)||0).toLocaleString('id-ID')+',-';
 const rank=p=>{const k=rks(p),tw=(k.tawar||[]).map(Number);return [0,1,2].filter(n=>tw[n]>0&&k.peserta[n]).sort((a,b)=>tw[a]-tw[b]).map(n=>({n,nama:k.peserta[n],tw:tw[n]}))};
 const lowNm=p=>{const r=rank(p);return r.length?r[0].nama:((p.mon&&p.mon.mitra)||'')};
-const dirOf=nm=>{const m=nm?MIT.find(x=>x.nama===nm):null;return m&&m.direktur?m.direktur:''};
+const dirOf=nm=>{const m=nm?mitF(nm):null;return m&&m.direktur?m.direktur:''};
 const hariL=t=>DAYS[t.getUTCDay()]+' tanggal '+Terb(t.getUTCDate())+' bulan '+BLNF[t.getUTCMonth()]+' Tahun '+Terb(t.getUTCFullYear());
 const kopLine=()=>`<div style="text-align:center;line-height:1.5">PT KERETA API INDONESIA (PERSERO)<br>KANTOR DAOP 2 BANDUNG<br>JALAN STASIUN SELATAN NO. 25<br>Telepon no (022) 4230150</div><div style="border-top:3px double #000;margin:12px 0 14px"></div>`;
 const sgn=(r,nm,ni,h=62)=>`<td style="text-align:center;vertical-align:bottom;border:0!important">${r}<div style="height:${h}px"></div><b><u>${esc(nm)}</u></b><br><b>NIPP. ${esc(ni)}</b></td>`;
@@ -1735,7 +1735,7 @@ const SKDIR='No.SK.M/KH.608/VI/43/SAP/KA-2023 Tanggal 22 Juli 2023';
 const HL=x=>`<span class="hl">${x}</span>`;
 const BB=(b,x)=>b?HL(x):x;
 const pihak1=(p,b)=>`${BB(b,esc(SIGN.mgr))}, dalam hal ini bertindak selaku Manager Bangunan, berdasarkan Surat Keputusan Direksi ${SKDIR}, dalam hal ini bertindak untuk dan atas nama PT Kereta Api Indonesia (Persero) berkedudukan di Daop 2 Bandung, dengan demikian sah dan memenuhi syarat bertindak untuk dan atas nama Perseroan tersebut di atas, selanjutnya disebut ${BB(b,'PIHAK PERTAMA')}.`;
-const pihak2=(p,b)=>{const nm=lowNm(p),m=nm?MIT.find(x=>x.nama===nm):null;return nm?`${BB(b,esc(dirOf(nm)))}, dalam hal ini bertindak selaku Direktur ${esc(nm)}, berkedudukan di ${esc((m&&m.alamat)||'')}, dengan demikian sah dan memenuhi syarat bertindak untuk dan atas nama perusahaan tersebut di atas, selanjutnya disebut ${BB(b,'PIHAK KEDUA')}.`:''};
+const pihak2=(p,b)=>{const nm=lowNm(p),m=nm?mitF(nm):null;return nm?`${BB(b,esc(dirOf(nm)))}, dalam hal ini bertindak selaku Direktur ${esc(nm)}, berkedudukan di ${esc((m&&m.alamat)||'')}, dengan demikian sah dan memenuhi syarat bertindak untuk dan atas nama perusahaan tersebut di atas, selanjutnya disebut ${BB(b,'PIHAK KEDUA')}.`:''};
 const ttd2=(p,h)=>{const nm=lowNm(p);return `<table style="width:100%"><tr><td style="text-align:center;vertical-align:bottom;border:0!important;width:50%"><b>PIHAK KEDUA,</b><br>${esc(nm)}<div style="height:${h}px"></div><b><u>${esc(dirOf(nm))||'&nbsp;'}</u></b><br>Direktur</td><td style="text-align:center;vertical-align:bottom;border:0!important"><b>PIHAK PERTAMA,</b><br>a.n. PT KAI Daop 2 Bandung<div style="height:${h}px"></div><b><u>${esc(SIGN.mgr)}</u></b><br>Manager Bangunan</td></tr></table>`};
 const spkNilai=p=>(p.mon&&Number(p.mon.spk))||0;
 V.suratpern=()=>{const p=pkg(cur);return docView('Surat Pernyataan','Surat Pernyataan',suratPernDoc(p),kpmiss(p),'flat')};
@@ -1804,6 +1804,9 @@ ${blank}
 
 /* ---------- Pengujian, serah terima, cover SPK, lembar pemeriksaan ---------- */
 const surtugN=k=>String(k.surtug).replace(/DO\.2 (\d{4})/,'DO.2-$1').replace(/ tanggal /,' Tanggal ');
+/* Ganti nama mitra di Data input ikut mengganti peserta paket dan kolom Mitra di Monitoring */
+function mitRename(a,b){if(!a||a===b)return;P.forEach(p=>{const k=p.rks;if(k&&Array.isArray(k.peserta))k.peserta=k.peserta.map(x=>x===a?b:x)});MON.forEach(r=>{if(r.mitra===a)r.mitra=b})}
+function mitF(nm){const m=mitM(nm);return m&&m.nama?m:undefined}
 const mitM=nm=>{if(!nm)return{};const t=String(nm).trim().toLowerCase();return MIT.find(x=>x.nama===nm)||MIT.find(x=>String(x.nama||'').trim().toLowerCase()===t)||MIT.find(x=>mkey(x.nama)&&mkey(x.nama)===mkey(nm))||{}};
 const dM=v=>{if(!v)return '';try{const t=d0(String(v).slice(0,10));return isNaN(t)?esc(v):fmtL(t)}catch(e){return esc(v)}};
 const mitraNm=p=>lowNm(p);
@@ -1895,7 +1898,7 @@ ${li('1.','Tidak akan melakukan praktek KKN.')}${li('2.','Melaporkan kepada piha
 V.bast=()=>{const p=pkg(cur);return docView('BA Serah Terima (BAST)','BA Serah Terima',bastDoc(p),[],'flat')};
 function bastDoc(p){
   const d=rowOf(p,'BA Serah Terima'),bp=rowOf(p,'BA Pengujian Barang/Jasa'),sp=rowOf(p,'Surat Perintah Kerja (SPK)'),t=d.tgl;
-  const nm=lowNm(p),m=nm?MIT.find(x=>x.nama===nm):null,dir=nm?dirOf(nm):'';
+  const nm=lowNm(p),m=nm?mitF(nm):null,dir=nm?dirOf(nm):'';
   const row=(n,a,tx)=>`<table style="width:100%;margin:0 0 12px"><tr><td style="width:26px;vertical-align:top">${n}</td><td style="width:158px;vertical-align:top">${a}</td><td style="width:14px;vertical-align:top">:</td><td style="text-align:justify;vertical-align:top">${tx}</td></tr></table>`;
   const blk=(a,b)=>`<table style="width:100%;margin:0 0 12px"><tr><td style="width:184px;vertical-align:top"><u>${a}</u></td><td style="width:14px;vertical-align:top">:</td><td style="text-align:justify;vertical-align:top">${b}</td></tr></table>`;
   return `<div class="pg nf"><div style="padding:6px 16px 8px;line-height:1.5;font-size:13px;min-height:990px">
@@ -2009,7 +2012,7 @@ V.pakta=()=>{const p=pkg(cur),k=rks(p),miss=[];if(!k.peserta.some(Boolean))miss.
   return docView('Pakta Integritas Mitra','Formulir Permintaan Penawaran Harga',paktaDoc(p),miss,'flat')};
 function fpphDoc(p){
   const k=rks(p),d=gen(p).find(x=>x.dok==='Formulir Permintaan Penawaran Harga');
-  const page=n=>{const nm=k.peserta[n],m=nm?MIT.find(x=>x.nama===nm):null;
+  const page=n=>{const nm=k.peserta[n],m=nm?mitF(nm):null;
     return `<div class="pg"><div style="min-height:90px">${kopTop()}</div>
 <div style="text-align:center;margin-top:24px">FORMULIR PERMINTAAN DAN PENAWARAN HARGA<br>Nomor : ${esc(d.no)}<br>Tanggal : ${fmtL(d.tgl)}</div>
 <div style="height:56px"></div>
@@ -2024,7 +2027,7 @@ function fpphDoc(p){
   return [0,1,2].map(page).join('')}
 function paktaDoc(p){
   const k=rks(p),it=(n,t)=>`<p style="margin:0 0 14px 34px;text-indent:-34px;text-align:justify"><span style="display:inline-block;width:34px;text-indent:0">${n}</span>${t}</p>`;
-  const page=n=>{const nm=k.peserta[n],m=nm?MIT.find(x=>x.nama===nm):null,dir=m&&m.direktur?esc(m.direktur):'';
+  const page=n=>{const nm=k.peserta[n],m=nm?mitF(nm):null,dir=m&&m.direktur?esc(m.direktur):'';
     return `<div class="pg nf"><div style="border:2px solid #000;padding:26px 20px 46px">
 <p style="text-align:center;margin:0 0 30px"><b>PAKTA INTEGRITAS</b></p>
 <p style="margin:0 0 30px">Saya yang bertandatangan di bawah ini ${dir?'<b>'+dir+'</b> ':''}, dalam rangka pengadaan ${esc(p.nama)}</p>
@@ -2114,7 +2117,7 @@ V.ceklist=()=>{const p=pkg(cur),k=rks(p),miss=[];if(!k.peserta.some(Boolean))mis
 function ceklistDoc(p){
   const k=rks(p),d=rowOf(p,'Ceklist Kelengkapan'),H=['FAKTA INTEGRITAS','AKTA PENDIRIAN DAN PERUBAHAN','SK DARI MENTERI HUKUM DAN HAM','NOMOR POKOK WAJIB PAJAK (NPWP)','SURAT PENGUKUHAN PENGUSAHA KENA PAJAK (PKP)','SURAT DAFTAR PERUSAHAAN (TDP)','SURAT IJIN USAHA JASA KONSTUKSI (SIUJK) / SERTIFIKAT BADAN USAHA JASA KONTRUKSI (SBUJK)','SURAT KETERANGAN FISKAL (SKF) / SPT TAHUNAN DAN SPT MASA 3 BULAN TERAKHIR','REFRENSI BANK'];
   const chk=m=>[true,!!m.aktaNo,!!m.kpmP,!!m.npwp,!!m.pkp,!!m.nib,!!m.siup,true,!!m.refBank];
-  const row=n=>{const nm=k.peserta[n],m=nm?MIT.find(x=>x.nama===nm)||{}:null;
+  const row=n=>{const nm=k.peserta[n],m=nm?mitF(nm)||{}:null;
     return `<tr style="height:30px"><td style="text-align:center">${n+1}</td><td>${nm?esc(nm):''}</td>${(m?chk(m):H.map(()=>false)).map(c=>`<td style="text-align:center">${c?'&#8730;':''}</td>`).join('')}<td></td></tr>`};
   const sg=(r,nm,ni)=>`<td style="text-align:center;vertical-align:bottom;border:0!important">${r}<div style="height:48px"></div><b><u>${esc(nm)}</u></b><br><b>NIPP. ${esc(ni)}</b></td>`;
   const vh=h=>`<td style="width:56px;height:150px;padding:2px;text-align:center;vertical-align:middle"><div style="display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;margin:0 auto;font-weight:bold;font-size:11px;line-height:1.2;max-height:146px">${h}</div></td>`;
@@ -3027,7 +3030,7 @@ document.addEventListener('change',e=>{
     if(f==='rab'&&!inScope(r,monTab.ang==='OPEX'?'OPEX|'+monTab.sub:'CAPEX|')){render(true);return}
     refreshComputed();return}
   if(e.target.id==='mitfile'&&e.target.files[0]){readMitra(e.target.files[0]);return}
-  if(e.target.dataset&&e.target.dataset.m!==undefined&&mSel!==null&&e.target.closest('#mitform')){MIT[mSel][e.target.dataset.m]=e.target.value;return}
+  if(e.target.dataset&&e.target.dataset.m!==undefined&&mSel!==null&&e.target.closest('#mitform')){if(e.target.dataset.m==='nama')mitRename(MIT[mSel].nama,e.target.value);MIT[mSel][e.target.dataset.m]=e.target.value;return}
   if(e.target.id==='pk'){cur=Number(e.target.value);render()}
   if(e.target.id==='rabfile'&&e.target.files[0])readRAB(e.target.files[0]);
   if(e.target.dataset&&e.target.dataset.ps!==undefined){const p=pkg(cur),k=rks(p);k.peserta=k.peserta||['','',''];k.peserta[Number(e.target.dataset.ps)]=e.target.value;render(true);return}
