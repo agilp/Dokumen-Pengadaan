@@ -1855,41 +1855,56 @@ ${RK_L(0,'3.','Demikian kami sampaikan, atas perhatiannya diucapkan terima kasih
 V.bapp=()=>{const p=pkg(cur);return docView('BA Pengujian Barang/Jasa','BA Pengujian Barang/Jasa',bappDoc(p),[],'flat')};
 function bappDoc(p){
   const k=rks(p),d=rowOf(p,'BA Pengujian Barang/Jasa'),t=d.tgl,nm=mitraNm(p),m=mitM(nm),mt=rowOf(p,'Surat Permohonan Pengujian Mitra'),pp=rowOf(p,'RDS Permohonan Pengujian'),sp=rowOf(p,'Surat Perintah Kerja (SPK)'),pd=rowOf(p,'Persetujuan Dana');
-  const kv=(a,b,c)=>`<tr><td style="width:150px;white-space:nowrap">${a}</td><td style="width:14px">:</td><td style="width:235px">${b}</td>${c?`<td style="width:70px">Tanggal</td><td style="width:14px">:</td><td style="white-space:nowrap">${c}</td>`:''}</tr>`;
+  const Z='padding:0;border:0!important;line-height:1.3;vertical-align:top';
+  const kv=(a,b,c,w=150)=>`<tr><td style="${Z};width:${w}px;white-space:nowrap">${a}</td><td style="${Z};width:10px">:</td><td style="${Z};width:210px"${c?'':' colspan="4"'}>${b}</td>${c?`<td style="${Z};width:80px">Tanggal</td><td style="${Z};width:14px">:</td><td style="${Z};white-space:nowrap">${c}</td>`:''}</tr>`;
+  const one=x=>`<tr><td colspan="6" style="${Z}">${x}</td></tr>`;
+  const li=(n,x,st='')=>`<div style="display:flex;text-align:justify;${st}"><span style="width:16px;flex:none">${n}</span><span style="flex:1">${x}</span></div>`;
   const bd='border-bottom:1px solid #000;';
-  return `<div class="pg nf"><div style="padding:6px 10px;line-height:1.5;font-size:13px"><div style="border:1px solid #000;min-height:1000px;position:relative">
-<div style="text-align:center;padding:5px;${bd}"><b>PT KERETA API INDONESIA (PERSERO)</b></div>
-<div style="text-align:center;padding:12px 5px;${bd}"><b>BERITA ACARA PENGUJIAN BARANG / JASA</b></div>
-<div style="text-align:center;padding:3px 5px;${bd}">Nomor Dokumen : ${esc(d.no)}</div>
-<div style="padding:8px 8px 14px;${bd}">
-<p style="text-align:justify;margin:0 0 6px">1. Pada hari ini, ${hariL(t)}, kami Panitia penguji barang / jasa yang dibentuk berdasarkan Surat Tugas Surat Tugas Executive Vice President Daerah Operasi 2 Bandung Nomor : ${esc(surtugN(k))} (Disesuaikan jika ada perubahan)dengan ini menyatakan hal - hal sebagai berikut :"</p>
-<p style="margin:0 0 4px 16px">a. Bertempat di Bandung telah menguji barang/pekerjaan yang diserahkan oleh :</p>
-<table style="margin-left:34px">${kv('Nama Rekanan',esc(nm))}${kv('Alamat',esc(m.alamat||''))}${kv('Permintaan Pengujian',esc(mt.no),fmtL(mt.tgl))}${kv('Permintaan Pengujian',esc(pp.no),fmtL(pp.tgl))}<tr><td colspan="6">Berkaitan dengan Kontrak Surat Perintah Kerja / Perjanjian Kerja :</td></tr>${kv('Nomor',esc(sp.no),fmtL(sp.tgl))}</table>
-<p style="margin:10px 0 4px 16px">b. Pengadaan Barang / Jasa tersebut sesuai dengan :</p>
-<table style="margin-left:34px"><tr><td colspan="6">Nota Permintaan Persetujuan Dana (NPD Acc)/ Ijin Prinsip :</td></tr>${kv('Nomor',esc(p.pr||''),fmtL(pd.tgl))}<tr><td>Untuk</td><td>:</td><td colspan="4"><b>${esc(nmK(p))}</b></td></tr></table>
-<p style="margin:14px 0 6px">2. Berdasarkan hasil pengujian barang / jasa sebagaimana tertera dalam daftar terlampir, panitia berkesimpulan bahwa :</p>
-<p style="text-align:center;margin:14px 0"><b>${esc(nmK(p))}</b></p>
-<p style="text-align:justify;margin:0 0 4px">Seluruh / <s>sebagian</s>*) barang / jasa yang diuji baik mutu / maupun jumlah barang telah / <s>belum</s>*) memenuhi persyaratan teknis sebagaimana yang ditetapkan di dalam Surat Perintah Kerja / Surat Perjanjian sebagaimana butir 1 huruf a.</p></div>
-<div style="text-align:center;padding:3px 5px;${bd}">Bandung, ${fmtL(t)}</div>
-<div style="padding:8px 8px 10px;text-align:center">Panitia Penguji Barang / Jasa${ttdPeng(t,50)}</div>
-<div style="padding:0 6px">*) Coret yang tidak perlu.</div>
-<div style="position:absolute;left:0;right:0;bottom:0;border-top:1px solid #000;text-align:right;padding:2px 10px;font-size:11px">Formulir PG. 751a</div>
+  const sg=(r,n,ni,al)=>`<td style="${Z};width:33.3%;text-align:${al}"><div style="text-align:center;display:inline-block;min-width:170px">${r}<div style="height:62px"></div><b><u>${esc(n)||'&nbsp;'}</u></b><br>NIPP. ${esc(ni)||'……………….'}</div></td>`;
+  return `<div class="pg nf"><div style="padding:6px 10px;line-height:1.3;font-size:12px"><div style="border:1px solid #000;min-height:1000px;position:relative;display:flex;flex-direction:column">
+<div style="text-align:center;padding:3px;${bd}"><b>PT KERETA API INDONESIA (PERSERO)</b></div>
+<div style="text-align:center;padding:16px 5px;${bd}"><b>BERITA ACARA PENGUJIAN BARANG / JASA</b></div>
+<div style="text-align:center;padding:2px 5px;${bd}">Nomor Dokumen : ${esc(d.no)}</div>
+<div style="padding:10px 6px 14px;${bd}">
+${li('1.','Pada hari ini, '+hariL(t)+', kami Panitia penguji barang / jasa yang dibentuk berdasarkan Surat Tugas Surat Tugas Executive Vice President Daerah Operasi 2 Bandung Nomor : '+esc(surtugN(k))+' (Disesuaikan jika ada perubahan)dengan ini menyatakan hal - hal sebagai berikut :"','margin:0 0 12px')}
+<div style="margin-left:16px">${li('a.','Bertempat di Bandung telah menguji barang/pekerjaan yang diserahkan oleh :')}
+<table style="margin-left:16px;border-collapse:collapse">${kv('Nama Rekanan',esc(nm))}${kv('Alamat',esc(m.alamat||''))}${kv('Permintaan Pengujian',esc(mt.no),fmtL(mt.tgl))}${kv('Permintaan Pengujian',esc(pp.no),fmtL(pp.tgl))}${one('Berkaitan dengan Kontrak Surat Perintah Kerja / Perjanjian Kerja :')}${kv('Nomor',esc(sp.no),fmtL(sp.tgl))}</table>
+${li('b.','Pengadaan Barang / Jasa tersebut sesuai dengan :','margin-top:12px')}
+<table style="margin-left:16px;border-collapse:collapse">${one('Nota Permintaan Persetujuan Dana (NPD Acc)/ Ijin Prinsip :')}<tr><td style="${Z};width:56px">Nomor</td><td style="${Z};width:10px">:</td><td style="${Z};width:304px">${esc(p.pr||'')}</td><td style="${Z};width:80px">Tanggal</td><td style="${Z};width:14px">:</td><td style="${Z};white-space:nowrap">${fmtL(pd.tgl)}</td></tr><tr><td style="${Z}">Untuk</td><td style="${Z}">:</td><td colspan="4" style="${Z};text-align:center;font-size:13px"><b>${esc(nmK(p))}</b></td></tr></table></div>
+${li('2.','Berdasarkan hasil pengujian barang / jasa sebagaimana tertera dalam daftar terlampir, panitia berkesimpulan bahwa :','margin:26px 0 0')}
+<p style="text-align:center;margin:26px 0"><b>${esc(nmK(p))}</b></p>
+<p style="text-align:justify;margin:0 0 0 16px">Seluruh / <s>sebagian</s>*) barang / jasa yang diuji baik mutu / maupun jumlah barang telah / <s>belum</s>*) memenuhi persyaratan teknis sebagaimana yang ditetapkan di dalam Surat Perintah Kerja / Surat Perjanjian sebagaimana butir 1 huruf a.</p></div>
+<div style="text-align:center;padding:2px 5px;${bd}">Bandung, ${fmtL(t)}</div>
+<div style="padding:34px 30px 14px"><div style="text-align:center;margin-bottom:14px">Panitia Penguji Barang / Jasa</div>
+<table style="width:100%;border-collapse:collapse"><tr>${sg('<span style="letter-spacing:.3em">Ketua</span>',SIGN.kPeng,SIGN.kPengNipp,'left')}${sg('Anggota',SIGN.aPeng,SIGN.aPengNipp,'center')}${sg('Anggota',SIGN.aPeng2,SIGN.aPeng2Nipp,'right')}</tr></table></div>
+<div style="padding:4px 4px;${bd}">*) Coret yang tidak perlu.</div>
+<div style="flex:1"></div>
+<div style="border-top:1px solid #000;text-align:right;padding:2px 10px">Formulir PG. 751a</div>
 </div></div></div>`}
 V.bapplamp=()=>{const p=pkg(cur);return docView('Lampiran BA Pengujian','Lampiran BA Pengujian',bappLampDoc(p),[],'flat')};
 function bappLampDoc(p){
-  const d=rowOf(p,'Lampiran BA Pengujian'),t=d.tgl,c='border:1px solid #000;padding:4px 6px;text-align:center',th=x=>`<td style="${c}"><b>${x}</b></td>`;
-  const KI=kItems(p),cl=c.replace('padding:4px 6px','padding:1px 4px')+';line-height:1.2';
-  const blank=KI?KI.filter(x=>x.t==='h'||x.t==='i').map(x=>x.t==='h'?`<tr><td style="${cl}"><b>${esc(x.l||'')}</b></td><td style="${cl};text-align:left"><b>${esc(x.uraian||'')}</b></td>${('<td style="'+cl+'"></td>').repeat(7)}</tr>`:`<tr><td style="${cl}">${esc(String(x.no||''))}</td><td style="${cl};text-align:left">${esc(x.uraian||'')}</td><td style="${cl}">${f2n(Number(x.vol)||0)}</td><td style="${cl}">${esc(x.sat||'')}</td><td style="${cl}">${f2n(Number(x.vol)||0)}</td><td style="${cl}">${esc(x.sat||'')}</td><td style="${cl}">-</td><td style="${cl}">${esc(x.sat||'')}</td><td style="${cl}"></td></tr>`).join(''):Array.from({length:8},()=>`<tr>${('<td style="'+c+';height:24px"></td>').repeat(9)}</tr>`).join('');
-  return `<div class="pg lp nf"${KI?' style="height:auto!important;min-height:297mm!important;overflow:visible!important"':''}><div style="padding:6px 12px;line-height:1.45;font-size:13px">
-<div style="border:1px solid #000;padding:0 0 6px"><div style="text-align:center;padding:4px;border-bottom:1px solid #000"><b>PT. KERETA API INDONESIA (PERSERO)</b></div><div style="text-align:center;padding:5px;border-bottom:1px solid #000"><b>LAMPIRAN BERITA ACARA PENGUJIAN BARANG/JASA</b></div>
-<div style="padding:0 8px"><table style="margin-left:42%;margin-top:4px"><tr><td style="width:130px">Nomor Dokumen</td><td>: ${esc(d.no)}</td></tr><tr><td>Tanggal</td><td>: ${fmtL(t)}</td></tr></table>
-<p style="margin:8px 0">PEKERJAAN : <b>${esc(nmK(p))}</b></p>
-<table style="width:100%;border-collapse:collapse${KI?';font-size:9px':''}"><tr><td rowspan="2" style="${c};width:40px"><b>NO</b></td><td rowspan="2" style="${c}"><b>URAIAN PEKERJAAN</b></td><td colspan="2" style="${c}"><b>VOLUME KONTRAK</b></td><td colspan="2" style="${c}"><b>VOLUME REALISASI</b></td><td colspan="2" style="${c}"><b>VOLUME SISA</b></td><td rowspan="2" style="${c};width:110px"><b>KETERANGAN</b></td></tr>
-<tr>${['VOLUME','SATUAN','VOLUME','SATUAN','VOLUME','SATUAN'].map(th).join('')}</tr>${blank.replace(/(<td[^>]*><\/td>){9}/g,m=>m)}</table>
-<table style="width:100%;margin-top:10px"><tr><td style="width:150px;vertical-align:top">Kesimpulan Penguji :</td><td style="text-align:justify">Seluruh / sebagian*) barang / jasa yang diuji baik mutu / maupun jumlah barang telah / belum*) memenuhi persyaratan teknis sebagaimana yang ditetapkan di dalam Surat Perintah Kerja / Surat Perjanjian sebagaimana butir 1 huruf a.</td></tr></table>
-<p style="text-align:center;margin:8px 0 2px">Bandung, ${fmtL(t)}</p><p style="text-align:center;margin:0 0 2px"><b>Panitia Penguji Barang / Jasa</b></p>
-<table style="width:100%"><tr><td style="width:75%">${ttdPeng(t,40)}</td><td style="vertical-align:top">${ttdMit(p,40)}</td></tr></table>
-</div></div></div></div>`}
+  const d=rowOf(p,'Lampiran BA Pengujian'),t=d.tgl,nm=mitraNm(p),B='border:1px solid #000;',G='background:#E7E6E6;-webkit-print-color-adjust:exact;print-color-adjust:exact;';
+  const c=B+'padding:1px 4px;text-align:center;vertical-align:middle;line-height:1.2',th=(x,st='')=>`<td style="${c};${G}${st}"><b>${x}</b></td>`;
+  const KI=kItems(p),cl=c+';vertical-align:top',row=(x,st='')=>`<tr><td colspan="9" style="${B}padding:1px 4px;${st}">${x}</td></tr>`;
+  const items=KI?KI.filter(x=>x.t==='h'||x.t==='i').map(x=>x.t==='h'?`<tr><td style="${cl}"><b>${esc(x.l||'')}</b></td><td style="${cl};text-align:left"><b>${esc(x.uraian||'')}</b></td>${('<td style="'+cl+'"></td>').repeat(7)}</tr>`:`<tr><td style="${cl}">${esc(String(x.no||''))}</td><td style="${cl};text-align:left">${esc(x.uraian||'')}</td><td style="${cl}">${f2n(Number(x.vol)||0)}</td><td style="${cl}">${esc(x.sat||'')}</td><td style="${cl}">${f2n(Number(x.vol)||0)}</td><td style="${cl}">${esc(x.sat||'')}</td><td style="${cl}">-</td><td style="${cl}">${esc(x.sat||'')}</td><td style="${cl}"></td></tr>`).join(''):Array.from({length:3},()=>`<tr><td style="${c};height:8px"></td><td style="${c}"></td><td colspan="7" style="${c}"></td></tr>`).join('');
+  const sg=(r,n,ni)=>`<td style="border:0!important;padding:0;width:33.3%;text-align:center;vertical-align:top">${r}<div style="height:58px"></div><b><u>${esc(n)||'&nbsp;'}</u></b><br>NIPP. ${esc(ni)||'……………….'}</td>`;
+  return `<div class="pg lp nf"${KI?' style="height:auto!important;min-height:297mm!important;overflow:visible!important"':''}><div style="padding:6px 12px;line-height:1.25;font-size:11px">
+<table style="width:100%;border-collapse:collapse;table-layout:fixed">
+<colgroup><col style="width:5%"><col style="width:35%"><col style="width:7%"><col style="width:6%"><col style="width:7%"><col style="width:6%"><col style="width:7%"><col style="width:6%"><col style="width:11%"></colgroup>
+${row('<b>PT. KERETA API INDONESIA (PERSERO)</b>','text-align:center;font-size:13px;padding:3px')}
+${row('<b>LAMPIRAN BERITA ACARA PENGUJIAN BARANG/JASA</b>','text-align:center;font-size:13px;padding:3px')}
+${row(`<span style="display:inline-block;margin-left:54%;width:14%">Nomor Dokumen</span>: ${esc(d.no)}`)}
+${row(`<span style="display:inline-block;margin-left:54%;width:14%">Tanggal</span>: ${fmtL(t)}`)}
+<tr><td colspan="2" style="${c};padding:4px"><b>PEKERJAAN :</b></td><td colspan="7" style="${c};padding:4px"><b>${esc(nmK(p)).toUpperCase()}</b></td></tr>
+<tr style="font-size:9.5px">${th('NO').replace('<td','<td rowspan="2"')}${th('URAIAN PEKERJAAN').replace('<td','<td rowspan="2"')}${th('VOLUME KONTRAK').replace('<td','<td colspan="2"')}${th('VOLUME REALISASI').replace('<td','<td colspan="2"')}${th('VOLUME SISA').replace('<td','<td colspan="2"')}${th('KETERANGAN').replace('<td','<td rowspan="2"')}</tr>
+<tr style="font-size:9.5px">${['VOLUME','SATUAN','VOLUME','SATUAN','VOLUME','SATUAN'].map(x=>th(x)).join('')}</tr>
+${items}
+<tr><td colspan="2" style="${B}padding:1px 2px;vertical-align:top">Kesimpulan Penguji :</td><td colspan="7" style="${B}padding:1px 2px;text-align:justify">Seluruh / sebagian*) barang / jasa yang diuji baik mutu / maupun jumlah barang telah / belum*) memenuhi persyaratan teknis sebagaimana yang ditetapkan di dalam Surat Perintah Kerja / Surat Perjanjian sebagaimana butir 1 huruf a.</td></tr>
+${row('Bandung, '+fmtL(t),'text-align:center')}
+${row('<b>Panitia Penguji Barang / Jasa</b>','text-align:center')}
+${row(`<table style="width:100%;border-collapse:collapse;margin:26px 0 2px"><tr>${sg('<span style="letter-spacing:.3em">Ketua</span>',SIGN.kPeng,SIGN.kPengNipp)}${sg('Anggota',SIGN.aPeng,SIGN.aPengNipp)}${sg('Anggota',SIGN.aPeng2,SIGN.aPeng2Nipp)}</tr></table>`)}
+${row(`<div style="width:33.3%;text-align:center;margin:10px 0 2px">PENYEDIA JASA<br>${esc(nm)}<div style="height:54px"></div><b><u>${esc(dirOf(nm))||'&nbsp;'}</u></b><br><b><u>DIREKTUR</u></b></div>`)}
+</table></div></div>`}
 V.paktapeng=()=>{const p=pkg(cur);return docView('Pakta Integritas Penguji','Pakta Integritas Penguji',paktaPengDoc(p),[],'flat')};
 function paktaPengDoc(p){
   const d=rowOf(p,'Pakta Integritas Penguji'),t=d.tgl,nm=mitraNm(p);
