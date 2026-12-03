@@ -1172,7 +1172,7 @@ const mkPkg=mi=>{const r=MON[mi];if(!r)return;let p=P.find(x=>x.mon===r);
     ensureDt(p);r.ang=angv;P.push(p)}
   cur=p.id;location.hash='timeline'};
 function monSync(){MON.forEach(r=>{r.pd=r.pr||'';if(rbCnt(r)){const c=rbCalc(r);r.rab=c.tot||null;r.rabAll=c.all||null}else r.rabAll=null;
-  const p=P.find(x=>x.mon===r);if(!p)return;try{const sp=gen(p).find(x=>x.dok.startsWith('Surat Perintah Kerja'));if(sp)r.tglspk=iso(sp.tgl);if(Number(p.pen))r.mppl=p.pen;const rk=rank(p);if(rk.length){r.mitra=rk[0].nama;r.spk=rk[0].tw}}catch(e){}})}
+  const p=P.find(x=>x.mon===r);if(!p)return;try{const sp=gen(p).find(x=>x.dok.startsWith('Surat Perintah Kerja'));if(sp)r.tglspk=iso(sp.tgl);if(Number(p.pen))r.mppl=p.pen;const rk=rank(p);if(rk.length){r.mitra=rk[0].nama;if(!(Number(r.spk)>0))r.spk=rk[0].tw}}catch(e){}})}
 const calcRow=r=>{const end=r.tglspk&&Number(r.mppl)?add(d0(r.tglspk),Number(r.mppl)-1):null;
   return{ppn:r.rab?Math.round(r.rabAll||withPPN(r.rab)):null,end,sisa:end?Math.round((end-TODAY)/864e5):null}};
 const sisaView=c=>{if(c.sisa===null)return['-',''];if(c.sisa<0)return['terlambat '+(-c.sisa)+' hari','bad'];if(c.sisa===0)return['berakhir hari ini','warn'];return[c.sisa+' hari',c.sisa<=7?'warn':'ok']};
