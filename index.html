@@ -2420,7 +2420,14 @@ function fitPaper(){document.querySelectorAll('.paperwrap>.paper').forEach(pp=>{
 window.addEventListener('resize',()=>{clearTimeout(window.__fp);window.__fp=setTimeout(fitPaper,120)});
 window.addEventListener('beforeprint',()=>document.querySelectorAll('.paperwrap>.paper').forEach(pp=>pp.style.zoom=''));
 window.addEventListener('afterprint',fitPaper);
-function render(keep){try{render0(keep);fitPaper()}catch(e){console.error(e);const a=document.getElementById('app');if(a){a.style.maxWidth='none';a.innerHTML='<div class="panel"><div class="note" style="border-left:4px solid #B3261E"><b>Halaman gagal ditampilkan.</b> Kirim tangkapan layar pesan ini ke Claude.<br><code style="word-break:break-all">'+esc(String(e&&e.message))+'</code><br><small>'+esc(String(e&&e.stack||'').split('\n').slice(1,4).join(' | '))+'</small></div></div>'}}}
+/* Baris "label : isi" di semua berkas: label tidak dipatah ke baris baru, dan isi yang panjang turun lurus dengan kata sesudah titik dua */
+function fixColon(){document.querySelectorAll('.paper table').forEach(t=>{if(t.style.tableLayout==='fixed')return;[...t.rows].forEach(tr=>{const c=[...tr.cells];c.forEach((td,i)=>{if(td.querySelector('table'))return;const s=td.textContent.replace(/\u00a0/g,' ').trim();
+  if(s===':'&&i>0){const l=c[i-1];if(!l.querySelector('table')&&l.textContent.trim().length<=60){l.style.whiteSpace='nowrap';l.style.paddingRight='8px'}}
+  else if(/^:\s+\S/.test(s)&&!td.style.textIndent){td.style.paddingLeft='0.75em';td.style.textIndent='-0.75em';if(i>0&&!c[i-1].querySelector('table')&&c[i-1].textContent.trim().length<=60){c[i-1].style.whiteSpace='nowrap';c[i-1].style.paddingRight='8px'}}})})})}
+function fixColonP(){document.querySelectorAll('.paper p').forEach(p=>{if(p.dataset.cf||p.querySelector('table,br,div'))return;const al=p.style.textAlign;if(al==='center'||al==='right')return;
+  const m=p.innerHTML.match(/^([A-Za-z][A-Za-z .\/()]{0,30}?)\s*:\s+(\S[\s\S]*)$/);if(!m)return;p.dataset.cf=1;p.style.display='flex';
+  p.innerHTML=`<span style="flex:none;white-space:pre">${m[1]} </span><span style="padding-left:.75em;text-indent:-.75em">: ${m[2]}</span>`})}
+function render(keep){try{render0(keep);fitPaper();fixColon();fixColonP()}catch(e){console.error(e);const a=document.getElementById('app');if(a){a.style.maxWidth='none';a.innerHTML='<div class="panel"><div class="note" style="border-left:4px solid #B3261E"><b>Halaman gagal ditampilkan.</b> Kirim tangkapan layar pesan ini ke Claude.<br><code style="word-break:break-all">'+esc(String(e&&e.message))+'</code><br><small>'+esc(String(e&&e.stack||'').split('\n').slice(1,4).join(' | '))+'</small></div></div>'}}}
 function render0(keep){P.forEach(p=>{if(p.mon){const nm=String(p.mon.pekerjaan||'').trim();if(nm)p.nama=nm}p.ppn=12;p.ret=180;p.rks=p.rks||{};p.rks.jaminan=180;try{const w=lowNm(p);if(w&&p.mon)p.mon.mitra=w}catch(_){}});MON.forEach(r=>{r.tarif=12});
   let h=(location.hash||'').replace('#','');if(!(h in TITLES))h='';
   if(h==='mitra'){inTab='mitra';h='input';lastHash='input';try{history.replaceState(null,'','#input')}catch(_){}}
