@@ -1702,7 +1702,7 @@ function banDoc(p){
   return `<div class="pg nf"><div style="border:1px solid #000;padding:22px 26px 26px;min-height:1030px">
 ${kopLine()}
 <div style="text-align:center">BERITA ACARA NEGOSIASI ( BAN )</div>
-<p style="text-align:center;margin:10px 0 6px"><b>${esc(nm)}</b></p>
+<p style="text-align:center;margin:10px 0 6px"><b>${esc(nmK(p)).toUpperCase()}</b></p>
 <p style="text-align:center;margin:0 0 14px">NOMOR : ${esc(d.no)}</p>
 ${li('1.','Pada hari ini '+hariL(t)+' dimulai pukul '+esc(k.banJam)+', bertempat di '+esc(k.banTempat)+', kami yang bertanda tangan di bawah ini Pejabat Pengadaan Barang/Jasa dengan Metode Pengadaan Langsung telah menyelenggarakan Negosiasi atas Penawaran Harga untuk Pengadaan Barang/Jasa Pekerjaan '+esc(nmK(p))+' .')}
 ${li('2.','Setelah dilakukan negosiasi di dapat hasil sebagai berikut :')}
@@ -2169,7 +2169,7 @@ V.ceklist=()=>{const p=pkg(cur),k=rks(p),miss=[];if(!k.peserta.some(Boolean))mis
   return docView('Ceklist Kelengkapan','Ceklist Kelengkapan',ceklistDoc(p),miss,'flat land')};
 function ceklistDoc(p){
   const k=rks(p),d=rowOf(p,'Ceklist Kelengkapan'),H=['FAKTA INTEGRITAS','AKTA PENDIRIAN DAN PERUBAHAN','SK DARI MENTERI HUKUM DAN HAM','NOMOR POKOK WAJIB PAJAK (NPWP)','SURAT PENGUKUHAN PENGUSAHA KENA PAJAK (PKP)','SURAT DAFTAR PERUSAHAAN (TDP)','SURAT IJIN USAHA JASA KONSTUKSI (SIUJK) / SERTIFIKAT BADAN USAHA JASA KONTRUKSI (SBUJK)','SURAT KETERANGAN FISKAL (SKF) / SPT TAHUNAN DAN SPT MASA 3 BULAN TERAKHIR','REFRENSI BANK'];
-  const chk=m=>[true,!!m.aktaNo,!!m.kpmP,!!m.npwp,!!m.pkp,!!m.nib,!!m.siup,true,!!m.refBank];
+  const chk=m=>H.map(()=>true);
   const row=n=>{const nm=k.peserta[n],m=nm?mitF(nm)||{}:null;
     return `<tr style="height:30px"><td style="text-align:center">${n+1}</td><td>${nm?esc(nm):''}</td>${(m?chk(m):H.map(()=>false)).map(c=>`<td style="text-align:center">${c?'&#8730;':''}</td>`).join('')}<td></td></tr>`};
   const sg=(r,nm,ni)=>`<td style="text-align:center;vertical-align:bottom;border:0!important">${r}<div style="height:48px"></div><b><u>${esc(nm)}</u></b><br><b>NIPP. ${esc(ni)}</b></td>`;
