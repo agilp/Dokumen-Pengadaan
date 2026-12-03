@@ -2410,8 +2410,8 @@ function docStep(d){const w=document.getElementById('docnav');if(!w)return;const
 function docGo(k){window._keepPv=document.body.classList.contains('pv');location.hash=k}
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target;if(t&&t.matches&&t.matches('input,textarea,select,[contenteditable]'))return;if(e.key==='ArrowRight')docStep(1);else if(e.key==='ArrowLeft')docStep(-1)});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-go2]');if(b)docGo(b.dataset.go2)});
-/* Pratinjau di layar diperbesar mengikuti lebar area; cetak tetap A4 (zoom dimatikan saat print) */
-function fitPaper(){document.querySelectorAll('.paperwrap>.paper').forEach(pp=>{pp.style.zoom='';const w=pp.parentElement.clientWidth-40,ow=pp.offsetWidth;if(ow>0&&w>ow)pp.style.zoom=Math.min(2.2,w/ow).toFixed(3)})}
+/* Pratinjau Analisis Kewajaran diperbesar mengikuti lebar area (surat lain ukuran biasa); cetak tetap A4 (zoom dimatikan saat print) */
+function fitPaper(){document.querySelectorAll('.paperwrap>.paper').forEach(pp=>{pp.style.zoom='';if(!pp.querySelector('.pg.akw'))return;const w=pp.parentElement.clientWidth-40,ow=pp.offsetWidth;if(ow>0&&w>ow)pp.style.zoom=Math.min(2.2,w/ow).toFixed(3)})}
 window.addEventListener('resize',()=>{clearTimeout(window.__fp);window.__fp=setTimeout(fitPaper,120)});
 window.addEventListener('beforeprint',()=>document.querySelectorAll('.paperwrap>.paper').forEach(pp=>pp.style.zoom=''));
 window.addEventListener('afterprint',fitPaper);
