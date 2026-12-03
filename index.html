@@ -2416,7 +2416,7 @@ window.addEventListener('resize',()=>{clearTimeout(window.__fp);window.__fp=setT
 window.addEventListener('beforeprint',()=>document.querySelectorAll('.paperwrap>.paper').forEach(pp=>pp.style.zoom=''));
 window.addEventListener('afterprint',fitPaper);
 function render(keep){try{render0(keep);fitPaper()}catch(e){console.error(e);const a=document.getElementById('app');if(a){a.style.maxWidth='none';a.innerHTML='<div class="panel"><div class="note" style="border-left:4px solid #B3261E"><b>Halaman gagal ditampilkan.</b> Kirim tangkapan layar pesan ini ke Claude.<br><code style="word-break:break-all">'+esc(String(e&&e.message))+'</code><br><small>'+esc(String(e&&e.stack||'').split('\n').slice(1,4).join(' | '))+'</small></div></div>'}}}
-function render0(keep){P.forEach(p=>{p.ppn=12;p.ret=180;p.rks=p.rks||{};p.rks.jaminan=180;try{const w=lowNm(p);if(w&&p.mon)p.mon.mitra=w}catch(_){}});MON.forEach(r=>{r.tarif=12});
+function render0(keep){P.forEach(p=>{if(p.mon){const nm=String(p.mon.pekerjaan||'').trim();if(nm)p.nama=nm}p.ppn=12;p.ret=180;p.rks=p.rks||{};p.rks.jaminan=180;try{const w=lowNm(p);if(w&&p.mon)p.mon.mitra=w}catch(_){}});MON.forEach(r=>{r.tarif=12});
   let h=(location.hash||'').replace('#','');if(!(h in TITLES))h='';
   if(h==='mitra'){inTab='mitra';h='input';lastHash='input';try{history.replaceState(null,'','#input')}catch(_){}}
   const key=h===''?'home':h;if(h!=='input')mSel=null;
