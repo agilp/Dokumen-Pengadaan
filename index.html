@@ -2010,7 +2010,7 @@ function lembarDoc(p){
   D.push(line(8,'Form Analisis Kewajaran Harga',1,'',bp));
   D.push(line(9,'Berita Acara Analisis Kewajaran Harga',1,esc(rr('BA Analisis Kewajaran Harga').no),rr('BA Analisis Kewajaran Harga').tgl));
   D.push(line(10,'Undangan Negosiasi',1,esc(rr('Surat Undangan Negosiasi').no),rr('Surat Undangan Negosiasi').tgl));
-  D.push(line(11,'Pernyataan Penawaran Harga setelah Negosiasi',1,'No. Surat Nego Mitra',bp,rpb(spkv)));
+  D.push(line(11,'Pernyataan Penawaran Harga setelah Negosiasi',1,esc(k.negoNo||'No. Surat Nego Mitra'),bp,rpb(spkv)));
   D.push(line(12,'Berita Acara Negosiasi',1,esc(rr('BA Negosiasi').no),rr('BA Negosiasi').tgl,rpb(spkv)));
   D.push(line(13,'Keputusan Penetapan Penyedian Barang/Jasa',1,esc(rr('Keputusan Penetapan').no),rr('Keputusan Penetapan').tgl));
   D.push(line(14,'Pakta Integritas Pejabat PBJ',1,'',rr('Pakta Integritas PBJ').tgl));
