@@ -902,7 +902,7 @@ async function readMitra(file){
     const sheets=wb.SheetNames.slice(0,6).map(n=>({name:n,rows:XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''})}));
     const imp=parseMitra(sheets);
     if(!imp.length)mitState={name:file.name,err:'Kolom Mitra tidak ditemukan. Pastikan baris judul memuat kolom PT (atau Nama PT) dan Direktur.'};
-    else{let add=0,upd=0;imp.forEach(o=>{const i=MIT.findIndex(x=>x.nama.toLowerCase()===o.nama.toLowerCase());if(i>=0){MIT[i]=o;upd++}else{MIT.push(o);add++}});mitState={name:file.name,add,upd}}
+    else{let add=0,upd=0;imp.forEach(o=>{const i=MIT.findIndex(x=>x.nama.toLowerCase()===o.nama.toLowerCase());if(i>=0){mitRename(MIT[i].nama,o.nama);MIT[i]=o;upd++}else{MIT.push(o);add++}});mitState={name:file.name,add,upd}}
   }catch(e){mitState={name:file.name,err:'File tidak dapat dibaca. Pastikan formatnya .xlsx, .xls, atau .csv.'}}
   mSel=null;render(true)}
 const RABVAL=id=>document.getElementById(id).value;
@@ -1804,6 +1804,8 @@ ${blank}
 
 /* ---------- Pengujian, serah terima, cover SPK, lembar pemeriksaan ---------- */
 const surtugN=k=>String(k.surtug).replace(/DO\.2 (\d{4})/,'DO.2-$1').replace(/ tanggal /,' Tanggal ');
+/* Ganti nama mitra di Data input ikut mengganti peserta paket dan kolom Mitra di Monitoring */
+function mitRename(a,b){if(!a||a===b)return;P.forEach(p=>{const k=p.rks;if(k&&Array.isArray(k.peserta))k.peserta=k.peserta.map(x=>x===a?b:x)});MON.forEach(r=>{if(r.mitra===a)r.mitra=b})}
 function mitF(nm){const m=mitM(nm);return m&&m.nama?m:undefined}
 const mitM=nm=>{if(!nm)return{};const t=String(nm).trim().toLowerCase();return MIT.find(x=>x.nama===nm)||MIT.find(x=>String(x.nama||'').trim().toLowerCase()===t)||MIT.find(x=>mkey(x.nama)&&mkey(x.nama)===mkey(nm))||{}};
 const dM=v=>{if(!v)return '';try{const t=d0(String(v).slice(0,10));return isNaN(t)?esc(v):fmtL(t)}catch(e){return esc(v)}};
@@ -3028,7 +3030,7 @@ document.addEventListener('change',e=>{
     if(f==='rab'&&!inScope(r,monTab.ang==='OPEX'?'OPEX|'+monTab.sub:'CAPEX|')){render(true);return}
     refreshComputed();return}
   if(e.target.id==='mitfile'&&e.target.files[0]){readMitra(e.target.files[0]);return}
-  if(e.target.dataset&&e.target.dataset.m!==undefined&&mSel!==null&&e.target.closest('#mitform')){MIT[mSel][e.target.dataset.m]=e.target.value;return}
+  if(e.target.dataset&&e.target.dataset.m!==undefined&&mSel!==null&&e.target.closest('#mitform')){if(e.target.dataset.m==='nama')mitRename(MIT[mSel].nama,e.target.value);MIT[mSel][e.target.dataset.m]=e.target.value;return}
   if(e.target.id==='pk'){cur=Number(e.target.value);render()}
   if(e.target.id==='rabfile'&&e.target.files[0])readRAB(e.target.files[0]);
   if(e.target.dataset&&e.target.dataset.ps!==undefined){const p=pkg(cur),k=rks(p);k.peserta=k.peserta||['','',''];k.peserta[Number(e.target.dataset.ps)]=e.target.value;render(true);return}
