@@ -1634,12 +1634,9 @@ V.daftar=()=>{const p=pkg(cur),k=rks(p),miss=[];if(!k.peserta.some(Boolean))miss
 function daftarDoc(p){
   const k=rks(p),g=gen(p),r=g.find(x=>x.dok.startsWith('Rencana Kerja dan Syarat')),u=g.find(x=>x.dok==='Surat Undangan Pemilihan Langsung');
   const hd=(a,b,c)=>`<tr><td style="width:120px">${a}</td><td style="width:14px">:</td><td>${esc(b)}</td><td style="text-align:right;width:150px">${fmtL(c)}</td></tr>`;
-  const row=n=>{const nm=k.peserta[n],m=nm?mitF(nm):null;
-    const ln=(l,v)=>`<div>${l}</div><div>${v?esc(v):''}</div>`;
-    const lbl=(l)=>`<div style="padding-top:3px">${l}&nbsp;&nbsp;&nbsp;:</div>`;
-    const pen=`${lbl('Nama')}<div></div>${lbl('Alamat')}<div></div>${lbl('E-Mail')}<div></div>${lbl('No. Telephone')}`;
-    const per=`<div style="border:0!important;padding:6px 8px!important"><b>${nm?esc(nm):''}</b></div><div style="border:0!important;padding:0 8px 4px!important">${m&&m.alamat?esc(m.alamat):''}</div><div style="border:0!important;padding:0 8px!important">${m&&m.email?esc(m.email):''}</div>`;
-    return `<tr><td style="width:34px">${n+1}.</td><td style="width:17%;height:104px"></td><td class="ln">${pen}</td><td class="ln">${per}</td><td style="width:15%"></td></tr>`};
+  const row=n=>{const nm=k.peserta[n],m=nm?mitF(nm):null,c='padding:3px 6px;height:24px;box-sizing:border-box';
+    const R=[['Nama',nm?'<b>'+esc(String(nm).toUpperCase())+'</b>':''],['',''],['Alamat',m&&m.alamat?esc(m.alamat):''],['',''],['E-Mail',m&&m.email?esc(m.email):''],['',''],['No. Telephone','']];
+    return R.map((x,i)=>`<tr>${i?'':`<td rowspan="7" style="width:34px">${n+1}.</td><td rowspan="7" style="width:17%"></td>`}<td style="${c};width:19%;white-space:nowrap">${x[0]?x[0]+'&nbsp;&nbsp;&nbsp;:':''}</td><td style="${c}">${x[1]}</td>${i?'':'<td rowspan="7" style="width:15%"></td>'}</tr>`).join('')};
   const tim=(n,nm,j)=>`<tr><td style="text-align:center">${n}</td><td>${esc(nm)}</td><td style="text-align:center">${j}</td><td></td></tr>`;
   return `<p style="text-align:center;margin:0 0 12px"><b>DAFTAR VENDOR YANG MENDAFTAR &amp; MENGAMBIL DOKUMEN</b></p>
 <table style="width:100%;margin-bottom:6px">${hd('NO RKS',r.no,r.tgl)}<tr><td colspan="4" style="height:10px"></td></tr>${hd('UNDANGAN',u.no,u.tgl)}</table>
