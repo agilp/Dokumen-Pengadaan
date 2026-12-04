@@ -1638,12 +1638,12 @@ function daftarDoc(p){
     const R=[['Nama',nm?'<b>'+esc(String(nm).toUpperCase())+'</b>':''],['Alamat',m&&m.alamat?esc(m.alamat):''],['E-Mail',m&&m.email?esc(m.email):''],['No. Telephone','']];
     return R.map((x,i)=>`<tr>${i?'':`<td rowspan="4" style="width:34px">${n+1}.</td><td rowspan="4" style="width:17%"></td>`}<td style="${c};width:19%;white-space:nowrap">${x[0]?x[0]+'&nbsp;&nbsp;&nbsp;:':''}</td><td style="${c}">${x[1]}</td>${i?'':'<td rowspan="4" style="width:15%"></td>'}</tr>`).join('')};
   const tim=(n,nm,j)=>`<tr><td style="text-align:center">${n}</td><td>${esc(nm)}</td><td style="text-align:center">${j}</td><td></td></tr>`;
-  return `<p style="text-align:center;margin:0 0 12px"><b>DAFTAR VENDOR YANG MENDAFTAR &amp; MENGAMBIL DOKUMEN</b></p>
+  return `<div style="margin:0 -14mm"><p style="text-align:center;margin:0 0 12px"><b>DAFTAR VENDOR YANG MENDAFTAR &amp; MENGAMBIL DOKUMEN</b></p>
 <table style="width:100%;margin-bottom:6px">${hd('NO RKS',r.no,r.tgl)}<tr><td colspan="4" style="height:10px"></td></tr>${hd('UNDANGAN',u.no,u.tgl)}</table>
 <p style="text-align:center;margin:10px 0 10px"><b>${esc(p.nama)}</b></p>
 <table class="bd"><tr style="text-align:center"><td style="text-align:center">NO</td><td style="text-align:center">TANGGAL DAFTAR</td><td style="text-align:center">IDENTITAS PENDAFTAR</td><td style="text-align:center">IDENTITAS PERUSAHAAN</td><td style="text-align:center">TANDA TANGAN</td></tr>${[0,1,2].map(row).join('')}</table>
 <p style="text-align:center;margin:14px 0 6px"><b>TIM PENGADAAN BARANG DAN JASA UNIT BANGUNAN</b></p>
-<table class="bd" style="width:85%"><tr><td style="width:34px;text-align:center"><b>NO</b></td><td style="text-align:center"><b>NAMA</b></td><td style="text-align:center"><b>JABATAN</b></td><td style="text-align:center"><b>TANDA TANGAN</b></td></tr>${tim(1,ketuaOf(k),'KETUA')}${tim(2,SIGN.tim2,'ANGGOTA')}${tim(3,SIGN.tim3,'ANGGOTA')}</table>`;
+<table class="bd" style="width:85%"><tr><td style="width:34px;text-align:center"><b>NO</b></td><td style="text-align:center"><b>NAMA</b></td><td style="text-align:center"><b>JABATAN</b></td><td style="text-align:center"><b>TANDA TANGAN</b></td></tr>${tim(1,ketuaOf(k),'KETUA')}${tim(2,SIGN.tim2,'ANGGOTA')}${tim(3,SIGN.tim3,'ANGGOTA')}</table></div>`;
 }
 const kopTop=(H=60,W=200)=>{const ts=KAIDEF;return ts?`<img src="${esc(ts)}" alt="" style="height:${H}px;width:auto;max-width:${W}px;object-fit:contain;object-position:right top;float:right">`:''};
 const kopBot=()=>`<p class="kopaddr">PT. KERETA API INDONESIA (PERSERO) DAERAH OPERASI 2 BANDUNG<br>Jl. STASIUN SELATAN No. 25 BANDUNG Telp. (022) 4230147 Fax. (022) 4230150</p>${KOP.bot?`<img class="kopfoot" src="${esc(KOP.bot)}" alt="">`:''}`;
