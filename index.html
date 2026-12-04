@@ -3339,6 +3339,9 @@ function tlAllHtml(){{const p0=pkg(cur);if(p0){const k0=rks(p0);if(!Array.isArra
   return {n,skip,names,html:'<!doctype html><html><head><meta charset="utf-8"><title>&nbsp;</title><style>'+css+'</style><style>@page{size:A4 portrait;margin:0}@page land{size:A4 landscape;margin:0}html,body{margin:0;background:#fff}tr{break-inside:avoid}.pbk{break-after:page}.pbk:last-child{break-after:auto}.pbk:has(.pg.land){page:land}</style></head><body><div class="paperwrap">'+body+'</div></body></html>'}}
 function tlPrintAll(){const m=document.getElementById('tlmsg'),r=tlAllHtml();if(!r.n){if(m)m.textContent='Belum ada berkas yang bisa dicetak untuk paket ini.';return}
   if(m)m.textContent='Menyiapkan '+r.n+' berkas'+(r.skip.length?' (dilewati: '+r.skip.join(', ')+')':'')+'. Di jendela cetak pilih Simpan sebagai PDF.';
+  const html=r.html.replace('</body>','<script>window.addEventListener("load",function(){setTimeout(function(){window.print()},900)})<\/script></body>');
+  let w=null;try{w=window.open(URL.createObjectURL(new Blob([html],{type:'text/html'})),'_blank')}catch(e){}
+  if(w){if(m)m.textContent='Berkas dibuka di tab baru ('+r.n+' berkas); jendela cetak muncul otomatis. Jika tidak, tekan Ctrl+P di tab itu.';return}
   const old=document.getElementById('tlallf');if(old)old.remove();
   const fr=document.createElement('iframe');fr.id='tlallf';fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';fr.srcdoc=r.html;
   fr.onload=()=>{setTimeout(()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){window.print()}setTimeout(()=>fr.remove(),120000)},700)};document.body.appendChild(fr)}
