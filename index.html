@@ -210,7 +210,7 @@ table.uni .rowbar{display:flex;align-items:center;gap:8px;min-width:130px}
 table.uni .rowbar .bar-t{flex:1;min-width:60px}
 .paperwrap{background:var(--soft);padding:20px;overflow-x:auto}
 .paper.rksp{font-size:14px;padding-left:40px;padding-right:40px}.rkspad{height:0}.rkstab{width:100%;border-collapse:collapse}.paper .rkstab>thead>tr>td,.paper .rkstab>tfoot>tr>td,.paper .rkstab>tbody>tr>td{padding:0}
-.paper{background:#fff;color:#000;font-family:'Times New Roman',Times,serif;font-size:15px;line-height:1.45;max-width:860px;margin:0 auto;padding:84px 80px;border:1px solid var(--line);box-shadow:var(--shadow);text-align:left}
+.paper{background:#fff;color:#000;font-family:'Times New Roman',Times,serif;font-size:14px;line-height:1.45;max-width:860px;margin:0 auto;padding:84px 80px;border:1px solid var(--line);box-shadow:var(--shadow);text-align:left}
 .paper p{margin:0 0 5px}
 .paper table,.paper table td{font:inherit;color:inherit}
 .paper table td{border:0;padding:2px 0;height:auto;vertical-align:top;white-space:normal}
@@ -1901,7 +1901,7 @@ function bappDoc(p){
   const li=(n,x,st='')=>`<div style="display:flex;text-align:justify;${st}"><span style="width:16px;flex:none">${n}</span><span style="flex:1">${x}</span></div>`;
   const bd='border-bottom:1px solid #000;';
   const sg=(r,n,ni,al)=>`<td style="${Z};width:33.3%;text-align:${al}"><div style="text-align:center;display:inline-block;min-width:170px">${r}<div style="height:62px"></div><b><u>${esc(n)||'&nbsp;'}</u></b><br>NIPP. ${esc(ni)||'……………….'}</div></td>`;
-  return `<div class="pg nf"><div style="padding:6px 10px;line-height:1.3;font-size:12px"><div style="border:1px solid #000;min-height:1000px;position:relative;display:flex;flex-direction:column">
+  return `<div class="pg nf"><div style="padding:6px 10px;line-height:1.3;font-size:12px"><div style="border:1px solid #000;min-height:930px;position:relative;display:flex;flex-direction:column">
 <div style="text-align:center;padding:3px;${bd}"><b>PT KERETA API INDONESIA (PERSERO)</b></div>
 <div style="text-align:center;padding:16px 5px;${bd}"><b>BERITA ACARA PENGUJIAN BARANG / JASA</b></div>
 <div style="text-align:center;padding:2px 5px;${bd}">Nomor Dokumen : ${esc(d.no)}</div>
@@ -1971,7 +1971,7 @@ function bastDoc(p){
   const nm=lowNm(p),m=nm?mitF(nm):null,dir=nm?dirOf(nm):'';
   const row=(n,a,tx)=>`<table style="width:100%;margin:0 0 12px"><tr><td style="width:26px;vertical-align:top">${n}</td><td style="width:158px;vertical-align:top">${a}</td><td style="width:14px;vertical-align:top">:</td><td style="text-align:justify;vertical-align:top">${tx}</td></tr></table>`;
   const blk=(a,b)=>`<table style="width:100%;margin:0 0 12px"><tr><td style="width:184px;vertical-align:top"><u>${a}</u></td><td style="width:14px;vertical-align:top">:</td><td style="text-align:justify;vertical-align:top">${b}</td></tr></table>`;
-  return `<div class="pg nf"><div style="padding:6px 16px 8px;line-height:1.5;font-size:13px;min-height:990px">
+  return `<div class="pg nf"><div style="padding:6px 16px 8px;line-height:1.42;font-size:13px;min-height:930px">
 <div style="height:60px">${kopTop(38,115)}</div>
 <p style="text-align:center;margin:10px 0 0">BERITA ACARA SERAH TERIMA BARANG / JASA PEKERJAAN</p><p style="text-align:center;margin:0 0 14px">NOMOR : ${esc(d.no)}</p>
 <p style="text-align:justify;margin:0 0 12px">Pada hari ini ${hariL(t).replace(' Tahun ',' tahun ')} (${tglN(t)}), kami yang bertanda tangan di bawah ini :</p>
