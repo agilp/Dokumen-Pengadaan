@@ -8,6 +8,7 @@
 <title>Dokumen Pengadaan</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>.kopaddr,.pg .kopaddr,.pg.fit .kopaddr{text-align:left!important}.kopfoot,.pg .kopfoot,.pg.fit .kopfoot{right:0!important}@media print{.kopfoot,.pg .kopfoot,.pg.fit .kopfoot{right:0!important}}</style>
+<style>@media print{.pg.land.nf{height:auto!important;min-height:0!important}.pg.nf.bpp{height:auto!important}}</style>
 </head>
 <body>
 <script>(function(){try{if(Math.min(screen.width,screen.height)<1000&&window.innerWidth<1000){var m=document.querySelector('meta[name=viewport]');if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m)}m.setAttribute('content','width=1100')}}catch(e){}})()</script><style>
@@ -372,7 +373,7 @@ table.tl select.sel{padding:4px 8px}
 .twin{min-width:170px}
 .paper.land{max-width:1140px}
 .pg.land{min-height:0;padding:30px 36px}.pg.lp{min-height:0;padding:30px 36px}.pg.akw{padding:6px!important;height:auto!important;min-height:0!important}.pg.aw{padding-left:40px;padding-right:40px}.pg.fit{padding-left:40px;padding-right:40px}.pg.fit .kopaddr{left:40px}.pg.fit .kopfoot{right:40px}
-@media print{.pg.land.akw{padding:13mm 15mm!important;height:auto!important;min-height:0!important}.pg.nf.aw{padding:20mm 15mm!important}.rkspad{height:24mm!important}.paper:not(.flat){padding:0 27mm!important}.paper.rksp{padding:0 15mm!important;font-size:14px!important}.paper.dfp .rkspad{height:16mm!important}@page land{size:A4 landscape;margin:0}.pg.land{page:land;height:210mm!important;min-height:210mm!important;padding:12mm 20mm!important}}
+@media print{.pg.land.akw{padding:13mm 15mm!important;height:auto!important;min-height:0!important}.pg.nf.aw{padding:20mm 15mm!important}.rkspad{height:24mm!important}.paper:not(.flat){padding:0 27mm!important}.paper.rksp{padding:0 15mm!important;font-size:14px!important}.paper.dfp .rkspad{height:10mm!important}.paper.dfp table.bd td{font-size:14px!important;line-height:1.3}.paper table.bd .ln div{min-height:26px}@page land{size:A4 landscape;margin:0}.pg.land{page:land;height:210mm!important;min-height:210mm!important;padding:12mm 20mm!important}}
 .dtw{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .dtw .dn{min-width:48px;font-weight:600}
 table.tl input.dtin{width:140px;padding:4px 6px;border-color:var(--line)}
@@ -872,6 +873,10 @@ const MKEYS=['nama','direktur','aktaNo','aktaTgl','aktaUbah','aktaUbahT','email'
 const MHDR=['Nama PT','Direktur','Akta No.','Tanggal','Akta Perubahan','Tanggal','E-Mail','Alamat','Notaris','Lokasi','No. Kepmenkumham Pendirian','Tanggal Kepmenkumham Pendirian','No. Kepmenkumham Perubahan','Tanggal Kepmenkumham Perubahan','TDP/NIB','Tanggal TDP/NIB','PKP','Tanggal PKP','NPWP','SIUP/IUJK/SBUJK','Tanggal SIUP/IUJK/SBUJK','Masa Aktif','Referensi Bank','Tanggal Referensi Bank','No. Rekening','Bank','A.n No. Rekening'];
 const MDATE=['aktaTgl','aktaUbahT','kpmPT','kpmUT','nibT','pkpT','siupT','refBankT'];
 const MMAP={'namapt':'nama','pt.':'nama','pt':'nama','namaperusahaan':'nama','namapt.':'nama','direktur':'direktur','aktano.':'aktaNo','aktano':'aktaNo','aktaperubahan':'aktaUbah','e-mail':'email','email':'email','alamat':'alamat','notaris':'notaris','lokasi':'lokasi','no.kepmenkumhampendirian':'kpmP','tanggalkepmenkumhampendirian':'kpmPT','no.kepmenkumhamperubahan':'kpmU','tanggalkepmenkumhamperubahan':'kpmUT','tdp/nib':'nib','tanggaltdp/nib':'nibT','pkp':'pkp','tanggalpkp':'pkpT','npwp':'npwp','siup/iujk/sbujk':'siup','tanggalsiup/iujk/sbujk':'siupT','masaaktif':'aktif','referensibank':'refBank','tanggalreferensibank':'refBankT','no.rekening':'noRek','bank':'bank','a.nno.rekening':'anRek','a.n.no.rekening':'anRek'};
+const mitTc=s=>String(s==null?'':s).replace(/\s+/g,' ').trim().split(' ').map(w=>{if(!w)return w;if(/^(PT|CV|UD|RT|RW|II|III|IV|VI|VII|VIII|IX|XI|XII)[.,;]?$/i.test(w))return w.toUpperCase();if(/^[A-Z]{2,3}[.,]?$/.test(w)&&!/^(DAN|DI|KE|NO|JL|JLN|YA)[.,]?$/.test(w))return w;return w.toLowerCase().replace(/(^|[-\/(.])([a-z])/g,(m,a,b)=>a+b.toUpperCase())}).join(' ');
+const MTC=['nama','alamat','notaris','lokasi','bank','anRek','refBank'];
+const mitNorm=o=>{MTC.forEach(k=>{if(typeof o[k]==='string'&&o[k])o[k]=mitTc(o[k])});if(typeof o.direktur==='string'&&o.direktur)o.direktur=o.direktur.replace(/\s+/g,' ').trim().toUpperCase();return o};
+function mitNormAll(){let ch=false;MIT.forEach(m=>{const old=m.nama,b=JSON.stringify(m);mitNorm(m);if(JSON.stringify(m)!==b){ch=true;if(old!==m.nama){try{mitRename(old,m.nama)}catch(_){}}}});return ch}
 function parseMitra(sheets){
   const out=[];
   for(const sh of sheets){let hi=-1,map=null;
@@ -883,7 +888,7 @@ function parseMitra(sheets){
     if(hi<0)continue;
     for(let r=hi+1;r<sh.rows.length;r++){const row=sh.rows[r];const o={};
       MKEYS.forEach(k=>{const v=map[k]===undefined?'':row[map[k]];o[k]=MDATE.includes(k)?toISO(v):(k==='aktif'&&(v instanceof Date||typeof v==='number'&&v>20000&&v<80000)?(()=>{const d=toISO(v);return d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):''})():cl(v))});
-      if(!o.nama||/^total/i.test(o.nama))continue;out.push(o)}}
+      if(!o.nama||/^total/i.test(o.nama))continue;out.push(mitNorm(o))}}
   return out}
 /*PARSER-END*/
 let MIT=[];
@@ -1322,6 +1327,7 @@ const aktifView=v=>{const d=endISO(v);if(!d)return[v?String(v):'-',''];const n=M
   return n<0?['kedaluwarsa','bad']:n<=30?['berakhir '+n+' hari lagi','warn']:['aktif','ok']};
 const mitPk=nm=>{const k=mkey(nm);if(!k)return[];return P.filter(p=>{if(!(p.mon&&MON.includes(p.mon)))return false;let a='';try{a=lowNm(p)}catch(e){}return mkey(a)===k||mkey(p.mon&&p.mon.mitra)===k})};
 V.mitra=()=>{
+  mitNormAll();
   const m=mSel!==null?MIT[mSel]:null,st=mitState;
   const f=(k,label,type='text',w2)=>`<div class="fld ${w2?'w2':''}"><label for="m_${k}">${label}</label>${type==='area'?`<textarea id="m_${k}" data-m="${k}" rows="2">${esc(m[k])}</textarea>`:`<input id="m_${k}" data-m="${k}" type="${type}" value="${esc(m[k])}" ${k==='aktif'?'placeholder="dd/mm/yyyy"':''}>`}</div>`;
   const G=(t,body)=>`<div class="panel-h" style="border-top:1px solid var(--line)"><h2 style="font-size:14px">${t}</h2></div><div class="grid2">${body}</div>`;
@@ -1384,7 +1390,7 @@ function sptV(p,k){let d=null;try{const q=DTI(p,'BA Pembukaan Penawaran');d=q?d0
   return {th,bl,sk}}
 const RKSDEF={fpphLok:'Ruang Rapat Unit Bangunan',tim2:'ADAM DICKY UTOMO',tim3:'RIZQI AKBAR H.',lampiran:'-',daftarTgl:'',daftarJam:'09.00',aanwJam:'11.00',aanwTempat:'Ruang Rapat Kantor Unit Bangunan Daop 2 Bandung',surtug:'KH.204/V/13/DO.2 2024 tanggal 13 Mei 2024',jabatan:'Assistant Manager Perawatan Bangunan Dinas Stasiun',pem:90,sptTahun:'2024',sptBulan:'Desember, November, Oktober',skf:'Mei 2025',mgr:'SINGGIH SUTRISNO',mgrNipp:'64486',ketua:'YUSUF FIRMANSYAH',ketuaNipp:'71871',buka:'',bukaJam:'11.00',tutup:'',tutupJam:'10.00',bapphTempat:'Ruang Rapat Unit Bangunan Daop 2 Bandung',akhJam:'13.30',akhTempat:'Ruang Rapat Kantor Bangunan Daop 2 Bandung PT Kereta Api Indonesia (Persero)',negoJam:'13.00',negoTempat:'Ruang Rapat Unit Bangunan Daop 2 Bandung',banJam:'10.30',banTempat:'Ruang Rapat Unit Bangunan Daop 2 Bandung'};
 syncSign();
-const rks=p=>{if(!p.rks)p.rks={...RKSDEF,...SIGN,tawar:['','',''],peserta:['','',''],jaminan:p.ret};else for(const q in RKSDEF)if(p.rks[q]===undefined)p.rks[q]=RKSDEF[q];return p.rks};
+const rks=p=>{if(!p.rks)p.rks={...RKSDEF,...SIGN,tawar:['','',''],peserta:['','',''],jaminan:p.ret};else for(const q in RKSDEF)if(p.rks[q]===undefined)p.rks[q]=RKSDEF[q];if(!p.rks.peserta)p.rks.peserta=['','',''];if(!p.rks.tawar)p.rks.tawar=['','',''];return p.rks};
 
 const RK_LB=w=>`<span style="display:inline-block;width:${w}px;text-indent:0">`;
 const RK_L=(b,l,t)=>`<p style="margin:0 0 4px ${b+24}px;text-indent:-24px;text-align:left">${RK_LB(24)}${l}</span>${t}</p>`;
@@ -1632,14 +1638,14 @@ function daftarDoc(p){
     const ln=(l,v)=>`<div>${l}</div><div>${v?esc(v):''}</div>`;
     const lbl=(l)=>`<div style="padding-top:3px">${l}&nbsp;&nbsp;&nbsp;:</div>`;
     const pen=`${lbl('Nama')}<div></div>${lbl('Alamat')}<div></div>${lbl('E-Mail')}<div></div>${lbl('No. Telephone')}`;
-    const per=`${lbl('Nama')}<div>${nm?esc(nm):''}</div>${lbl('Alamat')}<div>${m&&m.alamat?esc(m.alamat):''}</div>${lbl('E-Mail')}<div>${m&&m.email?esc(m.email):''}</div>${lbl('No. Telephone')}`;
-    return `<tr><td style="width:34px">${n+1}.</td><td style="width:19%;height:132px"></td><td class="ln">${pen}</td><td class="ln">${per}</td><td style="width:15%"></td></tr>`};
+    const per=`<div style="border:0!important;padding:6px 8px!important"><b>${nm?esc(nm):''}</b></div><div style="border:0!important;padding:0 8px 4px!important">${m&&m.alamat?esc(m.alamat):''}</div><div style="border:0!important;padding:0 8px!important">${m&&m.email?esc(m.email):''}</div>`;
+    return `<tr><td style="width:34px">${n+1}.</td><td style="width:17%;height:104px"></td><td class="ln">${pen}</td><td class="ln">${per}</td><td style="width:15%"></td></tr>`};
   const tim=(n,nm,j)=>`<tr><td style="text-align:center">${n}</td><td>${esc(nm)}</td><td style="text-align:center">${j}</td><td></td></tr>`;
-  return `<p style="text-align:center;margin:0 0 18px"><b>DAFTAR VENDOR YANG MENDAFTAR &amp; MENGAMBIL DOKUMEN</b></p>
+  return `<p style="text-align:center;margin:0 0 12px"><b>DAFTAR VENDOR YANG MENDAFTAR &amp; MENGAMBIL DOKUMEN</b></p>
 <table style="width:100%;margin-bottom:6px">${hd('NO RKS',r.no,r.tgl)}<tr><td colspan="4" style="height:10px"></td></tr>${hd('UNDANGAN',u.no,u.tgl)}</table>
-<p style="text-align:center;margin:14px 0 14px"><b>${esc(p.nama)}</b></p>
+<p style="text-align:center;margin:10px 0 10px"><b>${esc(p.nama)}</b></p>
 <table class="bd"><tr style="text-align:center"><td style="text-align:center">NO</td><td style="text-align:center">TANGGAL DAFTAR</td><td style="text-align:center">IDENTITAS PENDAFTAR</td><td style="text-align:center">IDENTITAS PERUSAHAAN</td><td style="text-align:center">TANDA TANGAN</td></tr>${[0,1,2].map(row).join('')}</table>
-<p style="text-align:center;margin:20px 0 8px"><b>TIM PENGADAAN BARANG DAN JASA UNIT BANGUNAN</b></p>
+<p style="text-align:center;margin:14px 0 6px"><b>TIM PENGADAAN BARANG DAN JASA UNIT BANGUNAN</b></p>
 <table class="bd" style="width:85%"><tr><td style="width:34px;text-align:center"><b>NO</b></td><td style="text-align:center"><b>NAMA</b></td><td style="text-align:center"><b>JABATAN</b></td><td style="text-align:center"><b>TANDA TANGAN</b></td></tr>${tim(1,k.ketua,'KETUA')}${tim(2,SIGN.tim2,'ANGGOTA')}${tim(3,SIGN.tim3,'ANGGOTA')}</table>`;
 }
 const kopTop=(H=60,W=200)=>{const im=document.getElementById('logoimg'),ts=KOP.top||(im&&!im.hidden&&im.getAttribute('src')?im.getAttribute('src'):'')||KAIDEF;return ts?`<img src="${esc(ts)}" alt="" style="height:${H}px;width:auto;max-width:${W}px;object-fit:contain;object-position:right top;float:right">`:''};
@@ -1694,18 +1700,18 @@ function baakhDoc(p){
   const k=rks(p),d=rowOf(p,'BA Analisis Kewajaran Harga'),t=d.tgl,R=rank(p),tw=(k.tawar||[]).map(Number);
   const row=n=>`<tr><td style="text-align:center">0${n+1}</td><td>${k.peserta[n]?esc(k.peserta[n]):''}</td><td style="text-align:center">${tw[n]>0?(tw[n]).toLocaleString('id-ID'):''}</td><td style="text-align:center">${p.pen} Hari Kalender</td><td></td></tr>`;
   const ord=['ke-1','ke-2','ke-3'];
-  return `<div class="pg nf"><div style="padding:6px 10px">
-<div style="margin-left:50%;font-size:11px;line-height:1.35">LAMPIRAN VIII<br>KEPUTUSAN DIREKSI PT KERETA API INDONESIA (PERSERO)<br>NOMOR : KEP.U/KM.101/IV/3/KA-2017<br>TANGGAL : 06 April 2017</div>
-<div style="text-align:center;line-height:1.5;margin:14px 0 8px"><b>PT. KERETA API INDONESIA (PERSERO)<br>KANTOR DAOP 2 BANDUNG</b><br>JALAN STASIUN SELATAN NO.25<br>Telepon No. (022) 4230150</div>
+  return `<div class="pg nf aw bpp"><div style="padding:0 6px;font-size:14px;line-height:1.35">
+<div style="margin-left:50%;font-size:11px;line-height:1.3">LAMPIRAN VIII<br>KEPUTUSAN DIREKSI PT KERETA API INDONESIA (PERSERO)<br>NOMOR : KEP.U/KM.101/IV/3/KA-2017<br>TANGGAL : 06 April 2017</div>
+<div style="text-align:center;line-height:1.4;margin:8px 0 6px"><b>PT. KERETA API INDONESIA (PERSERO)<br>KANTOR DAOP 2 BANDUNG</b><br>JALAN STASIUN SELATAN NO.25<br>Telepon No. (022) 4230150</div>
 <div style="border-top:3px double #000;margin:8px 0 10px"></div>
 <div style="text-align:center"><b>BERITA ACARA ANALISIS KEWAJARAN HARGA</b><br>PENGADAAN:<br><b>${esc(nmK(p))}</b></div>
-<p style="text-align:center;margin:12px 0 14px">NOMOR : ${esc(d.no)}</p>
+<p style="text-align:center;margin:8px 0 10px">NOMOR : ${esc(d.no)}</p>
 <div style="display:flex;gap:6px;margin:0 0 6px;text-align:justify"><span style="width:20px;flex:none">1.</span><span>Pada hari ini ${hariL(t)} dimulai pukul ${esc(k.akhJam)}, bertempat di ${esc(k.akhTempat)}, kami yang bertandatangan dibawah ini Pejabat Pengadaan Barang/Jasa dengan Metode Pengadaan Langsung yang ditetapkan dengan Surat Tugas Executive Vice President No. ${esc(String(k.surtug).replace(/DO\.2 (\d{4})/,'DO.2-$1'))}, telah menyelenggarakan analisis kewajaran Penawaran Harga dalam rangka pengadaan barang tersebut diatas</span></div>
 <div style="display:flex;gap:6px;margin:0 0 8px;text-align:justify"><span style="width:20px;flex:none">2.</span><span>Penilaian Data Administrasi dan Teknis dilaksanakan pada hari ${hariL(t).replace(' bulan ',' bulan ')} dan berdasarkan poin 1 di atas kami menyatakan bahwa terdapat 3 (tiga) perusahaan yang memenuhi syarat dan untuk diproses lanjut.</span></div>
-<table class="bd" style="margin:6px 0 14px"><tr style="height:60px"><td style="width:40px;text-align:center;vertical-align:middle"><b>No.</b></td><td style="text-align:center;vertical-align:middle"><b>NAMA PERUSAHAAN</b></td><td style="text-align:center;vertical-align:middle;width:130px"><b>JUMLAH HARGA<br>PENAWARAN<br>(Belum Termasuk PPN)</b></td><td style="text-align:center;vertical-align:middle;width:150px"><b>MASA PENYERAHAN/<br>PELAKSANAAN<br>BARANG/JASA</b></td><td style="text-align:center;vertical-align:middle;width:120px"><b>KETERANGAN</b></td></tr>${[0,1,2].map(row).join('')}</table>
+<table class="bd" style="margin:6px 0 10px"><tr style="height:48px"><td style="width:40px;text-align:center;vertical-align:middle"><b>No.</b></td><td style="text-align:center;vertical-align:middle"><b>NAMA PERUSAHAAN</b></td><td style="text-align:center;vertical-align:middle;width:130px"><b>HARGA PENAWARAN<br>(Non PPN)</b></td><td style="text-align:center;vertical-align:middle;width:150px"><b>MASA PENYERAHAN/<br>PELAKSANAAN<br>BARANG/JASA</b></td><td style="text-align:center;vertical-align:middle;width:120px"><b>KETERANGAN</b></td></tr>${[0,1,2].map(row).join('')}</table>
 <div style="display:flex;gap:6px;margin:0 0 4px"><span style="width:20px;flex:none">3.</span><span>Berdasarkan pada dokumen Penawaran Harga tersebut pada butir 3 (tiga) diatas, maka ditetapkan sebagai berikut:</span></div>
 ${[0,1,2].map(i=>`<div style="margin:0 0 2px 26px">${'abc'[i]}.&nbsp; ${R[i]?esc(R[i].nama):''} sebagai penawar terendah ${ord[i]}</div>`).join('')}
-<div style="display:flex;gap:6px;margin:10px 0 18px"><span style="width:20px;flex:none">4.</span><span>Kepada ${R[0]?esc(R[0].nama):''} akan dilakukan Klarifikasi dan Negosiasi Harga.</span></div>
+<div style="display:flex;gap:6px;margin:8px 0 12px"><span style="width:20px;flex:none">4.</span><span>Kepada ${R[0]?esc(R[0].nama):''} akan dilakukan Klarifikasi dan Negosiasi Harga.</span></div>
 <p style="text-align:center;margin:0 0 8px">Bandung, ${fmtL(t)}</p>
 <table style="width:100%"><tr>${sgn('Mengetahui :<br>Perwakilan Unit PBJ*)',SIGN.wakil,SIGN.wakilNipp,56)}${sgn('Pejabat PBJ Unit Bangunan,<br>Ketua,',SIGN.ketua,SIGN.ketuaNipp,56)}</tr></table>
 </div></div>`}
@@ -1713,20 +1719,20 @@ V.ban=()=>{const p=pkg(cur);return docView('BA Negosiasi','BA Negosiasi',banDoc(
 function banDoc(p){
   const k=rks(p),d=rowOf(p,'BA Negosiasi'),t=d.tgl,R=rank(p),nm=lowNm(p),pem=Number(k.pem)||0,spk=(p.mon&&Number(p.mon.spk))||0,awal=R.length?R[0].tw:0;
   const li=(n,tx,ind=0)=>`<div style="display:flex;gap:6px;margin:0 0 6px ${ind}px;text-align:justify"><span style="width:20px;flex:none">${n}</span><span>${tx}</span></div>`;
-  return `<div class="pg nf"><div style="border:1px solid #000;padding:22px 26px 26px;min-height:1030px">
+  return `<div class="pg nf aw bpp"><div style="border:1px solid #000;padding:16px 22px 18px;font-size:14px;line-height:1.4">
 ${kopLine()}
-<div style="text-align:center">BERITA ACARA NEGOSIASI ( BAN )</div>
-<p style="text-align:center;margin:10px 0 6px"><b>${esc(nmK(p)).toUpperCase()}</b></p>
-<p style="text-align:center;margin:0 0 14px">NOMOR : ${esc(d.no)}</p>
+<div style="text-align:center">BERITA ACARA NEGOSIASI (BAN)</div>
+<p style="text-align:center;margin:8px 0 4px"><b>${esc(nmK(p)).toUpperCase()}</b></p>
+<p style="text-align:center;margin:0 0 12px">NOMOR : ${esc(d.no)}</p>
 ${li('1.','Pada hari ini '+hariL(t)+' dimulai pukul '+esc(k.banJam)+', bertempat di '+esc(k.banTempat)+', kami yang bertanda tangan di bawah ini Pejabat Pengadaan Barang/Jasa dengan Metode Pengadaan Langsung telah menyelenggarakan Negosiasi atas Penawaran Harga untuk Pengadaan Barang/Jasa Pekerjaan '+esc(nmK(p))+' .')}
 ${li('2.','Setelah dilakukan negosiasi di dapat hasil sebagai berikut :')}
-${li('a.','Harga Penawaran semula '+(awal?rpx(awal)+' ('+esc(Terb(awal))+' Rupiah)':'')+' belum termasuk PPN;',20)}
-${li('b.','Setelah dilakukan negosiasi menjadi '+rpx(spk)+' ('+(spk?esc(Terb(spk))+' Rupiah':'')+') belum termasuk PPN;',20)}
-${li('c.','Dengan jangka masa penyerahan paling lambat '+p.pen+' ('+esc(Terb(p.pen))+') hari kalender;',20)}
-${li('d.','Masa Pemeliharaan '+pem+' ('+esc(Terb(pem))+') hari kalender terhitung sejak diterbitkannya BAST.',20)}
+${li('a.','Harga Penawaran semula <b>'+(awal?rpx(awal)+' ('+esc(Terb(awal))+' Rupiah)':'')+'</b> belum termasuk PPN;',20)}
+${li('b.','Setelah dilakukan negosiasi menjadi <b>'+rpx(spk)+' ('+(spk?esc(Terb(spk))+' Rupiah':'')+')</b> belum termasuk PPN;',20)}
+${li('c.','Dengan jangka masa penyerahan paling lambat <b>'+p.pen+' ('+esc(Terb(p.pen))+') hari kalender</b>;',20)}
+${li('d.','Masa Pemeliharaan <b>'+pem+' ('+esc(Terb(pem))+') hari kalender</b> terhitung sejak diterbitkannya BAST.',20)}
 ${li('3.','Demikian berita acara ini dibuat dengan sebenarnya')}
-<p style="text-align:right;margin:8px 60px 14px 0">Bandung, ${fmtL(t)}</p>
-<table style="width:100%"><tr>${sgn('Ketua PBJ Unit Bangunan,',SIGN.ketua,SIGN.ketuaNipp,70)}${sgn('Perwakilan Unit PBJ Daerah, *)',SIGN.wakil,SIGN.wakilNipp,70)}<td style="text-align:center;vertical-align:bottom;border:0!important">${esc(nm)}<div style="height:70px"></div><b><u>${esc(dirOf(nm))||'&nbsp;'}</u></b><br><b>Direktur</b></td></tr></table>
+<p style="text-align:right;margin:8px 60px 10px 0">Bandung, ${fmtL(t)}</p>
+<table style="width:100%"><tr>${sgn('Ketua PBJ Unit Bangunan,',SIGN.ketua,SIGN.ketuaNipp,60)}${sgn('Perwakilan Unit PBJ Daerah, *)',SIGN.wakil,SIGN.wakilNipp,60)}<td style="text-align:center;vertical-align:bottom;border:0!important">${esc(nm)}<div style="height:60px"></div><b><u>${esc(dirOf(nm))||'&nbsp;'}</u></b><br><b>Direktur</b></td></tr></table>
 </div></div>`}
 V.kp=()=>{const p=pkg(cur);return docView('Keputusan Penetapan','Keputusan Penetapan',kpDoc(p),kpmiss(p),'flat')};
 function kpDoc(p){
@@ -1736,7 +1742,7 @@ function kpDoc(p){
 <p style="text-align:center;margin:14px 0 6px"><b>PENYEDIA BARANG/JASA DENGAN METODE PENGADAAN LANGSUNG</b></p>
 <div style="border-top:3px double #000;margin:6px 0 12px"></div>
 <p style="text-align:center;margin:0 0 30px">NOMOR : ${esc(d.no)}</p>
-<p style="margin:0 0 30px">${esc(nm)}</p>
+<p style="margin:0 0 30px"><b>${esc(nm)}</b></p>
 <p style="text-align:justify;margin:0 0 6px">Dengan Nilai Pekerjaan sebesar ${rpx(spk)} (${spk?esc(Terb(spk))+' Rupiah':''}) belum termasuk PPN. Uraian Pekerjaan sebagai berikut : <b>${esc(nmK(p))}</b></p>
 <p style="margin:14px 0 14px">*) RAB dan Analisa terlampir</p>
 <p style="text-align:justify;margin:0 0 14px">Waktu Penyerahan Barang Paling Lambat ${p.pen} (${esc(Terb(p.pen))}) hari kalender terhitung sejak diterbitkan Surat Perintah Kerja (SPK) termasuk masa pengujian sampai diterbitkannya BAST Barang/Jasa dan Masa Pemeliharaan ${pem} (${esc(Terb(pem))}) hari kalender terhitung sejak diterbitkannya BAST.</p>
@@ -1788,11 +1794,11 @@ ${ro('I',pihak1(p,1))}${ro('II',pihak2(p,1))}
 <table style="margin-bottom:8px">${hd('Pekerjaan','PIHAK PERTAMA dengan ini memberikan Perintah Kerja untuk melaksanakan '+esc(nmK(p))+' sesuai dengan Surat Keputusan Penetapan Penyedia Barang/Jasa Nomor : '+esc(kp.no)+' tanggal '+fmtL(kp.tgl)+' kepada PIHAK KEDUA (selanjutnya disebut “Pekerjaan”) dan PIHAK KEDUA sepakat menerima dan melaksanakan Perintah Kerja tersebut.')}</table>
 <table style="margin-bottom:8px">${hd('Harga','Harga Pekerjaan yang disepakati oleh PARA PIHAK adalah sebesar : '+HL(rpx(spk)+' ('+(spk?esc(Terb(spk))+' Rupiah':'')+')')+', belum termasuk PPN.')}</table>
 <table style="margin-bottom:8px">${hd('Penyerahan Barang','PIHAK KEDUA wajib menyerahkan Hasil Pekerjaan paling lambat '+HL(p.pen+' ('+esc(Terb(p.pen))+')')+' Hari Kalender terhitung sejak tanggal '+HL(fmtL(t)+' s.d '+fmtL(fin.tgl))+' sudah termasuk masa pengujian sampai diterbitkannya Berita Acara Serah Terima (BAST) Hasil Pekerjaan. (apabila penyerahan Hasil Pekerjaan dilakukan secara bertahap maka klausul penyerahan Hasil Pekerjaan disesuaikan dengan ketentuan di RKS.)')}</table>
-<table style="margin-bottom:8px">${hd('Denda','Apabila PIHAK KEDUA tidak menyerahkan Hasil Pekerjaan sesuai dengan waktu yang telah ditetapkan, maka PIHAK KEDUA dikenakan sanksi denda sebesar 1‰ (satu permil) dari Nilai SPK tanpa PPN untuk setiap hari kalender keterlambatan dengan denda maksimum mencapai 5% (lima persen).')}</table>
-<table>${hd('Jaminan',`${ro('1.','PIHAK KEDUA menjamin akan melaksanakan Pekerjaan sesuai dengan SPK dan dokumen Pengadaan yang merupakan satu kesatuan dengan SPK ini, antara lain:<br>a. Kerangka Acuan Kerja (KAK) / Rencana Kerja dan Syarat-Syarat (RKS);<br>b. Berita Acara Penjelasan.')}${ro('2.','PIHAK KEDUA menjamin bahwa Hasil Pekerjaan yang diserahkan dalam kondisi baik, bebas dari cacat, baik yang terlihat maupun tersembunyi, dalam kondisi 100% baru dan siap untuk digunakan;')}${ro('3.','PIHAK KEDUA segera mengganti Hasil Pekerjaan yang diserahkan, apabila berdasarkan hasil pengujian ternyata Hasil Pekerjaan dinyatakan tidak sesuai dengan SPK ini dengan tidak mengenakan tambahan biaya;')}${ro('4.','PIHAK KEDUA menjamin mutu atas Hasil Pekerjaan berupa Barang/Jasa yang diserahkan untuk jangka waktu '+jm+' ('+esc(Terb(jm))+') hari terhitung Sejak diterbitkan BAST.')}${ro('5.','PIHAK KEDUA Membebaskan PIHAK PERTAMA dari Segala Tuntutan Kerugian PIHAK KETIGA yang timbul akibat dari Pekerjaan PIHAK KEDUA.')}`)}</table>
 </div></div>`;
   const dok=['Salinan Surat Perintah Kerja','Faktur Pajak','Nota Permohonan Pembayaran','Faktur Tagihan/Invoice atau Kuitansi dengan materai cukup','Daftar Penerimaan Barang/Jasa (DPB/J)','Berita Acara Serah Terima (BAST) Barang/Jasa yang ditandatangani bersama dengan Penyedia Barang/Jasa','Nomor rekening Bank Penyedia Barang/Jasa','Surat Jaminan Mutu dengan jangka waktu '+jm+' ('+esc(String(Terb(jm)).toLowerCase())+') hari terhitung Sejak diterbitkannya BAST','Foto Pekerjaan'];
-  const pg2=`<div class="pg nf aw"><div style="padding:10px 0;line-height:1.5">
+  const pg2=`<div class="pg nf aw"><div style="padding:0;line-height:1.38">
+<table style="margin-bottom:8px">${hd('Denda','Apabila PIHAK KEDUA tidak menyerahkan Hasil Pekerjaan sesuai dengan waktu yang telah ditetapkan, maka PIHAK KEDUA dikenakan sanksi denda sebesar 1‰ (satu permil) dari Nilai SPK tanpa PPN untuk setiap hari kalender keterlambatan dengan denda maksimum mencapai 5% (lima persen).')}</table>
+<table style="margin-bottom:8px">${hd('Jaminan',`${ro('1.','PIHAK KEDUA menjamin akan melaksanakan Pekerjaan sesuai dengan SPK dan dokumen Pengadaan yang merupakan satu kesatuan dengan SPK ini, antara lain:<br>a. Kerangka Acuan Kerja (KAK) / Rencana Kerja dan Syarat-Syarat (RKS);<br>b. Berita Acara Penjelasan.')}${ro('2.','PIHAK KEDUA menjamin bahwa Hasil Pekerjaan yang diserahkan dalam kondisi baik, bebas dari cacat, baik yang terlihat maupun tersembunyi, dalam kondisi 100% baru dan siap untuk digunakan;')}${ro('3.','PIHAK KEDUA segera mengganti Hasil Pekerjaan yang diserahkan, apabila berdasarkan hasil pengujian ternyata Hasil Pekerjaan dinyatakan tidak sesuai dengan SPK ini dengan tidak mengenakan tambahan biaya;')}${ro('4.','PIHAK KEDUA menjamin mutu atas Hasil Pekerjaan berupa Barang/Jasa yang diserahkan untuk jangka waktu '+jm+' ('+esc(Terb(jm))+') hari terhitung Sejak diterbitkan BAST.')}${ro('5.','PIHAK KEDUA Membebaskan PIHAK PERTAMA dari Segala Tuntutan Kerugian PIHAK KETIGA yang timbul akibat dari Pekerjaan PIHAK KEDUA.')}`)}</table>
 <table style="margin-bottom:8px">${hd('Pembayaran','Pembayaran dilakukan oleh PIHAK PERTAMA kepada PIHAK KEDUA setelah Pekerjaan diselesaikan dan diterima dengan baik, dengan melampirkan dokumen penagihan sebagai berikut :')}</table>
 <div style="margin:0 0 14px 164px">${dok.map((x,i)=>`<div style="display:flex;gap:6px;margin:0 0 3px"><span style="width:20px;flex:none">${'abcdefghi'[i]}.</span><span>${x};</span></div>`).join('').replace(/;<\/span><\/div>$/,'.</span></div>')}</div>
 <p style="text-align:justify;margin:0 0 18px">Demikian Surat Perintah Kerja ini dibuat dan ditandatangani oleh PARA PIHAK di atas meterai secukupnya dalam rangkap 2 (dua) dan untuk dilaksanakan sebaik-baiknya oleh PARA PIHAK.</p>
@@ -2199,19 +2205,19 @@ function bapphDoc(p){
   const rp0=v=>v>0?'Rp '+v.toLocaleString('id-ID'):'';
   const t=d.tgl,hari=DAYS[t.getUTCDay()],tglW=Terb(t.getUTCDate()),thW=Terb(t.getUTCFullYear());
   const row=n=>`<tr><td style="text-align:center">0${n+1}</td><td>${k.peserta[n]?esc(k.peserta[n]):''}</td><td style="text-align:center">${rp0(tw[n])}</td><td style="text-align:center">${p.pen} Hari Kalender</td><td></td></tr>`;
-  const sg=(r,nm,ni)=>`<td style="text-align:center;vertical-align:bottom;border:0!important">${r}<div style="height:62px"></div><b><u>${esc(nm)}</u></b><br><b>NIPP. ${esc(ni)}</b></td>`;
-  return `<div class="pg nf"><div style="border:1px solid #000;padding:22px 26px 26px;min-height:1030px">
-<div style="text-align:center;line-height:1.5">PT KERETA API INDONESIA (PERSERO)<br>KANTOR DAOP 2 BANDUNG<br>JALAN STASIUN SELATAN NO. 25 BANDUNG<br>Telepon No. (022) 4230150</div>
-<div style="border-top:3px double #000;margin:12px 0 14px"></div>
-<div style="text-align:center">BERITA ACARA PEMBUKAAN PENAWARAN HARGA (BAPPH)<br>PENGADAAN BARANG/JASA PEKERJAAN ${esc(nmK(p))}</div>
-<p style="text-align:center;margin:14px 0">${esc(d.no)}</p>
+  const sg=(r,nm,ni)=>`<td style="text-align:center;vertical-align:bottom;border:0!important">${r}<div style="height:50px"></div><b><u>${esc(nm)}</u></b><br><b>NIPP. ${esc(ni)}</b></td>`;
+  return `<div class="pg nf aw bpp"><div style="border:1px solid #000;padding:16px 22px 18px;font-size:14px;line-height:1.35">
+<div style="text-align:center;line-height:1.4">PT KERETA API INDONESIA (PERSERO)<br>KANTOR DAOP 2 BANDUNG<br>JALAN STASIUN SELATAN NO. 25 BANDUNG<br>Telepon No. (022) 4230150</div>
+<div style="border-top:3px double #000;margin:8px 0 10px"></div>
+<div style="text-align:center">BERITA ACARA PEMBUKAAN PENAWARAN HARGA (BAPPH)<br><b>${esc(nmK(p))}</b></div>
+<p style="text-align:center;margin:8px 0 10px">${esc(d.no)}</p>
 <p style="text-align:justify;margin:0 0 4px">Pada hari ini ${hari} tanggal ${tglW} bulan ${BLNF[t.getUTCMonth()]} Tahun ${thW} dimulai pukul ${esc(k.bukaJam)}, bertempat di ${esc(k.bapphTempat)}, kami yang bertandatangan di bawah ini Pejabat Pengadaan Barang/Jasa dengan Metode Pengadaan Peserta telah menyelenggarakan Pembukaan Penawaran Harga<br>Dengan hasil sebagai berikut :</p>
-<table class="bd" style="margin:6px 0 16px"><tr><td style="width:40px;text-align:center;vertical-align:middle">NO</td><td style="text-align:center;vertical-align:middle">NAMA PERUSAHAAN</td><td style="text-align:center;vertical-align:middle;width:150px">NILAI PENAWARAN<br>(Belum Termasuk PPN)</td><td style="text-align:center;vertical-align:middle;width:150px">MASA PENYERAHAN/<br>PELAKSANAAN<br>BARANG/JASA</td><td style="text-align:center;vertical-align:middle;width:130px">KETERANGAN</td></tr>${[0,1,2].map(row).join('')}</table>
-<p style="text-align:justify;margin:0 0 14px">Dari ke Tiga Penawar tersebut, maka dinyatakan dengan nilai penawaran ${low?rp0(low)+' ('+esc(Terb(low))+' Rupiah)':'. . . . . . . . . .'} dan merupakan penawar terendah yang akan kami buatkan analisa kewajaran harganya untuk kemudian kami lakukan negosiasi sebelum ditetapkan sebagai pemenang.</p>
-<p style="margin:0 0 22px">Demikian Berita Acara ini kami buat dengan sebenar-benarnya.</p>
-<p style="text-align:right;margin:0 0 10px">Bandung, ${fmtL(t)}</p>
-<p style="text-align:center;margin:0 0 6px">PEJABAT PBJ DENGAN METODE PENGADAAN LANGSUNG,</p>
-<table style="width:100%;margin-bottom:22px"><tr>${sg('Ketua,',SIGN.ketua,SIGN.ketuaNipp)}${sg('Anggota,',SIGN.tim2,SIGN.tim2Nipp)}${sg('Anggota,',SIGN.tim3,SIGN.tim3Nipp)}</tr></table>
+<table class="bd" style="margin:6px 0 10px"><tr><td style="width:40px;text-align:center;vertical-align:middle">NO</td><td style="text-align:center;vertical-align:middle">NAMA PERUSAHAAN</td><td style="text-align:center;vertical-align:middle;width:150px">NILAI PENAWARAN<br>(Belum Termasuk PPN)</td><td style="text-align:center;vertical-align:middle;width:150px">MASA PENYERAHAN/<br>PELAKSANAAN<br>BARANG/JASA</td><td style="text-align:center;vertical-align:middle;width:130px">KETERANGAN</td></tr>${[0,1,2].map(row).join('')}</table>
+<p style="text-align:justify;margin:0 0 8px">Dari ke Tiga Penawar tersebut, maka dinyatakan dengan nilai penawaran ${low?rp0(low)+' ('+esc(Terb(low))+' Rupiah)':'. . . . . . . . . .'} dan merupakan penawar terendah yang akan kami buatkan analisa kewajaran harganya untuk kemudian kami lakukan negosiasi sebelum ditetapkan sebagai pemenang.</p>
+<p style="margin:0 0 10px">Demikian Berita Acara ini kami buat dengan sebenar-benarnya.</p>
+<p style="text-align:right;margin:0 0 6px">Bandung, ${fmtL(t)}</p>
+<p style="text-align:center;margin:0 0 4px">PEJABAT PBJ DENGAN METODE PENGADAAN LANGSUNG,</p>
+<table style="width:100%;margin-bottom:12px"><tr>${sg('Ketua,',SIGN.ketua,SIGN.ketuaNipp)}${sg('Anggota,',SIGN.tim2,SIGN.tim2Nipp)}${sg('Anggota,',SIGN.tim3,SIGN.tim3Nipp)}</tr></table>
 <table class="bd"><tr><td style="width:40px;text-align:center"><b>No</b></td><td style="text-align:center"><b>Nama Perusahaan</b></td><td style="text-align:center"><b>Nama dan Jabatan</b></td><td style="text-align:center;width:150px"><b>TandaTangan</b></td></tr>${[0,1,2].map(n=>`<tr style="height:32px"><td style="text-align:center">0${n+1}</td><td>${k.peserta[n]?esc(k.peserta[n]):''}</td><td></td><td></td></tr>`).join('')}</table>
 </div></div>`}
 V.ceklist=()=>{const p=pkg(cur),k=rks(p),miss=[];if(!k.peserta.some(Boolean))miss.push('peserta');
@@ -2524,7 +2530,7 @@ function fixColonP(){document.querySelectorAll('.paper p').forEach(p=>{if(p.data
   const m=p.innerHTML.match(/^([A-Za-z][A-Za-z .\/()]{0,30}?)\s*:\s+(\S[\s\S]*)$/);if(!m)return;p.dataset.cf=1;p.style.display='flex';
   p.innerHTML=`<span style="flex:none;white-space:pre">${m[1]} </span><span style="padding-left:.75em;text-indent:-.75em">: ${m[2]}</span>`})}
 function render(keep){try{render0(keep);fitPaper();fixColon();fixColonP()}catch(e){console.error(e);const a=document.getElementById('app');if(a){a.style.maxWidth='none';a.innerHTML='<div class="panel"><div class="note" style="border-left:4px solid #B3261E"><b>Halaman gagal ditampilkan.</b> Kirim tangkapan layar pesan ini ke Claude.<br><code style="word-break:break-all">'+esc(String(e&&e.message))+'</code><br><small>'+esc(String(e&&e.stack||'').split('\n').slice(1,4).join(' | '))+'</small></div></div>'}}}
-function render0(keep){P.forEach(p=>{if(p.mon){const nm=String(p.mon.pekerjaan||'').trim();if(nm)p.nama=nm}p.ppn=12;p.ret=180;p.rks=p.rks||{};p.rks.jaminan=180;try{const w=lowNm(p);if(w&&p.mon)p.mon.mitra=w}catch(_){}});MON.forEach(r=>{r.tarif=12});
+function render0(keep){try{mitNormAll()}catch(_){}P.forEach(p=>{if(p.mon){const nm=String(p.mon.pekerjaan||'').trim();if(nm)p.nama=nm}p.ppn=12;p.ret=180;p.rks=p.rks||{};p.rks.jaminan=180;try{const w=lowNm(p);if(w&&p.mon)p.mon.mitra=w}catch(_){}});MON.forEach(r=>{r.tarif=12});
   let h=(location.hash||'').replace('#','');if(!(h in TITLES))h='';
   if(h==='mitra'){inTab='mitra';h='input';lastHash='input';try{history.replaceState(null,'','#input')}catch(_){}}
   const key=h===''?'home':h;if(h!=='input')mSel=null;
@@ -2532,7 +2538,7 @@ function render0(keep){P.forEach(p=>{if(p.mon){const nm=String(p.mon.pekerjaan||
   document.getElementById('app').innerHTML=V[key]();
   if(key==='peta')setTimeout(ptInit,0);
   const kpv=window._keepPv;window._keepPv=false;document.body.classList.remove('pv');
-  {let st=document.getElementById('pgsize');const L=!!document.querySelector('.pg.land,.pg.rbp');if(L&&!st){st=document.createElement('style');st.id='pgsize';st.textContent=document.querySelector('.pg.rbp')?'@page{size:A4 portrait;margin:0}':'@page{size:A4 landscape;margin:0}';document.head.appendChild(st)}else if(!L&&st)st.remove()}
+  {let st=document.getElementById('pgsize');const L=!!document.querySelector('.pg.land,.pg.rbp');if(L&&!st){st=document.createElement('style');st.id='pgsize';st.textContent=document.querySelector('.pg.rbp')?'@page{size:A4 portrait;margin:0}':'@page{size:A4 landscape;margin:0}';document.body.appendChild(st)}else if(!L&&st)st.remove()}
   {const pp=document.querySelector('.paper');if(pp)pp.dataset.k=key}
   docNav(key);if(kpv&&document.getElementById('docnav'))document.body.classList.add('pv');
   if(key==='baru'){if(editId===null)fillFromMon(document.getElementById('f_no').value);else{angUI();updSpkDate()}}
@@ -3098,7 +3104,7 @@ document.addEventListener('click',e=>{
     if(act==='pv-off'){document.body.classList.remove('pv');return}
     if(act==='doc-copy'){rksCopy();return}
     if(act==='mit-add'){MIT.push(Object.fromEntries(MKEYS.map(k=>[k,''])));mSel=MIT.length-1;render(true);window.scrollTo(0,0);return}
-    if(act==='mit-close'){mSel=null;render(true);return}
+    if(act==='mit-close'){if(mSel!==null&&MIT[mSel]){const o=MIT[mSel].nama;mitNorm(MIT[mSel]);if(o!==MIT[mSel].nama){try{mitRename(o,MIT[mSel].nama)}catch(_){}}}mSel=null;render(true);return}
     if(act==='mit-del'){if(a.dataset.armed){MIT.splice(mSel,1);mSel=null;render(true)}else{a.dataset.armed='1';a.textContent='Yakin hapus?'}return}
     if(act==='mit-copy'){const T=[MHDR.join('\t')].concat(mitOrder().map(i=>MIT[i]).map(r=>MKEYS.map(k=>String(r[k]||'').replace(/[\t\n]+/g,' ')).join('\t'))).join('\n');const msg=document.getElementById('mcpmsg');
       (navigator.clipboard?navigator.clipboard.writeText(T):Promise.reject()).then(()=>{msg.textContent='Tabel tersalin. Tempel di Excel dengan Ctrl+V.'}).catch(()=>{msg.textContent='Penyalinan otomatis ditolak browser. Pilih isi tabel secara manual lalu salin.'});return}
@@ -3418,6 +3424,6 @@ else try{
 }catch(e){console.error(e);window.__fbDone(false)}
 </script>
 
-<script>(function(){function f(){let st=document.getElementById('pgsize');const rb=!!document.querySelector('.pg.rbp'),L=rb||!!document.querySelector('.pg.land');if(L){if(!st){st=document.createElement('style');st.id='pgsize';document.head.appendChild(st)}st.textContent=rb?'@page{size:A4 portrait;margin:0}':'@page{size:A4 landscape;margin:0}'}else if(st)st.remove()}window.addEventListener('beforeprint',f);window.matchMedia&&matchMedia('print').addListener&&matchMedia('print').addListener(f);let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(f,60)}).observe(document.body,{childList:true,subtree:true});f();window.__pgf=f})()</script>
+<script>(function(){function f(){let st=document.getElementById('pgsize');const rb=!!document.querySelector('.pg.rbp'),L=rb||!!document.querySelector('.pg.land');if(L){if(!st){st=document.createElement('style');st.id='pgsize';document.body.appendChild(st)}else if(st.parentNode!==document.body)document.body.appendChild(st);st.textContent=rb?'@page{size:A4 portrait;margin:0}':'@page{size:A4 landscape;margin:0}'}else if(st)st.remove()}window.addEventListener('beforeprint',f);window.matchMedia&&matchMedia('print').addListener&&matchMedia('print').addListener(f);let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(f,60)}).observe(document.body,{childList:true,subtree:true});f();window.__pgf=f})()</script>
 </body>
 </html>
