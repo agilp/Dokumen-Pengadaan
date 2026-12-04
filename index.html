@@ -1928,16 +1928,16 @@ function bappLampDoc(p){
   const KI=kItems(p),cl=c+';vertical-align:top',row=(x,st='')=>`<tr><td colspan="9" style="${B}padding:1px 4px;${st}">${x}</td></tr>`;
   const items=KI?KI.filter(x=>x.t==='h'||x.t==='i').map(x=>x.t==='h'?`<tr><td style="${cl}"><b>${esc(x.l||'')}</b></td><td style="${cl};text-align:left"><b>${esc(x.uraian||'')}</b></td>${('<td style="'+cl+'"></td>').repeat(7)}</tr>`:`<tr><td style="${cl}">${esc(String(x.no||''))}</td><td style="${cl};text-align:left">${esc(x.uraian||'')}</td><td style="${cl}">${f2n(Number(x.vol)||0)}</td><td style="${cl}">${esc(x.sat||'')}</td><td style="${cl}">${f2n(Number(x.vol)||0)}</td><td style="${cl}">${esc(x.sat||'')}</td><td style="${cl}">-</td><td style="${cl}">${esc(x.sat||'')}</td><td style="${cl}"></td></tr>`).join(''):Array.from({length:3},()=>`<tr><td style="${c};height:8px"></td><td style="${c}"></td><td colspan="7" style="${c}"></td></tr>`).join('');
   const sg=(r,n,ni)=>`<td style="border:0!important;padding:0;width:33.3%;text-align:center;vertical-align:top">${r}<div style="height:58px"></div><b><u>${esc(n)||'&nbsp;'}</u></b><br>NIPP. ${esc(ni)||'……………….'}</td>`;
-  return `<div class="pg lp nf"${KI?' style="height:auto!important;min-height:297mm!important;overflow:visible!important"':''}><div style="padding:6px 12px;line-height:1.25;font-size:11px">
+  return `<div class="pg nf aw" style="height:auto!important;min-height:297mm!important;overflow:visible!important;padding:14mm 9mm!important"><div style="font-family:'Times New Roman',Times,serif;font-size:10.5px;line-height:1.3">
 <table style="width:100%;border-collapse:collapse;table-layout:fixed">
 <colgroup><col style="width:5%"><col style="width:35%"><col style="width:7%"><col style="width:6%"><col style="width:7%"><col style="width:6%"><col style="width:7%"><col style="width:6%"><col style="width:11%"></colgroup>
-${row('<b>PT. KERETA API INDONESIA (PERSERO)</b>','text-align:center;font-size:13px;padding:3px')}
-${row('<b>LAMPIRAN BERITA ACARA PENGUJIAN BARANG/JASA</b>','text-align:center;font-size:13px;padding:3px')}
+${row('<b>PT. KERETA API INDONESIA (PERSERO)</b>','text-align:center;font-size:15px;padding:3px')}
+${row('<b>LAMPIRAN BERITA ACARA PENGUJIAN BARANG/JASA</b>','text-align:center;font-size:15px;padding:3px')}
 ${row(`<span style="display:inline-block;margin-left:54%;width:14%">Nomor Dokumen</span>: ${esc(d.no)}`)}
 ${row(`<span style="display:inline-block;margin-left:54%;width:14%">Tanggal</span>: ${fmtL(t)}`)}
 <tr><td colspan="2" style="${c};padding:4px"><b>PEKERJAAN :</b></td><td colspan="7" style="${c};padding:4px"><b>${esc(nmK(p)).toUpperCase()}</b></td></tr>
-<tr style="font-size:9.5px">${th('NO').replace('<td','<td rowspan="2"')}${th('URAIAN PEKERJAAN').replace('<td','<td rowspan="2"')}${th('VOLUME KONTRAK').replace('<td','<td colspan="2"')}${th('VOLUME REALISASI').replace('<td','<td colspan="2"')}${th('VOLUME SISA').replace('<td','<td colspan="2"')}${th('KETERANGAN').replace('<td','<td rowspan="2"')}</tr>
-<tr style="font-size:9.5px">${['VOLUME','SATUAN','VOLUME','SATUAN','VOLUME','SATUAN'].map(x=>th(x)).join('')}</tr>
+<tr style="font-size:10.5px">${th('NO').replace('<td','<td rowspan="2"')}${th('URAIAN PEKERJAAN').replace('<td','<td rowspan="2"')}${th('VOLUME KONTRAK').replace('<td','<td colspan="2"')}${th('VOLUME REALISASI').replace('<td','<td colspan="2"')}${th('VOLUME SISA').replace('<td','<td colspan="2"')}${th('KETERANGAN').replace('<td','<td rowspan="2"')}</tr>
+<tr style="font-size:10.5px">${['VOLUME','SATUAN','VOLUME','SATUAN','VOLUME','SATUAN'].map(x=>th(x)).join('')}</tr>
 ${items}
 <tr><td colspan="2" style="${B}padding:1px 2px;vertical-align:top">Kesimpulan Penguji :</td><td colspan="7" style="${B}padding:1px 2px;text-align:justify">Seluruh / sebagian*) barang / jasa yang diuji baik mutu / maupun jumlah barang telah / belum*) memenuhi persyaratan teknis sebagaimana yang ditetapkan di dalam Surat Perintah Kerja / Surat Perjanjian sebagaimana butir 1 huruf a.</td></tr>
 ${row('Bandung, '+fmtL(t),'text-align:center')}
@@ -1972,7 +1972,7 @@ function bastDoc(p){
   const row=(n,a,tx)=>`<table style="width:100%;margin:0 0 12px"><tr><td style="width:26px;vertical-align:top">${n}</td><td style="width:158px;vertical-align:top">${a}</td><td style="width:14px;vertical-align:top">:</td><td style="text-align:justify;vertical-align:top">${tx}</td></tr></table>`;
   const blk=(a,b)=>`<table style="width:100%;margin:0 0 12px"><tr><td style="width:184px;vertical-align:top"><u>${a}</u></td><td style="width:14px;vertical-align:top">:</td><td style="text-align:justify;vertical-align:top">${b}</td></tr></table>`;
   return `<div class="pg nf"><div style="padding:6px 16px 8px;line-height:1.5;font-size:13px;min-height:990px">
-<div style="height:76px">${kopTop(46,140)}</div>
+<div style="height:60px">${kopTop(38,115)}</div>
 <p style="text-align:center;margin:10px 0 0">BERITA ACARA SERAH TERIMA BARANG / JASA PEKERJAAN</p><p style="text-align:center;margin:0 0 14px">NOMOR : ${esc(d.no)}</p>
 <p style="text-align:justify;margin:0 0 12px">Pada hari ini ${hariL(t).replace(' Tahun ',' tahun ')} (${tglN(t)}), kami yang bertanda tangan di bawah ini :</p>
 ${row('1',HL(esc(SIGN.terima)),'Assistant Manager Bangunan Dinas Non Stasiun selaku Pejabat Penerima hasil Pengadaan Barang / Jasa Pekerjaan Prasarana Kereta Api Dinas Unit Bangunan Daop 2 PT. KERETA API INDONESIA (Persero) jalan Stasiun Selatan N0.25 Bandung yang dibentuk berdasarkan Surat Tugas Executive Vice President Daerah Operasi 2 Bandung Nomor : KH.204/XII/3/DO.2-2022 tanggal 22 Desember 2022 Selanjutnya disebut '+HL('PIHAK PERTAMA')+'.')}
@@ -1984,7 +1984,7 @@ ${kopBot()}
 </div></div>`}
 V.lembar=()=>{const p=pkg(cur);return docView('Lembar Pemeriksaan Dokumen','Lembar Pemeriksaan Dokumen',lembarDoc(p),kpmiss(p),'flat')};
 function lembarDoc(p){
-  const k=rks(p),sg=rowOf(p,'Surat Perintah Kerja (SPK)'),c='border:1px solid #000;font-size:9px;line-height:1.08;padding:0 4px',ck='&#8730;';
+  const k=rks(p),sg=rowOf(p,'Surat Perintah Kerja (SPK)'),c='border:1px solid #000;font-size:9.5px;line-height:1.15;padding:.6px 4px',ck='&#8730;';
   const rr=nm=>rowOf(p,nm);
   const rpb=v=>v>0?'Rp '+Number(v).toLocaleString('id-ID')+'<span style="font-size:10px"> (Belum Termasuk PPN)</span>':'';
   const line=(no,nm,st,nomor,tgl,ket,sub)=>`<tr><td style="${c};text-align:center;padding:0 1px">${no}</td><td style="${c}${sub?';padding-left:14px':''}">${nm}</td><td style="${c};text-align:center;width:36px">${st===1?ck:''}</td><td style="${c};text-align:center;width:36px">${st===2?ck:''}</td><td style="${c};text-align:center;width:36px">${st===3?ck:''}</td><td style="${c}">${nomor||''}</td><td style="${c};white-space:nowrap">${tgl?fmtL(tgl):''}</td><td style="${c}">${ket||''}</td></tr>`;
@@ -2037,7 +2037,7 @@ function lembarDoc(p){
 <table style="margin-bottom:6px;font-size:12px"><tr><td style="width:80px">UNIT</td><td>: BANGUNAN DAOP 2 BANDUNG</td></tr><tr><td>PEKERJAAN</td><td>: <b>${esc(nmK(p))}</b></td></tr></table>
 <table style="width:100%;border-collapse:collapse;table-layout:fixed"><colgroup><col style="width:20px"><col style="width:25%"><col style="width:42px"><col style="width:42px"><col style="width:36px"><col style="width:23%"><col style="width:12%"><col></colgroup><tr><td rowspan="2" style="${c};text-align:center"><b>NO</b></td><td rowspan="2" style="${c};text-align:center"><b>KELENGKAPAN DOKUMEN</b></td><td colspan="2" style="${c};text-align:center"><b>ADA</b></td><td rowspan="2" style="${c};text-align:center"><b>TIDAK ADA</b></td><td rowspan="2" style="${c};text-align:center"><b>NOMOR</b></td><td rowspan="2" style="${c};text-align:center"><b>TANGGAL</b></td><td rowspan="2" style="${c};text-align:center"><b>KETERANGAN</b></td></tr>
 <tr><td style="${c};text-align:center"><b>SESUAI</b></td><td style="${c};text-align:center"><b>TIDAK SESUAI</b></td></tr>${D.join('')}</table>
-<table style="width:100%;margin-top:10px;font-size:12px"><tr><td style="vertical-align:top">DITERIMA DI UNIT PBJ<br>TGL.<br><br>KEMBALI KE USER<br>TGL.</td><td style="text-align:right;vertical-align:top">an. UNIT PBJ DAOP 2 BANDUNG<div style="height:46px"></div>………………………………..<br>NIPP. ……………</td></tr></table>
+<table style="width:100%;margin-top:16px;font-size:12px"><tr><td style="vertical-align:top">DITERIMA DI UNIT PBJ<br>TGL.<br><br>KEMBALI KE USER<br>TGL.</td><td style="text-align:right;vertical-align:top">an. UNIT PBJ DAOP 2 BANDUNG<div style="height:56px"></div>………………………………..<br>NIPP. ……………</td></tr></table>
 </div></div>`}
 
 /* ---------- Lampiran analisis kewajaran per mitra ---------- */
@@ -3120,7 +3120,7 @@ document.addEventListener('click',e=>{
     if(act==='tl-print'){tlPrint();return}
     if(act==='tl-printall'){tlPrintAll();return}
     if(act==='rs-print'){if(window._rsI==null||!MON[window._rsI]){const h=document.getElementById('rs_hint');if(h)h.textContent='Klik dulu satu baris pekerjaan, lalu tekan Cetak PDF';return}
-      const st=document.createElement('style');st.id='rsprint';st.textContent='@page{size:A4 landscape;margin:9mm}';document.head.appendChild(st);document.body.classList.add('prs');const done=()=>{document.body.classList.remove('prs');const x=document.getElementById('rsprint');if(x)x.remove();window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),60);return}
+      const st=document.createElement('style');st.id='rsprint';st.textContent='@page{size:A4 landscape;margin:9mm}';document.body.appendChild(st);document.body.classList.add('prs');const done=()=>{document.body.classList.remove('prs');const x=document.getElementById('rsprint');if(x)x.remove();window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),60);return}
     if(act==='mon-copy'&&monTab.ang==='CAPEX'){const L=MON.map((r,i)=>[cpMig(r),i]).filter(([r])=>angOf(r)==='CAPEX');const A=Math.max(1,...L.map(([r])=>r.adds.length)),T2=Math.max(1,...L.map(([r])=>r.tms.length));
       const H=['No','Pekerjaan','WBS','ATDP','Kontrak Pihak 1','Kontrak Pihak 2','Kontrak Tanggal','MPPL','Kontrak Nilai'];for(let j=0;j<A;j++)H.push('Add '+ROM[j]+' Pihak 1','Add '+ROM[j]+' Pihak 2','Add '+ROM[j]+' Nilai','Add '+ROM[j]+' Tanggal');for(let j=0;j<T2;j++)H.push('Termin '+(j+1)+' Ke','Termin '+(j+1)+' %','Termin '+(j+1)+' Nilai','Termin '+(j+1)+' Minggu Ke','RPHP '+(j+1)+' No.','RPHP '+(j+1)+' Tanggal','BAK/BAST '+(j+1)+' No.','BAK/BAST '+(j+1)+' Tanggal');
       const T=[H.join('\t')].concat(L.map(([r,i])=>{const v=[monNo(r,i),r.pekerjaan,r.wbs,r.atdp,r.kp1,r.kp2,r.ktgl,r.kmppl,r.knilai];for(let j=0;j<A;j++){const x=r.adds[j]||{};v.push(x.p1,x.p2,x.n,x.t)}for(let j=0;j<T2;j++){const x=r.tms[j]||{};v.push(x.ke,x.p,x.n,x.mg,x.rn,x.rt,x.bn,x.bt)}return v.map(x=>String(x??'').replace(/[\t\n]+/g,' ')).join('\t')})).join('\n');
@@ -3337,7 +3337,7 @@ function tlPrint(){const p=pkg(cur),s=stat(p);const old=document.getElementById(
   const d=document.createElement('div');d.id='tlprint';d.innerHTML=`${KOP.top?`<img class="tpk" src="${KOP.top}" alt="">`:''}<h1>TIMELINE PENGADAAN</h1><h2>Paket ${esc(p.no)} · ${esc(p.nama)}</h2>
    <div class="tpi"><span><small>Nilai RAB (sebelum PPN)</small><b>${rp(p.rab)}</b></span><span><small>Termasuk PPN ${p.ppn}%</small><b>${rp(withPPN(p.rab))}</b></span><span><small>Masa pelaksanaan</small><b>${p.pen} hari kalender</b></span><span><small>Progres</small><b>${s.s} dari ${s.t} dokumen (${s.pct}%)</b></span></div>
    <table><thead><tr><th>No</th><th>Dokumen</th><th>Nomor</th><th>Tanggal</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table><p class="tpf">Dicetak ${DAYS[TODAY.getUTCDay()]}, ${fmt(TODAY)}</p>`;
-  document.body.appendChild(d);const st=document.createElement('style');st.id='tlpst';st.textContent='@page{size:A4 portrait;margin:12mm}';document.head.appendChild(st);document.body.classList.add('ptl');
+  document.body.appendChild(d);const st=document.createElement('style');st.id='tlpst';st.textContent='@page{size:A4 portrait;margin:12mm}';document.body.appendChild(st);document.body.classList.add('ptl');
   const done=()=>{document.body.classList.remove('ptl');const a=document.getElementById('tlprint');if(a)a.remove();const b=document.getElementById('tlpst');if(b)b.remove();window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),80)}
 function showResumeCx(i,r,b,h){cpMig(r);const s=cpSum(r),D=x=>x?fmt(d0(x)):'-',R=n=>n||n===0?rp(n):'-',v=x=>x&&x!=='-'?esc(x):'-',row=(l,x)=>`<div class="rr"><span>${l}</span><b>${x}</b></div>`;
   const adds=r.adds.filter(x=>x.p1||x.p2||Number(x.n)||x.t),tms=r.tms.filter(x=>x.ke||x.p||Number(x.n)||x.rn||x.bn);
