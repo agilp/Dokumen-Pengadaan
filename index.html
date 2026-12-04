@@ -3318,11 +3318,12 @@ async function boot(){
 let SIGN_AT=null;
 const KT_NEW=()=>SIGN_AT&&SIGN_AT.getTime()>Date.UTC(2026,8,14);
 (()=>{let kn=SIGN.ketua,kp=SIGN.ketuaNipp;Object.defineProperty(SIGN,'ketua',{get:()=>KT_NEW()?'SINGGIH SUTRISNO':kn,set:v=>{kn=v},enumerable:true,configurable:true});Object.defineProperty(SIGN,'ketuaNipp',{get:()=>KT_NEW()?'64486':kp,set:v=>{kp=v},enumerable:true,configurable:true})})();
+(()=>{let jb=SIGN.jabatan;Object.defineProperty(SIGN,'jabatan',{get:()=>KT_NEW()&&!/^PYMT /.test(jb)?'PYMT '+jb:jb,set:v=>{jb=v},enumerable:true,configurable:true})})();
 const ketuaOf=k=>KT_NEW()?'SINGGIH SUTRISNO':k.ketua;
 (()=>{const dm={};DOCMAP.forEach(([n,k])=>{if(!dm[k])dm[k]=n});
   Object.keys(dm).forEach(key=>{const orig=V[key];if(typeof orig!=='function')return;
     V[key]=function(){const p=pkg(cur);let r;try{r=p&&rowOf(p,dm[key])}catch(_){}SIGN_AT=r&&r.tgl&&r.tgl.getTime?r.tgl:null;
-      try{let h=orig.apply(this,arguments);if(KT_NEW()&&typeof h==='string')h=h.replace(/(^|[^A-Za-z])Ketua(?=,| PBJ| Pejabat| Pengadaan)/g,'$1PYMT Ketua').replace(/>KETUA</g,'>PYMT KETUA<');return h}finally{SIGN_AT=null}}})})();
+      try{let h=orig.apply(this,arguments);if(KT_NEW()&&typeof h==='string')h=h.replace(/(^|[^A-Za-z])Ketua(?=,| PBJ| Pejabat| Pengadaan)/g,'$1PYMT Ketua').replace(/>KETUA</g,'>PYMT KETUA<').replace(/(^|[^A-Za-z])KETUA(?= PBJ| PEJABAT| PENGADAAN)/g,'$1PYMT KETUA');return h}finally{SIGN_AT=null}}})})();
 setTimeout(render,0);
 boot();
 
