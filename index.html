@@ -873,9 +873,9 @@ const MKEYS=['nama','direktur','aktaNo','aktaTgl','aktaUbah','aktaUbahT','email'
 const MHDR=['Nama PT','Direktur','Akta No.','Tanggal','Akta Perubahan','Tanggal','E-Mail','Alamat','Notaris','Lokasi','No. Kepmenkumham Pendirian','Tanggal Kepmenkumham Pendirian','No. Kepmenkumham Perubahan','Tanggal Kepmenkumham Perubahan','TDP/NIB','Tanggal TDP/NIB','PKP','Tanggal PKP','NPWP','SIUP/IUJK/SBUJK','Tanggal SIUP/IUJK/SBUJK','Masa Aktif','Referensi Bank','Tanggal Referensi Bank','No. Rekening','Bank','A.n No. Rekening'];
 const MDATE=['aktaTgl','aktaUbahT','kpmPT','kpmUT','nibT','pkpT','siupT','refBankT'];
 const MMAP={'namapt':'nama','pt.':'nama','pt':'nama','namaperusahaan':'nama','namapt.':'nama','direktur':'direktur','aktano.':'aktaNo','aktano':'aktaNo','aktaperubahan':'aktaUbah','e-mail':'email','email':'email','alamat':'alamat','notaris':'notaris','lokasi':'lokasi','no.kepmenkumhampendirian':'kpmP','tanggalkepmenkumhampendirian':'kpmPT','no.kepmenkumhamperubahan':'kpmU','tanggalkepmenkumhamperubahan':'kpmUT','tdp/nib':'nib','tanggaltdp/nib':'nibT','pkp':'pkp','tanggalpkp':'pkpT','npwp':'npwp','siup/iujk/sbujk':'siup','tanggalsiup/iujk/sbujk':'siupT','masaaktif':'aktif','referensibank':'refBank','tanggalreferensibank':'refBankT','no.rekening':'noRek','bank':'bank','a.nno.rekening':'anRek','a.n.no.rekening':'anRek'};
-const mitTc=s=>String(s==null?'':s).replace(/\s+/g,' ').trim().split(' ').map(w=>{if(!w)return w;if(/^(PT|CV|UD|RT|RW|II|III|IV|VI|VII|VIII|IX|XI|XII)[.,;]?$/i.test(w))return w.toUpperCase();if(/^[A-Z]{2,3}[.,]?$/.test(w)&&!/^(DAN|DI|KE|NO|JL|JLN|YA)[.,]?$/.test(w))return w;return w.toLowerCase().replace(/(^|[-\/(.])([a-z])/g,(m,a,b)=>a+b.toUpperCase())}).join(' ');
+const mitTc=s=>String(s==null?'':s).replace(/\s+/g,' ').trim().split(' ').map(w=>{if(!w)return w;if(/^(PT|CV|UD|RT|RW|II|III|IV|VI|VII|VIII|IX|XI|XII)[.,;]?$/i.test(w))return w.toUpperCase();if(/^[A-Z]{2,3}[.,]?$/.test(w)&&!/^(DAN|DI|KE|NO|JL|JLN|YA)[.,]?$/.test(w))return w;return w.toLowerCase().replace(/(^|[-\/(.])([a-z])/g,(m,a,b)=>a+b.toUpperCase())}).join(' ').replace(/\b(Rt|Rw)\b/g,m=>m.toUpperCase()).replace(/\b(\d+)([a-z])\b/g,(m,n,l)=>n+l.toUpperCase());
 const MTC=['nama','alamat','notaris','lokasi','bank','anRek','refBank'];
-const mitNorm=o=>{MTC.forEach(k=>{if(typeof o[k]==='string'&&o[k])o[k]=mitTc(o[k])});if(typeof o.direktur==='string'&&o.direktur)o.direktur=o.direktur.replace(/\s+/g,' ').trim().toUpperCase();return o};
+const mitNorm=o=>{if(typeof o.email==='string')o.email=o.email.trim().toLowerCase();MTC.forEach(k=>{if(typeof o[k]==='string'&&o[k])o[k]=mitTc(o[k])});if(typeof o.direktur==='string'&&o.direktur)o.direktur=o.direktur.replace(/\s+/g,' ').trim().toUpperCase();return o};
 function mitNormAll(){let ch=false;MIT.forEach(m=>{const old=m.nama,b=JSON.stringify(m);mitNorm(m);if(JSON.stringify(m)!==b){ch=true;if(old!==m.nama){try{mitRename(old,m.nama)}catch(_){}}}});return ch}
 function parseMitra(sheets){
   const out=[];
@@ -1400,7 +1400,7 @@ const RK_T=(t,m=48)=>`<p style="margin:0 0 5px ${m}px;text-align:left">${t}</p>`
 const RK_T1=t=>RK_T(t,24),RK_T2=t=>RK_T(t,72);
 const RK_I=(lv,l,t)=>RK_L(48+lv*24,l,t);
 const RK_J=(l,t)=>RK_L(24,l,t);
-const RK_KV=(k,v)=>`<p style="margin:0 0 2px 72px;text-align:left"><span style="display:inline-block;width:80px">${k}</span>: ${v}</p>`;
+const RK_KV=(k,v)=>`<div style="display:flex;align-items:flex-start;margin:0 0 2px 72px;text-align:left"><span style="width:80px;flex:none">${k}</span><span style="width:14px;flex:none">:</span><span style="flex:1;text-align:left">${v}</span></div>`;
 
 function rksDoc(p){
   const k=rks(p),g=gen(p),d=g.find(x=>x.dok.startsWith('Rencana Kerja dan Syarat'));
@@ -1408,7 +1408,7 @@ function rksDoc(p){
   const dtl=s=>s?DAYS[d0(s).getUTCDay()]+', '+fmtL(d0(s)):dots;
   const nama=esc(p.nama),ppnW=terb(p.ppn)+' perseratus';
   const peserta=[0,1,2].map(n=>{const nm=k.peserta[n],m=nm?mitF(nm):null;
-    return RK_I(0,(n+1)+'.','<b>'+(nm?esc(nm):'(belum dipilih)')+'</b>')+RK_KV('Alamat',m&&m.alamat?esc(m.alamat):'-')+RK_KV('E-mail',m&&m.email?esc(m.email):'-')}).join('');
+    return RK_I(0,(n+1)+'.','<b>'+(nm?esc(nm):'(belum dipilih)')+'</b>')+RK_KV('Alamat',m&&m.alamat?esc(mitTc(m.alamat)):'-')+RK_KV('E-mail',m&&m.email?esc(String(m.email).toLowerCase()):'-')}).join('');
   const row=(a,b)=>`<tr><td style="width:150px">${a}</td><td style="width:14px">:</td><td>${b}</td></tr>`;
   return `
 <div style="text-align:center"><b>PT KERETA API INDONESIA (PERSERO)</b><br><b>DAERAH OPERASI 2 BANDUNG</b><br>Jl. Stasiun Selatan No. 25 Bandung<br>Telepon: (022) 4237874<br>Email: <i>bangunan.daop2@kereta-api.co.id</i></div>
