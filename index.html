@@ -2195,7 +2195,7 @@ function aanwDoc(p){
 <p style="text-align:center;margin:0 0 10px">Pejabat Pengadaan Barang /Jasa</p>
 <table style="width:100%;margin-bottom:56px"><tr>${sg('Ketua Pengadaan Barang/Jasa<br>Unit Bangunan',SIGN.ketua,SIGN.ketuaNipp)}${sg('Anggota Pengadaan Barang/Jasa<br>Unit Bangunan',SIGN.tim3,SIGN.tim3Nipp)}${sg('Anggota Pengadaan Barang/Jasa<br>Unit Bangunan',SIGN.tim2,SIGN.tim2Nipp)}</tr></table>
 <p style="margin:0 0 10px 24px">Wakil Peserta Yang Hadir :</p>
-<table class="bd" style="width:100%"><tr><td style="width:40px;text-align:center"><b>No</b></td><td style="text-align:center"><b>Nama Perusahaan</b></td><td style="text-align:center"><b>Nama dan Jabatan</b></td><td style="text-align:center;width:150px"><b>Tanda Tangan</b></td></tr>${[0,1,2].map(n=>`<tr style="height:32px"><td style="text-align:center">0${n+1}</td><td>${k.peserta[n]?esc(k.peserta[n]):''}</td><td></td><td></td></tr>`).join('')}</table></div>`}
+<table class="bd" style="width:100%"><tr><td style="width:40px;text-align:center"><b>No</b></td><td style="text-align:center"><b>Nama Perusahaan</b></td><td style="text-align:center"><b>Nama dan Jabatan</b></td><td style="text-align:center;width:150px"><b>Tanda Tangan</b></td></tr>${[0,1,2].map(n=>`<tr style="height:32px"><td style="text-align:center">0${n+1}</td><td>${k.peserta[n]?esc(String(k.peserta[n]).toUpperCase()):''}</td><td></td><td></td></tr>`).join('')}</table></div>`}
 V.bapph=()=>{const p=pkg(cur),k=rks(p),miss=[];if(!k.peserta.some(Boolean))miss.push('peserta');if(!(k.tawar||[]).some(Number))miss.push('nilai penawaran');
   return docView('Berita Acara Pembukaan Penawaran Harga','BA Pembukaan Penawaran Harga',bapphDoc(p),miss,'flat')};
 function bapphDoc(p){
