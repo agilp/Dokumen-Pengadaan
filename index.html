@@ -3364,9 +3364,9 @@ async function boot(){
   else{pgate('');SAVE.db=null;const w=document.getElementById('who');if(w)w.textContent='Mode lokal';setSt(r==='local'?'Data tidak tersimpan':'Database tidak terjangkau')}
 }
 
-/* Ketua PBJ: 15 September s.d. 1 Desember 2026 diganti Singgih Sutrisno (PYMT Ketua) */
+/* Ketua PBJ: 14 September s.d. 1 Desember 2026 diganti Singgih Sutrisno (PYMT Ketua) */
 let SIGN_AT=null;
-const KT_NEW=()=>SIGN_AT&&SIGN_AT.getTime()>=Date.UTC(2026,8,15)&&SIGN_AT.getTime()<Date.UTC(2026,11,2);
+const KT_NEW=()=>SIGN_AT&&SIGN_AT.getTime()>=Date.UTC(2026,8,14)&&SIGN_AT.getTime()<Date.UTC(2026,11,2);
 (()=>{let kn=SIGN.ketua,kp=SIGN.ketuaNipp;Object.defineProperty(SIGN,'ketua',{get:()=>KT_NEW()?'SINGGIH SUTRISNO':kn,set:v=>{kn=v},enumerable:true,configurable:true});Object.defineProperty(SIGN,'ketuaNipp',{get:()=>KT_NEW()?'64486':kp,set:v=>{kp=v},enumerable:true,configurable:true})})();
 (()=>{let jb=SIGN.jabatan;Object.defineProperty(SIGN,'jabatan',{get:()=>KT_NEW()&&!/^PYMT /.test(jb)?'PYMT '+jb:jb,set:v=>{jb=v},enumerable:true,configurable:true})})();
 const ketuaOf=k=>KT_NEW()?'SINGGIH SUTRISNO':k.ketua;
