@@ -1646,7 +1646,7 @@ function daftarDoc(p){
 <p style="text-align:center;margin:14px 0 6px"><b>TIM PENGADAAN BARANG DAN JASA UNIT BANGUNAN</b></p>
 <table class="bd" style="width:85%"><tr><td style="width:34px;text-align:center"><b>NO</b></td><td style="text-align:center"><b>NAMA</b></td><td style="text-align:center"><b>JABATAN</b></td><td style="text-align:center"><b>TANDA TANGAN</b></td></tr>${tim(1,ketuaOf(k),'KETUA')}${tim(2,SIGN.tim2,'ANGGOTA')}${tim(3,SIGN.tim3,'ANGGOTA')}</table></div>`;
 }
-const kopTop=(H=60,W=200)=>{const ts=KAIDEF;return ts?`<img class="koplogo" src="${esc(ts)}" alt="" style="height:${H}px;width:auto;max-width:${W}px;object-fit:contain;object-position:right top;float:right">`:''};
+const kopTop=(H=53,W=176)=>{const ts=KAIDEF;return ts?`<img class="koplogo" src="${esc(ts)}" alt="" style="height:${H}px;width:auto;max-width:${W}px;object-fit:contain;object-position:right top;float:right">`:''};
 const kopBot=()=>`<p class="kopaddr">PT. KERETA API INDONESIA (PERSERO) DAERAH OPERASI 2 BANDUNG<br>Jl. STASIUN SELATAN No. 25 BANDUNG Telp. (022) 4230147 Fax. (022) 4230150</p>${KOP.bot?`<img class="kopfoot" src="${esc(KOP.bot)}" alt="">`:''}`;
 V.fpph=()=>{const p=pkg(cur),k=rks(p),miss=[];if(!k.peserta.some(Boolean))miss.push('peserta');
   return docView('Formulir Permintaan Penawaran Harga','Formulir Permintaan Penawaran Harga',fpphDoc(p),miss,'flat')};
@@ -1780,7 +1780,7 @@ function spkDoc(p){
   const k=rks(p),d=rowOf(p,'Surat Perintah Kerja (SPK)'),kp=rowOf(p,'Keputusan Penetapan'),fin=rowOf(p,'Selesai pekerjaan'),t=d.tgl,spk=spkNilai(p),jm=Number(k.jaminan)||0,pem=Number(k.pem)||0;
   const hd=(a,b)=>`<tr><td style="width:150px;vertical-align:top">${a}</td><td style="width:14px;vertical-align:top">:</td><td style="text-align:justify">${b}</td></tr>`;
   const ro=(x,y)=>`<div style="display:flex;gap:6px;margin:0 0 6px;text-align:justify"><span style="width:20px;flex:none">${x}</span><span>${y}</span></div>`;
-  const pg1=`<div class="pg nf aw"><div style="padding:10px 0;line-height:1.5">${kopTop(66,185)}<div style="clear:both"></div>
+  const pg1=`<div class="pg nf aw"><div style="padding:10px 0;line-height:1.5">${kopTop()}<div style="clear:both"></div>
 <p style="text-align:center;margin:0"><b>SURAT PERINTAH KERJA</b></p>
 <p style="text-align:center;margin:0 0 14px">Nomor : ${esc(d.no)}</p>
 <p style="text-align:center;margin:0 0 4px">TENTANG</p>
@@ -2236,7 +2236,7 @@ const FOOT2='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVIAAACICAYAAAC1B2MSA
 function undDoc(p){
   const k=rks(p),g=gen(p),d=g.find(x=>x.dok==='Surat Undangan Pemilihan Langsung'),aw=g.find(x=>x.dok.startsWith('BA Rapat Penjelasan'));
   const dt=x=>DAYS[x.getUTCDay()]+', '+fmtL(x),daf=g.find(x=>x.dok==='Daftar Pengambilan Dokumen').tgl;
-  const logo=kopTop(60,200);
+  const logo=kopTop();
   const pagu=Number(p.rab)||0,paguW=pagu?Terb(pagu)+' Rupiah':'';
   const yth=[0,1,2].map(n=>`<p style="margin:0">${n+1}. Direktur${k.peserta[n]?' '+esc(k.peserta[n]):''}</p>`).join('');
   const kv=(a,b,c)=>`<tr><td style="width:24px">${a}</td><td style="width:236px">${b}</td><td style="width:14px">:</td><td>${c}</td></tr>`;
