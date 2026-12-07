@@ -2072,7 +2072,7 @@ function akwPanel(p,n){const k=rks(p),tw=Number((k.tawar||[])[n])||0,rab=Number(
 function akwDoc(p,n){
   const h=akwDoc1(p,n),SH=akwDoc1.SH||[],MK='</tbody><tbody style="break-inside:avoid;page-break-inside:avoid">';
   const i0=h.indexOf('\n<table'),i1=h.indexOf('<tbody>',i0),i2=h.indexOf('<!--AKWTAIL-->');if(i0<0||i1<0||i2<0)return h;
-  const OPEN='<div class="pg land nf akw"><div style="border:1px solid #000">',HEAD=h.slice(OPEN.length,i0),TB=h.slice(i0,i1),TAIL=h.slice(i2);
+  const OPEN='<div class="pg land nf akw"><div style="border:2px solid #000">',HEAD=h.slice(OPEN.length,i0),TB=h.slice(i0,i1),TAIL=h.slice(i2);
   const CH=h.slice(i1+7,i2).split(MK).slice(1);if(CH.length<2||CH.length!==SH.length-1)return h;
   /* tinggi (px CSS) halaman A4 lanskap: 210mm - padding 2x13mm ≈ 695; kepala 70, header tabel 30, total + pendapat + ttd ≈ 175 */
   const CAP=670,HD=70,TH=30,TL=175,hs=SH.slice(1);hs[hs.length-1]+=TL;
@@ -2114,7 +2114,7 @@ function akwDoc1(p,n){
   const pct=rab>0&&tw>0?((tw-rab)/rab*100):null,ps=pct===null?'-':Math.abs(pct).toFixed(2).replace('.',',');
   akwDoc1.SH=SH;const cols=[2.3,2.6,2.2,21,6.4,6.4,7.7,7.7,6.4,6.4,7.9,7.7,5.4,3.3,6.8],who=nm?esc(nm)+' ':'';
   const bx='font-size:7.5px;line-height:1.35';
-  return `<div class="pg land nf akw"><div style="border:1px solid #000"><div style="padding:4px 6px 3px;font-size:8px;line-height:1.3"><b>PT KERETA API INDONESIA (PERSERO)</b><br><br><b>Unit Bangunan Daop 2 Bandung</b><div style="text-align:center;font-size:9.5px;margin-top:6px"><b>${NG?'ANALISIS KEWAJARAN NEGOSIASI HARGA':'ANALISIS KEWAJARAN PENAWARAN HARGA'}</b><br><b>${esc(p.nama||'')}</b></div></div>
+  return `<div class="pg land nf akw"><div style="border:2px solid #000"><div style="padding:4px 6px 3px;font-size:8px;line-height:1.3"><b>PT KERETA API INDONESIA (PERSERO)</b><br><br><b>Unit Bangunan Daop 2 Bandung</b><div style="text-align:center;font-size:9.5px;margin-top:6px"><b>${NG?'ANALISIS KEWAJARAN NEGOSIASI HARGA':'ANALISIS KEWAJARAN PENAWARAN HARGA'}</b><br><b>${esc(p.nama||'')}</b></div></div>
 <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:6.2px;margin:0"><colgroup>${cols.map(w=>`<col style="width:${w}%">`).join('')}</colgroup>
 <thead><tr>${hh('NO','rowspan="3"')}${hh('Vol','rowspan="3"')}${hh('Sat','rowspan="3"')}${hh('ITEM PEKERJAAN','rowspan="3"')}${hh('HARGA RAB','colspan="4"')}${hh((NG?'HARGA NEGOSIASI ':'HARGA PENAWARAN ')+esc(nm),'colspan="4"')}${hh('SELISIH','rowspan="3"')}${hh('(%)','rowspan="3"')}${hh('KETERANGAN','rowspan="3"')}</tr>
 <tr>${hh('Harga Satuan (Rp)','colspan="2"')}${hh('Jumlah Harga (Rp)','colspan="2"')}${hh('Harga Satuan (Rp)','colspan="2"')}${hh('Jumlah Harga (Rp)','colspan="2"')}</tr>
