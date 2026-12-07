@@ -329,7 +329,7 @@ body.pv .paperwrap{background:#E9EDF3}
  .paper.flat{padding:0!important}
  .pg{min-height:297mm!important;height:297mm;overflow:hidden;page-break-after:always;border:0!important;padding:15mm 26mm 40mm!important}
  .pg.nf{height:297mm;padding:20mm 26mm!important}
- .pg.fit{font-size:12px!important;line-height:1.27!important;padding:20mm 15mm 36mm!important}.pg.fit p{margin-bottom:2px!important}.pg.fit img:not(.kopfoot){height:28mm!important;width:auto!important;max-width:110mm!important;object-fit:contain!important}.pg.fit [style*=min-height]{min-height:0!important}
+ .pg.fit{font-size:12px!important;line-height:1.27!important;padding:20mm 15mm 36mm!important}.pg.fit p{margin-bottom:2px!important}.pg.fit img:not(.kopfoot):not(.koplogo){height:28mm!important;width:auto!important;max-width:110mm!important;object-fit:contain!important}.pg.fit [style*=min-height]{min-height:0!important}
  .pg:last-child{page-break-after:auto}
  .kopaddr{left:26mm!important;bottom:9mm!important}.pg.fit .kopaddr{left:15mm!important;text-align:left!important}.pg.fit .kopfoot{right:15mm!important}.kopfoot{right:6mm!important;bottom:5mm!important}
 }
@@ -1646,7 +1646,7 @@ function daftarDoc(p){
 <p style="text-align:center;margin:14px 0 6px"><b>TIM PENGADAAN BARANG DAN JASA UNIT BANGUNAN</b></p>
 <table class="bd" style="width:85%"><tr><td style="width:34px;text-align:center"><b>NO</b></td><td style="text-align:center"><b>NAMA</b></td><td style="text-align:center"><b>JABATAN</b></td><td style="text-align:center"><b>TANDA TANGAN</b></td></tr>${tim(1,ketuaOf(k),'KETUA')}${tim(2,SIGN.tim2,'ANGGOTA')}${tim(3,SIGN.tim3,'ANGGOTA')}</table></div>`;
 }
-const kopTop=(H=60,W=200)=>{const ts=KAIDEF;return ts?`<img src="${esc(ts)}" alt="" style="height:${H}px;width:auto;max-width:${W}px;object-fit:contain;object-position:right top;float:right">`:''};
+const kopTop=(H=60,W=200)=>{const ts=KAIDEF;return ts?`<img class="koplogo" src="${esc(ts)}" alt="" style="height:${H}px;width:auto;max-width:${W}px;object-fit:contain;object-position:right top;float:right">`:''};
 const kopBot=()=>`<p class="kopaddr">PT. KERETA API INDONESIA (PERSERO) DAERAH OPERASI 2 BANDUNG<br>Jl. STASIUN SELATAN No. 25 BANDUNG Telp. (022) 4230147 Fax. (022) 4230150</p>${KOP.bot?`<img class="kopfoot" src="${esc(KOP.bot)}" alt="">`:''}`;
 V.fpph=()=>{const p=pkg(cur),k=rks(p),miss=[];if(!k.peserta.some(Boolean))miss.push('peserta');
   return docView('Formulir Permintaan Penawaran Harga','Formulir Permintaan Penawaran Harga',fpphDoc(p),miss,'flat')};
@@ -2236,12 +2236,12 @@ const FOOT2='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVIAAACICAYAAAC1B2MSA
 function undDoc(p){
   const k=rks(p),g=gen(p),d=g.find(x=>x.dok==='Surat Undangan Pemilihan Langsung'),aw=g.find(x=>x.dok.startsWith('BA Rapat Penjelasan'));
   const dt=x=>DAYS[x.getUTCDay()]+', '+fmtL(x),daf=g.find(x=>x.dok==='Daftar Pengambilan Dokumen').tgl;
-  const logo=kopTop(66,170);
+  const logo=kopTop(60,200);
   const pagu=Number(p.rab)||0,paguW=pagu?Terb(pagu)+' Rupiah':'';
   const yth=[0,1,2].map(n=>`<p style="margin:0">${n+1}. Direktur${k.peserta[n]?' '+esc(k.peserta[n]):''}</p>`).join('');
   const kv=(a,b,c)=>`<tr><td style="width:24px">${a}</td><td style="width:236px">${b}</td><td style="width:14px">:</td><td>${c}</td></tr>`;
   const hd=(a,b)=>`<tr><td style="width:100px">${a}</td><td style="width:14px">:</td><td>${b}</td></tr>`;
-  return `<div class="pg fit"><div style="min-height:135px">${logo}</div>
+  return `<div class="pg fit"><div style="min-height:90px">${logo}</div>
 <table style="width:100%;margin-top:4px"><tr><td><table>${hd('Nomor',esc(d.no))}${hd('Sifat','Terbatas')}${hd('Lampiran',esc(k.lampiran||'-'))}</table></td><td style="text-align:right;vertical-align:top">${fmtL(d.tgl)}</td></tr></table>
 <p style="margin:14px 0 0">Yth.</p>${yth}<p style="margin:0">di</p><p style="margin:0 0 14px">Tempat</p>
 <table>${hd('Perihal','Undangan Pemilihan Langsung')}</table>
