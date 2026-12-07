@@ -2133,10 +2133,10 @@ function fpphDoc(p){
   return [0,1,2].map(page).join('')}
 function paktaDoc(p){
   const k=rks(p),it=(n,t)=>`<p style="margin:0 0 14px 34px;text-indent:-34px;text-align:justify"><span style="display:inline-block;width:34px;text-indent:0">${n}</span>${t}</p>`;
-  const page=n=>{const nm=k.peserta[n],m=nm?mitF(nm):null,dir=m&&m.direktur?esc(m.direktur):'';
+  const page=n=>{const nm=k.peserta[n],dir='';
     return `<div class="pg nf"><div style="border:2px solid #000;padding:26px 20px 46px">
 <p style="text-align:center;margin:0 0 30px"><b>PAKTA INTEGRITAS</b></p>
-<p style="margin:0 0 30px">Saya yang bertandatangan di bawah ini ${dir?'<b>'+dir+'</b> ':''}, dalam rangka pengadaan ${esc(p.nama)}</p>
+<p style="margin:0 0 30px">Saya yang bertandatangan di bawah ini ....................................................., dalam rangka pengadaan ${esc(p.nama)}</p>
 <p style="margin:0 0 14px">Dengan menyatakan bahwa saya :</p>
 ${it(1,'Akan mentaati peraturan tentang Petunjuk Pelaksanaan Pengadaan Barang dan Jasa di Lingkungan PT. KERETA API INDONESIA (PERSERO), dan peraturan perundang-undangan yang terakit dengan pengadaan;')}
 ${it(2,'Menjamin semua kewajiban dapat dilaksanakan debagai menerima pekerjaan;')}
