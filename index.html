@@ -1854,30 +1854,38 @@ function kItems(p){const T=p.twItems||{};let a=T.neg;if(!(a&&a.some(x=>x.t==='i'
 const f2n=v=>Number(v).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}),f2d=v=>v>0?f2n(v):'-';
 function spkLampDoc(p){
   const d=rowOf(p,'Lampiran SPK'),spk=spkNilai(p),c='border:1px solid #000;padding:1px 4px;line-height:1.2',G='background:#D0CECE;-webkit-print-color-adjust:exact;print-color-adjust:exact';
-  const KI=kItems(p),ST=KI?KI.find(x=>x.t==='t'):null;let su=0,sb=0,tu=0,tb=0,L=null,nI=0,out='';
+  const KI=kItems(p),ST=KI?KI.find(x=>x.t==='t'):null;let su=0,sb=0,tu=0,tb=0,L=null,nI=0,out='';const SEC=[],rh=t=>4+12.6*Math.max(1,Math.ceil(String(t||'').length/58));
+  const add=(r,t,nw)=>{if(nw||!SEC.length)SEC.push({h:0,r:''});const S=SEC[SEC.length-1];S.h+=rh(t);S.r+=r;out+=r};
   const td=(v='',st='')=>`<td style="${c};${st}">${v}</td>`,R=(v,b)=>td(b?'<b>'+v+'</b>':v,'text-align:right;white-space:nowrap'),lab=(x,m=6)=>`<td colspan="${m}" style="${c};text-align:right"><b>${x}</b></td>`;
-  const cl=()=>{if(!L||!nI){L=null;return}out+=`<tr>${lab('Jumlah '+esc(L.l||'')+' '+esc(L.uraian||''))}${R(f2d(su),1)}${R(f2d(sb),1)}</tr>`;tu+=su;tb+=sb;su=sb=0;nI=0;L=null};
+  const cl=()=>{if(!L||!nI){L=null;return}add(`<tr>${lab('Jumlah '+esc(L.l||'')+' '+esc(L.uraian||''))}${R(f2d(su),1)}${R(f2d(sb),1)}</tr>`,'');tu+=su;tb+=sb;su=sb=0;nI=0;L=null};
   if(KI){KI.forEach(x=>{if(x.t==='h'){cl();L=x;const sub=/\.\d/.test(x.l||'');
-      out+=sub?`<tr>${td()}${td()}${td(esc(x.l||''),'text-align:center')}${td(esc(x.uraian||''))}${td()}${td()}${td()}${td()}</tr>`:`<tr>${td('',G)}${td('',G)}${td('<b>'+esc(x.l||'')+'</b>','text-align:center;'+G)}<td colspan="5" style="${c};${G}"><b>${esc(x.uraian||'')}</b></td></tr>`;return}
+      add(sub?`<tr>${td()}${td()}${td(esc(x.l||''),'text-align:center')}${td(esc(x.uraian||''))}${td()}${td()}${td()}${td()}</tr>`:`<tr>${td('',G)}${td('',G)}${td('<b>'+esc(x.l||'')+'</b>','text-align:center;'+G)}<td colspan="5" style="${c};${G}"><b>${esc(x.uraian||'')}</b></td></tr>`,x.uraian,!sub);return}
     if(x.t!=='i')return;nI++;const v=Number(x.vol)||0,hu=Number(x.hu)||0,hb=Number(x.hb)||0;su+=v*hu;sb+=v*hb;
-    out+=`<tr>${td(esc(String(x.no||'')),'text-align:center')}${R(v?f2n(v):'')}${td(esc(x.sat||''),'text-align:center')}${td(esc(x.uraian||''))}${R(f2d(hu))}${R(f2d(hb))}${R(f2d(v*hu))}${R(f2d(v*hb))}</tr>`});cl()}
+    add(`<tr>${td(esc(String(x.no||'')),'text-align:center')}${R(v?f2n(v):'')}${td(esc(x.sat||''),'text-align:center')}${td(esc(x.uraian||''))}${R(f2d(hu))}${R(f2d(hb))}${R(f2d(v*hu))}${R(f2d(v*hb))}</tr>`,x.uraian)});cl()}
   else out=Array.from({length:8},()=>`<tr>${td('','height:20px').repeat(8)}</tr>`).join('');
   const sub=ST&&ST.s?ST.s:KI?[tu,tb]:null,bul=ST&&ST.r?ST.r:sub?sub.map(Math.round):null;
   const H=(x,o='')=>`<td ${o} style="${c};${G};text-align:center"><b>${x}</b></td>`;
-  return `<div class="pg nf aw" style="height:auto!important;min-height:297mm!important;overflow:visible!important;padding:14mm 9mm!important"><div style="font-family:'Times New Roman',Times,serif;font-size:10.5px;line-height:1.3">
-<p style="text-align:center;margin:0;font-size:15px"><b>LAMPIRAN SURAT PERINTAH KERJA (SPK)</b></p>
+  const OPEN=`<div class="pg nf aw" style="height:auto!important;min-height:297mm!important;overflow:visible!important;padding:14mm 9mm!important"><div style="font-family:'Times New Roman',Times,serif;font-size:10.5px;line-height:1.3">`;
+  const TOP=`<p style="text-align:center;margin:0;font-size:15px"><b>LAMPIRAN SURAT PERINTAH KERJA (SPK)</b></p>
 <p style="text-align:center;margin:0 0 6px;font-size:15px"><b>Nomor : ${esc(d.no)}</b></p>
 <table style="margin:0 0 6px 30px;font-size:11.5px"><tr><td style="width:95px;padding:0;border:0!important"><b>PEKERJAAN</b></td><td style="padding:0;border:0!important"><b>: ${esc(String(p.nama||'')).toUpperCase()}</b></td></tr><tr><td style="padding:0;border:0!important"><b>LOKASI</b></td><td style="padding:0;border:0!important"><b>: DAOP 2 BANDUNG</b></td></tr></table>
-<table style="width:100%;border-collapse:collapse;table-layout:fixed"><colgroup><col style="width:4.5%"><col style="width:7.5%"><col style="width:5%"><col style="width:37%"><col style="width:11%"><col style="width:11%"><col style="width:12%"><col style="width:12%"></colgroup>
+`;
+  const TH=`<table style="width:100%;border-collapse:collapse;table-layout:fixed"><colgroup><col style="width:4.5%"><col style="width:7.5%"><col style="width:5%"><col style="width:37%"><col style="width:11%"><col style="width:11%"><col style="width:12%"><col style="width:12%"></colgroup>
 <tr>${H('NO','rowspan="2"')}${H('VOL','rowspan="2"')}${H('SAT','rowspan="2"')}${H('ITEM PEKERJAAN','rowspan="2"')}${H('Harga Satuan (Rp)','colspan="2"')}${H('Jumlah Harga (Rp)','colspan="2"')}</tr>
-<tr>${H('Upah')}${H('Bahan')}${H('Upah')}${H('Bahan')}</tr>
-${out}
-<tr>${lab('JUMLAH SUB TOTAL')}${R(sub?f2d(sub[0]):'-',1)}${R(sub?f2d(sub[1]):'-',1)}</tr>
+<tr>${H('Upah')}${H('Bahan')}${H('Upah')}${H('Bahan')}</tr>`;
+  const TAIL=`<tr>${lab('JUMLAH SUB TOTAL')}${R(sub?f2d(sub[0]):'-',1)}${R(sub?f2d(sub[1]):'-',1)}</tr>
 <tr>${lab('JUMLAH SUB TOTAL (PEMBULATAN)')}${R(bul?f2d(bul[0]):'-',1)}${R(bul?f2d(bul[1]):'-',1)}</tr>
 <tr>${lab('JUMLAH TOTAL (SEBELUM PPN)')}<td colspan="2" style="${c};text-align:right"><b>${spk?f2n(spk):'-'}</b></td></tr>
 <tr><td colspan="8" style="${c};text-align:center"><b><i>Terbilang : ${spk?esc(Terb(spk))+' Rupiah':''}</i></b></td></tr></table>
 <div style="margin-top:22px;font-size:11.5px">${(()=>{const nm=lowNm(p);return `<table style="width:100%"><tr><td style="text-align:center;vertical-align:bottom;border:0!important;width:50%"><b>PIHAK KEDUA,<br>${esc(nm)}</b><div style="height:80px"></div><b><u>${esc(dirOf(nm))||'&nbsp;'}</u></b><br>Direktur</td><td style="text-align:center;vertical-align:bottom;border:0!important"><b>PIHAK PERTAMA<br>a.n PT. KAI DAOP 2 BANDUNG</b><div style="height:80px"></div><b><u>${esc(SIGN.mgr)}</u></b><br>Manager Bangunan</td></tr></table>`})()}</div>
-</div></div>`}
+</div></div>`;
+  const one=OPEN+'\n'+TOP+TH+'\n'+out+'\n'+TAIL;
+  /* Tinggi px CSS: A4 1122 - padding 28mm ≈ 1016; judul 82, header tabel 34, total + terbilang + ttd ≈ 260. Potong di judul bagian (A., B., …), header kolom diulang. */
+  if(SEC.length<2)return one;
+  const CAP=990,pages=[[]];let used=82+34;SEC[SEC.length-1].h+=260;
+  SEC.forEach(S=>{if(pages[pages.length-1].length&&used+S.h>CAP){pages.push([]);used=34}pages[pages.length-1].push(S);used+=S.h});
+  if(pages.length<2)return one;
+  return pages.map((P,pi)=>OPEN+'\n'+(pi?'':TOP)+TH+'\n'+P.map(S=>S.r).join('')+'\n'+(pi===pages.length-1?TAIL:'</table></div></div>')).join('')}
 
 /* ---------- Pengujian, serah terima, cover SPK, lembar pemeriksaan ---------- */
 const surtugN=k=>String(k.surtug).replace(/DO\.2 (\d{4})/,'DO.2-$1').replace(/ tanggal /,' Tanggal ');
