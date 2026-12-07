@@ -51,6 +51,22 @@
 .gttd{display:flex;justify-content:space-between;margin-top:28px;text-align:center}.gttd>div{width:42%}
 @media (max-width:700px){.gmb{grid-template-columns:1fr}.gmb .w2{grid-column:auto}.ghero{padding:20px}.gqb{min-width:90px}}
 #gpo{display:none}@media print{body.gpr{padding:0!important;margin:0!important;background:#fff!important}body.gpr::before{display:none!important}body.gpr>*:not(#gpo){display:none!important}body.gpr #gpo{display:block!important;padding:12mm}body.gpr #gpo *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.gico{width:100%;height:100%}.gico *{fill:var(--ic);stroke:none}.gico .f1{fill:var(--ic);opacity:.92}.gico .f2{fill:#fff;opacity:.9;stroke:var(--ic);stroke-width:2}.gico .ln{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}.gico .hole{fill:#fff}.gico .dots circle{fill:var(--ic)}.gico .drop{fill:#4DA3FF}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding:18px}
+.gcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(20,40,75,.05),0 10px 24px -16px rgba(20,40,75,.28);transition:transform .15s,box-shadow .15s}
+.gcard:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(20,40,75,.06),0 18px 34px -16px rgba(20,40,75,.35)}
+.gimg{position:relative;height:132px;background:radial-gradient(circle at 50% 60%,#fff 0,var(--ib,#E4ECF9) 75%);display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.gimg svg{width:84px;height:84px;filter:drop-shadow(0 6px 8px rgba(20,40,75,.18))}.gimg img{width:100%;height:132px;object-fit:cover;position:absolute;inset:0}
+.gimg .chip{position:absolute;top:10px;right:10px;box-shadow:0 2px 6px rgba(0,0,0,.08)}.gkode{position:absolute;top:10px;left:10px;font:600 10.5px var(--f-mono);background:rgba(255,255,255,.88);color:var(--navy);padding:2px 7px;border-radius:6px}
+.gcb{padding:12px 14px 4px;display:flex;flex-direction:column;gap:2px;flex:1}.gcb .gnm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3;min-height:2.6em}
+.gqty{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin-top:6px}.gqty b{font:800 24px var(--f-display);color:var(--navy)}.gqty span{font-weight:600;color:var(--muted)}.gqty small{flex-basis:100%;color:var(--muted);font-size:11.5px}
+.gcf{display:flex;gap:6px;padding:10px 14px 14px}.gcf .btn{flex:1;justify-content:center;padding:6px 6px}.gcf .btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gvw button{display:grid;place-items:center;padding:5px 9px}.gvw svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.gtn{display:flex;gap:10px;align-items:center}.gth{flex:none;width:40px;height:40px;border-radius:10px;background:var(--ib,#E4ECF9);display:grid;place-items:center;overflow:hidden;padding:5px}.gth img{width:40px;height:40px;object-fit:cover;margin:-5px}.gth svg{width:30px;height:30px}
+.gth.big{width:76px;height:76px;padding:10px;border-radius:14px}.gth.big img{width:76px;height:76px;margin:-10px}.gth.big svg{width:56px;height:56px}
+.gfoto{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:12px;padding:10px 12px}
+.gmh .gth{width:42px;height:42px;border-radius:12px}
 </style>
 
 </head>
@@ -2532,7 +2548,7 @@ function buildSide(key){
   el.innerHTML=SIDE.map(x=>x.length===1?`<div class="sdh">${x[0]}</div>`:`<a class="sdi ${(x[0]||'home')===key?'on':''}" href="#${x[0]}"><svg viewBox="0 0 24 24"><path d="${x[2]}"/></svg>${x[1]}</a>`).join('')}
 /* ===== Penjagaan material (gudang): master material, mutasi masuk/keluar/opname, saldo, kartu stok. Disimpan terpisah di store/gudang ===== */
 let GDG={v:1,items:[],trx:[],seq:1};
-const gdgUI={t:'stok',q:'',lok:'',kat:'',st:'',mod:null,kartu:null,mq:'',mj:'',mb:''};
+const gdgUI={view:'grid',t:'stok',q:'',lok:'',kat:'',st:'',mod:null,kartu:null,mq:'',mj:'',mb:''};
 const GKAT=['Material baru','Material bongkaran','Peralatan','Suku cadang'];
 const GSAT=['bh','unit','set','m','m2','m3','kg','btg','lbr','zak','roll','ls'];
 function gdgApply(str){try{const o=JSON.parse(str);if(o&&Array.isArray(o.items)&&Array.isArray(o.trx)){GDG={v:1,items:o.items,trx:o.trx,seq:Number(o.seq)||1}}}catch(_){}}
@@ -2558,11 +2574,13 @@ function gStok(){const R=gRows(),L=gLokList();
   const fl=`<div class="gfl"><div class="gsr"><svg viewBox="0 0 24 24"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg><input id="gq" placeholder="Cari kode, nama, lokasi…" value="${esc(gdgUI.q)}"></div>
    <select id="glok"><option value="">Semua lokasi</option>${L.map(l=>`<option ${gdgUI.lok===l?'selected':''}>${esc(l)}</option>`).join('')}</select>
    <select id="gkat"><option value="">Semua kategori</option>${GKAT.map(l=>`<option ${gdgUI.kat===l?'selected':''}>${esc(l)}</option>`).join('')}</select>
-   <div class="gseg">${['','Aman','Menipis','Habis'].map(s=>`<button data-g="st" data-v="${s}" class="${gdgUI.st===s?'on':''}">${s||'Semua'}</button>`).join('')}</div></div>`;
-  if(!GDG.items.length)return fl+`<div class="gem">${gIco.box}<h3>Gudang masih kosong</h3><p>Daftarkan material yang dijaga, lalu catat setiap barang masuk dan keluar. Saldo dihitung otomatis.</p><button class="btn pri" data-g="new">+ Tambah material</button></div>`;
+   <div class="gseg">${['','Aman','Menipis','Habis'].map(s=>`<button data-g="st" data-v="${s}" class="${gdgUI.st===s?'on':''}">${s||'Semua'}</button>`).join('')}</div>
+   <div class="gseg gvw"><button data-g="view" data-v="grid" class="${gdgUI.view!=='tabel'?'on':''}" title="Tampilan kartu"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button><button data-g="view" data-v="tabel" class="${gdgUI.view==='tabel'?'on':''}" title="Tampilan tabel"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h16M4 20h16"/></svg></button></div></div>`;
+  if(!GDG.items.length)return fl+`<div class="gem">${gIco.box}<h3>Gudang masih kosong</h3><p>Daftarkan material yang dijaga, lalu catat setiap barang masuk dan keluar. Saldo dihitung otomatis.</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn pri" data-g="imp">Impor daftar material</button><button class="btn" data-g="new">+ Tambah satu material</button></div></div>`;
+  if(gdgUI.view!=='tabel')return fl+gCards(R);
   const mx=Math.max(1,...R.map(r=>Math.max(r.b.s,(Number(r.it.min)||0)*2)));
   return fl+`<div class="gtw"><table class="uni gt"><thead><tr><th>Kode</th><th>Material</th><th>Lokasi</th><th class="num">Masuk</th><th class="num">Keluar</th><th class="num">Saldo</th><th>Status</th><th class="gac"></th></tr></thead><tbody>${R.map(({it,b})=>{const [c,l]=gStat(it,b.s),w=Math.max(0,Math.min(100,b.s/mx*100));
-    return `<tr><td class="mono">${esc(it.kode||'-')}</td><td><b class="gnm">${esc(it.nama)}</b><small class="gsub">${esc(it.kat||'')}${it.pk?' · '+esc(it.pk):''}</small></td><td>${esc(it.lok||'-')}${it.penjaga?`<small class="gsub">${gIco.sh} ${esc(it.penjaga)}</small>`:''}</td><td class="num">${gNum(b.m)}</td><td class="num">${gNum(b.k)}</td><td class="num"><b class="gsl">${gNum(b.s)}</b> <small>${esc(it.sat||'')}</small><span class="gbar"><i class="${c}" style="width:${w.toFixed(1)}%"></i>${Number(it.min)?`<em style="left:${Math.min(100,(Number(it.min)/mx*100)).toFixed(1)}%" title="Stok minimum ${gNum(it.min)}"></em>`:''}</span></td><td><span class="chip ${c}">${l}</span></td>
+    return `<tr><td class="mono">${esc(it.kode||'-')}</td><td><div class="gtn"><span class="gth" style="--ib:${(GIC.find(x=>x[0].test(it.nama||''))||GIC[GIC.length-1])[1]}">${gImg(it)}</span><div><b class="gnm">${esc(it.nama)}</b><small class="gsub">${esc(it.kat||'')}${it.pk?' · '+esc(it.pk):''}</small></div></div></td><td>${esc(it.lok||'-')}${it.penjaga?`<small class="gsub">${gIco.sh} ${esc(it.penjaga)}</small>`:''}</td><td class="num">${gNum(b.m)}</td><td class="num">${gNum(b.k)}</td><td class="num"><b class="gsl">${gNum(b.s)}</b> <small>${esc(it.sat||'')}</small><span class="gbar"><i class="${c}" style="width:${w.toFixed(1)}%"></i>${Number(it.min)?`<em style="left:${Math.min(100,(Number(it.min)/mx*100)).toFixed(1)}%" title="Stok minimum ${gNum(it.min)}"></em>`:''}</span></td><td><span class="chip ${c}">${l}</span></td>
      <td class="gac"><button class="btn sm" data-g="trx" data-j="M" data-id="${it.id}" title="Barang masuk">${gIco.in}</button><button class="btn sm" data-g="trx" data-j="K" data-id="${it.id}" title="Barang keluar">${gIco.out}</button><button class="btn sm" data-g="kartu" data-id="${it.id}">Kartu stok</button></td></tr>`}).join('')||'<tr><td colspan="8" class="gnone">Tidak ada material yang cocok dengan filter.</td></tr>'}</tbody></table></div>`}
 function gMutasi(){const q=gdgUI.mq.trim().toLowerCase();const T=gSort(GDG.trx).reverse().filter(t=>{if(gdgUI.mj&&t.jenis!==gdgUI.mj)return false;if(gdgUI.mb&&String(t.tgl).slice(0,7)!==gdgUI.mb)return false;const it=gItem(t.item);if(q&&!((it?it.nama+' '+(it.kode||''):'')+' '+(t.ref||'')+' '+(t.pihak||'')+' '+(t.penjaga||'')+' '+(t.pk||'')+' '+(t.ket||'')).toLowerCase().includes(q))return false;return true});
   const ms=[...new Set(GDG.trx.map(t=>String(t.tgl).slice(0,7)))].sort().reverse();
@@ -2573,11 +2591,12 @@ function gMutasi(){const q=gdgUI.mq.trim().toLowerCase();const T=gSort(GDG.trx).
     return `<tr><td>${gFmtD(t.tgl)}</td><td><span class="chip ${c}">${l}</span></td><td><b class="gnm">${esc(it.nama)}</b><small class="gsub mono">${esc(it.kode||'')}</small></td><td class="num"><b class="${d<0?'gneg':'gpos'}">${d>0?'+':''}${gNum(d)}</b> <small>${esc(it.sat||'')}</small></td><td class="mono">${esc(t.ref||'-')}</td><td>${esc(t.pihak||'-')}</td><td>${esc(t.penjaga||'-')}</td><td>${t.pk?`<small class="gsub" style="margin:0">${esc(t.pk)}</small>`:''}${esc(t.ket||'')}</td><td class="gac"><button class="btn sm" data-g="trxedit" data-id="${t.id}">Ubah</button></td></tr>`}).join('')||'<tr><td colspan="9" class="gnone">Belum ada mutasi.</td></tr>'}</tbody></table></div>`}
 function gMaster(){const I=GDG.items.slice().sort((a,b)=>String(a.kode||a.nama).localeCompare(String(b.kode||b.nama),'id',{numeric:true}));
   return `<div class="gtw"><table class="uni gt"><thead><tr><th>Kode</th><th>Nama material</th><th>Kategori</th><th>Satuan</th><th>Lokasi</th><th>Penjaga</th><th class="num">Stok min.</th><th>Paket asal</th><th class="gac"></th></tr></thead><tbody>${I.map(it=>`<tr><td class="mono">${esc(it.kode||'-')}</td><td><b class="gnm">${esc(it.nama)}</b>${it.ket?`<small class="gsub">${esc(it.ket)}</small>`:''}</td><td>${esc(it.kat||'-')}</td><td>${esc(it.sat||'-')}</td><td>${esc(it.lok||'-')}</td><td>${esc(it.penjaga||'-')}</td><td class="num">${it.min?gNum(it.min):'-'}</td><td>${esc(it.pk||'-')}</td><td class="gac"><button class="btn sm" data-g="edit" data-id="${it.id}">Ubah</button></td></tr>`).join('')||'<tr><td colspan="9" class="gnone">Belum ada material. Klik <b>+ Tambah material</b>.</td></tr>'}</tbody></table></div>`}
-function gModal(){const m=gdgUI.mod;if(!m)return '';const L=gLokList(),PK=gPkList();
+function gModal(){const m=gdgUI.mod;if(!m)return '';if(m.k==='imp')return gImpModal();const L=gLokList(),PK=gPkList();
   const dl=`<datalist id="gdlok">${L.map(l=>`<option value="${esc(l)}">`).join('')}</datalist><datalist id="gdkat">${GKAT.map(l=>`<option value="${esc(l)}">`).join('')}</datalist><datalist id="gdsat">${GSAT.map(l=>`<option value="${l}">`).join('')}</datalist><datalist id="gdpk">${PK.map(l=>`<option value="${esc(l)}">`).join('')}</datalist>`;
   const f=(lb,inp,w)=>`<label class="gf ${w||''}"><span>${lb}</span>${inp}</label>`;
   if(m.k==='item'){const it=m.id?gItem(m.id)||{}:{lok:L[0],kat:GKAT[0],sat:'bh'};
     return `<div class="gmod" data-g="close-bg"><form class="gmc" id="gfitem" autocomplete="off"><div class="gmh"><span class="gmi a">${gIco.box}</span><div><h2>${m.id?'Ubah material':'Tambah material'}</h2><small>Data induk material yang dijaga di gudang</small></div><button type="button" class="gx" data-g="close" aria-label="Tutup">×</button></div><div class="gmb">
+     <div class="gfoto w3"><span class="gth big" id="gfpv" style="--ib:${(GIC.find(x=>x[0].test(it.nama||''))||GIC[GIC.length-1])[1]}">${gImg(it)}</span><div><b>Gambar material</b><small class="gsub">Tanpa foto, gambar dipilih otomatis dari nama material.</small><div style="display:flex;gap:8px;margin-top:8px"><label class="btn sm">Pilih foto<input type="file" id="gfoto" accept="image/*" hidden></label><button type="button" class="btn sm" data-g="fotodel">Pakai gambar otomatis</button></div></div><input type="hidden" name="img" id="gfimg" value="${esc(it.img||'')}"></div>
      ${f('Kode','<input name="kode" value="'+esc(it.kode||'')+'" placeholder="mis. MB-001">')}${f('Nama material *','<input name="nama" required value="'+esc(it.nama||'')+'" placeholder="mis. Rel R54 bekas bongkaran">','w2')}
      ${f('Kategori','<input name="kat" list="gdkat" value="'+esc(it.kat||'')+'">')}${f('Satuan','<input name="sat" list="gdsat" value="'+esc(it.sat||'')+'">')}${f('Stok minimum','<input name="min" type="number" step="any" min="0" value="'+esc(it.min||'')+'">')}
      ${f('Lokasi penyimpanan','<input name="lok" list="gdlok" value="'+esc(it.lok||'')+'">','w2')}${f('Penjaga / PIC','<input name="penjaga" value="'+esc(it.penjaga||'')+'">')}
@@ -2612,10 +2631,10 @@ V.gudang=()=>{const T=gdgUI.t;const tb=[['stok','Stok material',GDG.items.length
   return `<div class="ghero"><div><span class="tag">Gudang material</span><h1>Penjagaan material</h1><p>Catat material yang dijaga di gudang dan lokasi pekerjaan: barang masuk, barang keluar, stok opname, dan saldo per lokasi.</p></div>
    <div class="gqa"><button class="gqb o" data-g="trx" data-j="M">${gIco.in}<span>Barang masuk</span></button><button class="gqb r" data-g="trx" data-j="K">${gIco.out}<span>Barang keluar</span></button><button class="gqb a" data-g="trx" data-j="O">${gIco.op}<span>Stok opname</span></button></div></div>
    ${gKpi()}
-   <div class="tabs sm gtabs">${tb.map(([k,l,n])=>`<button class="tab ${T===k?'on':''}" data-g="tab" data-v="${k}">${l}${n!==null?` <span class="chip">${n}</span>`:''}</button>`).join('')}<span style="flex:1"></span><button class="btn sm" data-g="xls">${gIco.xl} Unduh Excel</button><button class="btn sm" data-g="lap">${gIco.pr} Cetak laporan</button><button class="btn sm pri" data-g="new">+ Tambah material</button></div>
+   <div class="tabs sm gtabs">${tb.map(([k,l,n])=>`<button class="tab ${T===k?'on':''}" data-g="tab" data-v="${k}">${l}${n!==null?` <span class="chip">${n}</span>`:''}</button>`).join('')}<span style="flex:1"></span><button class="btn sm" data-g="imp">${gIco.in} Impor daftar</button><button class="btn sm" data-g="xls">${gIco.xl} Unduh Excel</button><button class="btn sm" data-g="lap">${gIco.pr} Cetak laporan</button><button class="btn sm pri" data-g="new">+ Tambah material</button></div>
    <div class="panel gpanel">${T==='mutasi'?gMutasi():T==='master'?gMaster():gStok()}</div>
    ${gModal()}
-   ${kt?`<div class="gmod" data-g="close-bg"><div class="gmc wide"><div class="gmh"><span class="gmi a">${gIco.stk}</span><div><h2>Kartu stok</h2><small>${esc(kt.nama)}</small></div><button type="button" class="gx" data-g="close" aria-label="Tutup">×</button></div><div class="gmb1" id="gprint">${gKartuHtml(kt.id)}</div><div class="gmf"><button class="btn" data-g="trx" data-j="M" data-id="${kt.id}">Barang masuk</button><button class="btn" data-g="trx" data-j="K" data-id="${kt.id}">Barang keluar</button><span style="flex:1"></span><button class="btn pri" data-g="print">${gIco.pr} Cetak kartu</button></div></div></div>`:''}
+   ${kt?`<div class="gmod" data-g="close-bg"><div class="gmc wide"><div class="gmh"><span class="gth" style="--ib:${(GIC.find(x=>x[0].test(kt.nama||''))||GIC[GIC.length-1])[1]}">${gImg(kt)}</span><div><h2>Kartu stok</h2><small>${esc(kt.nama)}</small></div><button type="button" class="gx" data-g="close" aria-label="Tutup">×</button></div><div class="gmb1" id="gprint">${gKartuHtml(kt.id)}</div><div class="gmf"><button class="btn" data-g="trx" data-j="M" data-id="${kt.id}">Barang masuk</button><button class="btn" data-g="trx" data-j="K" data-id="${kt.id}">Barang keluar</button><span style="flex:1"></span><button class="btn pri" data-g="print">${gIco.pr} Cetak kartu</button></div></div></div>`:''}
    ${gdgUI.lap?`<div class="gmod" data-g="close-bg"><div class="gmc wide"><div class="gmh"><span class="gmi a">${gIco.pr}</span><div><h2>Laporan posisi stok</h2><small>Mengikuti filter yang sedang dipakai</small></div><button type="button" class="gx" data-g="close" aria-label="Tutup">×</button></div><div class="gmb1" id="gprint">${gLapHtml()}</div><div class="gmf"><span style="flex:1"></span><button class="btn pri" data-g="print">${gIco.pr} Cetak laporan</button></div></div></div>`:''}`};
 function gClose(){gdgUI.mod=null;gdgUI.kartu=null;gdgUI.lap=false;render(true)}
 function gFocus(id){const el=document.getElementById(id);if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(_){}}}
@@ -2642,7 +2661,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(a==='deltrx'){if(!confirm('Hapus catatan mutasi ini?'))return;GDG.trx=GDG.trx.filter(t=>t.id!==b.dataset.id);return gClose()}
   if(a==='xls')return gXls()});
 document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='gfitem'&&f.id!=='gftrx')return;e.preventDefault();const v=n=>(f[n]?String(f[n].value).trim():'');
-  if(f.id==='gfitem'){const m=gdgUI.mod,o={kode:v('kode'),nama:v('nama'),kat:v('kat'),sat:v('sat'),min:Number(v('min'))||0,lok:v('lok'),penjaga:v('penjaga'),pk:v('pk'),ket:v('ket')};if(!o.nama)return;
+  if(f.id==='gfitem'){const m=gdgUI.mod,o={kode:v('kode'),nama:v('nama'),kat:v('kat'),sat:v('sat'),min:Number(v('min'))||0,lok:v('lok'),penjaga:v('penjaga'),pk:v('pk'),ket:v('ket'),img:f.img?f.img.value:''};if(!o.nama)return;
     if(m.id){Object.assign(gItem(m.id),o)}else{const id=gId();GDG.items.push({id,...o,at:Date.now()});const aw=Number(v('awal'))||0;if(aw>0)GDG.trx.push({id:gId(),item:id,jenis:'M',tgl:gTodayIso(),qty:aw,ref:'',pihak:'Saldo awal',penjaga:o.penjaga,pk:o.pk,ket:'',at:Date.now()})}
     return gClose()}
   const m=gdgUI.mod,j=v('jenis'),item=v('item'),q=Number(v('qty')),err=document.getElementById('gerr'),it=gItem(item);
@@ -2660,6 +2679,79 @@ function gXls(){if(typeof XLSX==='undefined'){alert('Pustaka Excel belum termuat
   const M=gSort(GDG.trx).map(t=>{const it=gItem(t.item)||{};return {Tanggal:t.tgl,Jenis:(GJN[t.jenis]||[''])[0],Kode:it.kode||'',Material:it.nama||'',Jumlah:gDelta(t),Satuan:it.sat||'','No. bukti':t.ref||'','Dari/kepada':t.pihak||'',Penjaga:t.penjaga||'',Paket:t.pk||'',Keterangan:t.ket||''}});
   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(S.length?S:[{Material:''}]),'Stok');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(M.length?M:[{Material:''}]),'Mutasi');
   XLSX.writeFile(wb,'penjagaan-material-'+gTodayIso()+'.xlsx')}
+
+/* Gambar material: foto (it.img, data URL) atau ikon otomatis dari nama */
+const GIC=[
+ [/kuas/i,'#FCE9D6','#B85A0E','<rect x="27" y="6" width="10" height="26" rx="3"/><rect x="24" y="30" width="16" height="6" rx="1.5" class="f2"/><path d="M22 36h20v8c0 6-4 14-10 14s-10-8-10-14z" class="f1"/><path d="M27 44v10M32 44v12M37 44v10" class="ln"/>'],
+ [/rol/i,'#E4ECF9','#1F4079','<rect x="10" y="10" width="40" height="14" rx="5" class="f1"/><path d="M50 17h5v12H32v8" class="ln" fill="none"/><rect x="28" y="37" width="8" height="20" rx="3"/>'],
+ [/bak/i,'#E4ECF9','#1F4079','<path d="M8 24h48l-6 28H14z" class="f1"/><path d="M14 30h36" class="ln"/><path d="M40 24l8-12" class="ln"/><rect x="44" y="6" width="8" height="10" rx="2"/>'],
+ [/thinner|tiner/i,'#ECEFF4','#5F6C82','<path d="M24 6h16v8l6 6v36a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2V20l6-6z" class="f1"/><rect x="22" y="28" width="20" height="16" rx="2" class="f2"/><path d="M26 36h12" class="ln"/>'],
+ [/sealant|lem/i,'#ECEFF4','#14284B','<path d="M18 22h28v32a3 3 0 0 1-3 3H21a3 3 0 0 1-3-3z" class="f1"/><path d="M24 22l4-10h8l4 10" class="f2"/><path d="M32 12V4" class="ln"/><rect x="22" y="32" width="20" height="10" rx="2" class="f2"/>'],
+ [/cat|plamir|waterproof|aquaproof|flinkote|plingkut/i,'#DDF1E6','#1D7A4D','<path d="M12 18h40v34a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6z" class="f1"/><ellipse cx="32" cy="18" rx="20" ry="5" class="f2"/><path d="M14 18c0-10 36-10 36 0" class="ln" fill="none"/><rect x="18" y="30" width="28" height="14" rx="2" class="f2"/><path d="M40 20c0 4 3 4 3 9" class="ln drip"/>'],
+ [/ampelas|amplas/i,'#FCE9D6','#B85A0E','<rect x="10" y="14" width="40" height="34" rx="3" class="f1" transform="rotate(-8 30 31)"/><rect x="14" y="18" width="40" height="34" rx="3" class="f2"/><g class="dots"><circle cx="22" cy="26" r="1.5"/><circle cx="30" cy="30" r="1.5"/><circle cx="40" cy="25" r="1.5"/><circle cx="26" cy="40" r="1.5"/><circle cx="44" cy="38" r="1.5"/><circle cx="36" cy="44" r="1.5"/><circle cx="48" cy="30" r="1.5"/></g>'],
+ [/sekrup|baut|skrup/i,'#ECEFF4','#5F6C82','<circle cx="32" cy="12" r="8" class="f1"/><path d="M28 12h8M32 8v8" class="ln"/><path d="M28 20h8v28l-4 10-4-10z" class="f1"/><path d="M28 26l8 3M28 32l8 3M28 38l8 3M28 44l8 3" class="ln"/>'],
+ [/gypsum|grc|papan|triplek|multiplek|board/i,'#ECEFF4','#5F6C82','<path d="M10 48l22-36 22 0-22 36z" class="f2"/><path d="M14 54l22-36 22 0-22 36z" class="f1"/><path d="M14 54h22l22-36" class="ln" fill="none"/>'],
+ [/kran|keran/i,'#E4ECF9','#1F4079','<rect x="8" y="22" width="14" height="12" rx="2"/><path d="M22 24h18a8 8 0 0 1 8 8v6h-8v-4a2 2 0 0 0-2-2H22z" class="f1"/><rect x="28" y="12" width="6" height="12" rx="2"/><rect x="22" y="8" width="18" height="5" rx="2.5" class="f2"/><path d="M44 44c0 3-2 5-2 7a2 2 0 0 0 4 0c0-2-2-4-2-7z" class="drop"/>'],
+ [/engsel/i,'#ECEFF4','#14284B','<rect x="10" y="10" width="18" height="44" rx="2" class="f1"/><rect x="36" y="10" width="18" height="44" rx="2" class="f1"/><rect x="28" y="8" width="8" height="48" rx="4" class="f2"/><circle cx="19" cy="20" r="2.5" class="hole"/><circle cx="19" cy="44" r="2.5" class="hole"/><circle cx="45" cy="20" r="2.5" class="hole"/><circle cx="45" cy="44" r="2.5" class="hole"/>'],
+ [/paku/i,'#ECEFF4','#5F6C82','<g transform="rotate(30 32 32)"><rect x="22" y="6" width="20" height="5" rx="2" class="f1"/><path d="M30 11h4v38l-2 8-2-8z" class="f1"/></g><g transform="rotate(-20 32 32)"><rect x="26" y="10" width="14" height="4" rx="2"/><path d="M31 14h3v34l-1.5 6-1.5-6z"/></g>'],
+ [/plasban|lakban|isolasi|selotip/i,'#FCE9D6','#B85A0E','<circle cx="28" cy="32" r="20" class="f1"/><circle cx="28" cy="32" r="9" class="hole"/><path d="M28 52h28v-8H40" class="f2"/>'],
+ [/.*/,'#E4ECF9','#1F4079','<path d="M32 6l24 12-24 12L8 18z" class="f2"/><path d="M8 18v28l24 12V30z" class="f1"/><path d="M56 18v28L32 58V30z"/>']];
+function gIcon(nm){const m=GIC.find(x=>x[0].test(nm||''));return `<svg class="gico" viewBox="0 0 64 64" style="--ib:${m[1]};--ic:${m[2]}">${m[3]}</svg>`}
+const gImg=it=>it&&it.img?`<img src="${it.img}" alt="">`:gIcon(it&&it.nama);
+function gCards(R){return `<div class="ggrid">${R.map(({it,b})=>{const [c,l]=gStat(it,b.s),mn=Number(it.min)||0,w=Math.max(0,Math.min(100,mn?b.s/(mn*3)*100:(b.m?b.s/b.m*100:0)));
+  return `<div class="gcard"><div class="gimg" style="--ib:${(GIC.find(x=>x[0].test(it.nama||''))||GIC[GIC.length-1])[1]}">${gImg(it)}<span class="chip ${c}">${l}</span>${it.kode?`<span class="gkode">${esc(it.kode)}</span>`:''}</div>
+   <div class="gcb"><b class="gnm" title="${esc(it.nama)}">${esc(it.nama)}</b><small class="gsub">${esc(it.kat||'')}${it.lok?' · '+esc(it.lok):''}</small>
+   <div class="gqty"><b>${gNum(b.s)}</b><span>${esc(it.sat||'')}</span><small>masuk ${gNum(b.m)} · keluar ${gNum(b.k)}</small></div><span class="gbar"><i class="${c}" style="width:${w.toFixed(1)}%"></i></span>
+   ${it.penjaga?`<small class="gsub">${gIco.sh} ${esc(it.penjaga)}</small>`:''}</div>
+   <div class="gcf"><button class="btn sm" data-g="trx" data-j="M" data-id="${it.id}" title="Barang masuk">${gIco.in}</button><button class="btn sm" data-g="trx" data-j="K" data-id="${it.id}" title="Barang keluar">${gIco.out}</button><button class="btn sm" data-g="kartu" data-id="${it.id}">Kartu</button><button class="btn sm" data-g="edit" data-id="${it.id}" title="Ubah / foto">✎</button></div></div>`}).join('')||'<div class="gnone" style="grid-column:1/-1">Tidak ada material yang cocok dengan filter.</div>'}</div>`}
+/* Impor daftar: tempel dari Excel (NO VOL SAT URAIAN) */
+const GSEED=`1	20,00	lbr	Ampelas
+2	4,00	bh	Bak Cat Plastik
+3	20,00	klg	Cat Besi setara Avian
+4	7,00	pail	Cat Dinding Eksterior Dulux Weathershield
+5	5,00	pail	Cat Dinding Interior Dulux Pentalite
+6	20,00	klg	Cat Seiv Flinkote
+7	3,00	psg	Engsel Pintu.
+8	3,00	lbr	Gypsum Setara Jayaboard 120x240 cm
+9	5,00	bh	Kran air
+10	5,00	bh	Kuas Cat (Uk: 2 inch)
+11	5,00	bh	Kuas Cat (Uk: 3 inch)
+12	5,00	bh	Kuas Cat (Uk: 4 inch)
+13	7,00	kg	Paku Biasa
+14	5,00	lbr	Papan GRC (t = 9 mm) Setara GRC Board
+15	10,00	kg	Plamir
+16	8,00	kg	Plasban 10 m
+17	10,00	dus	Plingkut
+18	5,00	bh	Rol cat
+19	10,00	bh	Sealant Hitam
+20	5,00	dus	Sekrup Gypsum - 2mm
+21	20,00	ltr	Thinner
+22	20,00	kg	Waterproofing setara Aquaproof`;
+function gParse(txt){const out=[];String(txt||'').split(/\r?\n/).forEach(l=>{const c=l.split('\t').map(x=>x.trim());if(c.length<4)return;const [no,vol,sat,...u]=c,nm=u.join(' ').trim();if(!nm||/^uraian/i.test(nm))return;
+  const v=Number(String(vol).replace(/\s/g,'').replace(/\./g,'').replace(',','.'));if(isNaN(v))return;out.push({no,vol:v,sat,nama:nm})});return out}
+function gImport(rows,o){let n=0;const pre='MT-';let k=GDG.items.filter(i=>String(i.kode||'').startsWith(pre)).length;
+  rows.forEach(r=>{if(GDG.items.some(i=>i.nama.toLowerCase()===r.nama.toLowerCase()))return;const id=gId();k++;
+    GDG.items.push({id,kode:pre+String(k).padStart(3,'0'),nama:r.nama,kat:o.kat||'Material baru',sat:r.sat,min:0,lok:o.lok||'',penjaga:o.penjaga||'',pk:o.pk||'',ket:'',at:Date.now()});
+    if(r.vol>0)GDG.trx.push({id:gId(),item:id,jenis:'M',tgl:o.tgl||gTodayIso(),qty:r.vol,ref:o.ref||'',pihak:'Saldo awal',penjaga:o.penjaga||'',pk:o.pk||'',ket:'',at:Date.now()});n++});return n}
+function gImpModal(){const L=gLokList(),PK=gPkList();const f=(lb,inp,w)=>`<label class="gf ${w||''}"><span>${lb}</span>${inp}</label>`;
+  return `<div class="gmod" data-g="close-bg"><form class="gmc" id="gfimp" autocomplete="off"><div class="gmh"><span class="gmi o">${gIco.xl}</span><div><h2>Impor daftar material</h2><small>Salin kolom NO, VOL, SAT, URAIAN dari Excel lalu tempel di sini. VOL jadi saldo awal.</small></div><button type="button" class="gx" data-g="close" aria-label="Tutup">×</button></div><div class="gmb">
+   <label class="gf w3"><span>Daftar (tempel dari Excel)</span><textarea name="txt" id="gimptxt" rows="8" style="font:12px var(--f-mono);padding:9px 11px;border:1px solid var(--line);border-radius:10px">${GDG.items.length?'':esc(GSEED)}</textarea></label>
+   ${f('Tanggal saldo awal','<input name="tgl" type="date" value="'+gTodayIso()+'">')}${f('Kategori','<input name="kat" list="gdkat2" value="Material baru">')}${f('Lokasi','<input name="lok" list="gdlok2" placeholder="opsional">')}
+   ${f('Penjaga','<input name="penjaga" placeholder="opsional">')}${f('Paket / pekerjaan','<input name="pk" list="gdpk2" placeholder="opsional">','w2')}
+   <div class="gsal w3" id="gimpinfo"></div></div>
+   <div class="gmf"><span style="flex:1"></span><button type="button" class="btn" data-g="close">Batal</button><button class="btn pri">Impor</button></div>
+   <datalist id="gdlok2">${L.map(l=>`<option value="${esc(l)}">`).join('')}</datalist><datalist id="gdkat2">${GKAT.map(l=>`<option value="${esc(l)}">`).join('')}</datalist><datalist id="gdpk2">${PK.map(l=>`<option value="${esc(l)}">`).join('')}</datalist></form></div>`}
+function gImpInfo(){const t=document.getElementById('gimptxt'),i=document.getElementById('gimpinfo');if(!t||!i)return;const R=gParse(t.value),dup=R.filter(r=>GDG.items.some(x=>x.nama.toLowerCase()===r.nama.toLowerCase())).length;i.innerHTML=R.length?`Terbaca <b>${R.length} material</b>${dup?`, ${dup} sudah ada dan dilewati`:''}.`:'Belum ada baris yang terbaca. Format: NO [tab] VOL [tab] SAT [tab] URAIAN.'}
+document.addEventListener('input',e=>{if(e.target.id==='gimptxt')gImpInfo()});
+document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='gfimp')return;e.preventDefault();const R=gParse(f.txt.value);if(!R.length){gImpInfo();return}
+  const n=gImport(R,{tgl:f.tgl.value,kat:f.kat.value.trim(),lok:f.lok.value.trim(),penjaga:f.penjaga.value.trim(),pk:f.pk.value.trim()});gdgUI.t='stok';gClose();setTimeout(()=>{try{setSt&&setSt(n+' material diimpor')}catch(_){}},50)});
+/* Foto material: kecilkan ke 320 px JPEG */
+function gPhoto(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,320/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);cb(cv.toDataURL('image/jpeg',.78))};im.src=r.result};r.readAsDataURL(file)}
+document.addEventListener('change',e=>{if(e.target.id!=='gfoto')return;const fl=e.target.files[0];if(!fl)return;gPhoto(fl,d=>{const h=document.getElementById('gfimg'),pv=document.getElementById('gfpv');if(h)h.value=d;if(pv)pv.innerHTML=`<img src="${d}" alt="">`})});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-g]');if(!b)return;const a=b.dataset.g;
+  if(a==='view'){gdgUI.view=b.dataset.v;render(true)}
+  else if(a==='imp'){gdgUI.kartu=null;gdgUI.mod={k:'imp'};render(true);setTimeout(gImpInfo,0)}
+  else if(a==='fotodel'){const h=document.getElementById('gfimg'),pv=document.getElementById('gfpv'),nm=document.querySelector('#gfitem [name=nama]');if(h)h.value='';if(pv)pv.innerHTML=gIcon(nm?nm.value:'')}});
 
 /* ===== UMDS + Penomoran berkas ===== */
 let umCur=null,umTab='ck',nbQ='',nbJ='';
