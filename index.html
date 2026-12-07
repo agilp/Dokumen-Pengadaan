@@ -2070,6 +2070,16 @@ const awUp=(p,key)=>{const it=((p.twItems||{})[key]||[]).filter(x=>x.t==='i').le
 function akwPanel(p,n){const k=rks(p),tw=Number((k.tawar||[])[n])||0,rab=Number(p.rab)||0,pct=rab>0&&tw>0?((tw-rab)/rab*100):null;
   return `<div class="panel notpv" id="awpanel"><div class="panel-h"><h2>Nilai penawaran Mitra ${n+1}</h2><span class="chip ${k.peserta[n]?'ok':'warn'}">${esc(k.peserta[n]||'mitra belum dipilih di timeline')}</span><span class="sp"></span><span class="src">Nilai ini otomatis tampil di timeline dan dokumen terkait (BA Pembukaan, BA Analisis Kewajaran)</span></div><div class="grid2" style="padding:12px 16px"><div class="fld"><label for="aw_in">Jumlah total penawaran sebelum PPN (Rp)</label><input id="aw_in" type="text" inputmode="numeric" data-aw="${n}" value="${tw>0?fmtN(tw):''}" autocomplete="off" placeholder="mis. 190.000.000"><small>${rab>0?'Pagu (RAB sebelum PPN): '+rp(rab)+(pct===null?'':' · selisih '+(pct>0?'+':'')+pct.toFixed(3).replace('.',',')+'%'):''}</small></div>${awUp(p,n)}${awUp(p,'rab')}</div></div>`}
 function akwDoc(p,n){
+  const h=akwDoc1(p,n),SH=akwDoc1.SH||[],MK='</tbody><tbody style="break-inside:avoid;page-break-inside:avoid">';
+  const i0=h.indexOf('\n<table'),i1=h.indexOf('<tbody>',i0),i2=h.indexOf('<!--AKWTAIL-->');if(i0<0||i1<0||i2<0)return h;
+  const OPEN='<div class="pg land nf akw"><div style="border:1px solid #000">',HEAD=h.slice(OPEN.length,i0),TB=h.slice(i0,i1),TAIL=h.slice(i2);
+  const CH=h.slice(i1+7,i2).split(MK).slice(1);if(CH.length<2||CH.length!==SH.length-1)return h;
+  /* tinggi (px CSS) halaman A4 lanskap: 210mm - padding 2x13mm ≈ 695; kepala 70, header tabel 30, total + pendapat + ttd ≈ 175 */
+  const CAP=670,HD=70,TH=30,TL=175,hs=SH.slice(1);hs[hs.length-1]+=TL;
+  const pages=[[]];let used=HD+TH;hs.forEach((v,i)=>{if(pages[pages.length-1].length&&used+v>CAP){pages.push([]);used=TH}pages[pages.length-1].push(i);used+=v});
+  if(pages.length<2)return h;
+  return pages.map((ix,pi)=>OPEN+(pi?'':HEAD)+TB+'<tbody>'+ix.map(i=>MK+CH[i]).join('')+(pi===pages.length-1?TAIL:'</tbody></table></div></div>')).join('')}
+function akwDoc1(p,n){
   const NG=n==='neg',k=rks(p),d=rowOf(p,NG?'Analisis Kewajaran Negosiasi':'Analisis Kewajaran Penawaran Harga Mitra '+(n+1)),t=d.tgl,R=rank(p),nm=NG?lowNm(p):(k.peserta[n]||''),tw=NG?((p.mon&&Number(p.mon.spk))||0):(Number((k.tawar||[])[n])||0),rab=Number(p.rab)||0,rk=NG?0:R.findIndex(x=>x.n===n)+1,awal=R.length?R[0].tw:0;
   const c='border:1px solid #000;padding:0 2px;height:9.3px;line-height:9px;overflow:hidden;white-space:nowrap',G1='background:#C6E0B4';
   const f2=v=>Number(v).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}),fx=v=>v>0?f2(v):'-';
@@ -2090,26 +2100,26 @@ function akwDoc(p,n){
       const v=Number(x.vol)||0,hu=Number(x.hu)||0,hb=Number(x.hb)||0,w=ri[j++];rows.push({t:'i',no:x.no,v,sat:x.sat,u:x.uraian,r:w||null,o:{hu,hb,nu:v*hu,nb:v*hb}})})}
   else if(RC){RC.rows.forEach(w=>{if(w.t==='h'){rows.push({t:'h',l:w.l,u:w.x.uraian||'',sub:!!w.sub});return}
       if(w.t==='i')rows.push({t:'i',no:w.no,v:Number(w.x.vol)||0,sat:w.x.sat,u:w.x.uraian,r:w,o:fct?{hu:w.hu*fct,hb:w.hb*fct,nu:w.nu*fct,nb:w.nb*fct}:null})})}
-  let secs='',L=null,ru=0,rb=0,su=0,sb=0,TR=[0,0],TO=[0,0];const has=rows.some(x=>x.t==='i'&&x.r),hao=rows.some(x=>x.t==='i'&&x.o);
-  const close=()=>{if(!L)return;if(!L.n&&!L.rj){L=null;return}if(L.rj){ru=L.rj[0];rb=L.rj[1]}const nmj='Jumlah '+esc(L.l)+' '+esc(L.u);
+  const SH=[0],lnH=t=>{const n=Math.max(1,Math.ceil(String(t||'').length/66));return n>1?n*8.4+1.6:10};let secs='',L=null,ru=0,rb=0,su=0,sb=0,TR=[0,0],TO=[0,0];const has=rows.some(x=>x.t==='i'&&x.r),hao=rows.some(x=>x.t==='i'&&x.o);
+  const close=()=>{if(!L)return;if(!L.n&&!L.rj){L=null;return}if(L.rj){ru=L.rj[0];rb=L.rj[1]}const nmj='Jumlah '+esc(L.l)+' '+esc(L.u);SH[SH.length-1]+=10;
     secs+=`<tr>${lab(nmj,6)}${nr(has?fx(ru):'-',1)}${nr(has?fx(rb):'-',1)}${e()}${e()}${nr(hao?fx(su):'-',1)}${nr(hao?fx(sb):'-',1)}${e()}${e()}${e()}</tr>`;TR[0]+=ru;TR[1]+=rb;TO[0]+=su;TO[1]+=sb;ru=rb=su=sb=0;L=null};
-  rows.forEach(x=>{if(x.t==='h'){close();L=x;L.n=0;
+  rows.forEach(x=>{if(x.t==='h'){close();L=x;L.n=0;SH.push(lnH(x.u));
       secs+=`</tbody><tbody style="break-inside:avoid;page-break-inside:avoid"><tr>${e()}${e()}<td style="${c};text-align:center;font-weight:bold">${esc(x.l)}</td><td style="${c};font-weight:bold;${wr}">${esc(x.u)}</td>${e()}${e()}${e()}${e()}${e()}${e()}${e()}${e()}${e()}${e()}${e()}</tr>`;return}
-    if(!L)L={l:'',u:'',n:0};L.n++;const r=x.r,o=x.o;if(r){ru+=r.nu;rb+=r.nb}if(o){su+=o.nu;sb+=o.nb}
+    if(!L)L={l:'',u:'',n:0};L.n++;SH[SH.length-1]+=lnH(x.u);const r=x.r,o=x.o;if(r){ru+=r.nu;rb+=r.nb}if(o){su+=o.nu;sb+=o.nb}
     secs+=`<tr><td style="${c};text-align:center">${esc(String(x.no||''))}</td>${nr(x.v?f2(x.v):'')}<td style="${c};text-align:center">${esc(x.sat||'')}</td><td style="${c};${wr}">${esc(x.u||'')}</td>${nr(r?fx(r.hu):'-')}${nr(r?fx(r.hb):'-')}${nr(r?fx(r.nu):'-')}${nr(r?fx(r.nb):'-')}${nr(o?fx(o.hu):'-')}${nr(o?fx(o.hb):'-')}${nr(o?fx(o.nu):'-')}${nr(o?fx(o.nb):'-')}${e()}${e()}${e()}</tr>`});close();
   if(!rows.length)secs=['A','B','C','D','E','F','G'].map(l=>{const ttl=l==='A'?'Pekerjaan Persiapan':'',nmj='Jumlah '+l+'.'+(ttl?' '+ttl:'');
     return `<tr>${e()}${e()}<td style="${c};text-align:center;font-weight:bold">${l}.</td><td style="${c};font-weight:bold">${ttl}</td>${e()}${e()}${e()}${e()}${e()}${e()}${e()}${e()}${e()}${e()}${e()}</tr>`+Array.from({length:l==='A'?1:10},(_,i)=>`<tr><td style="${c};text-align:center">${i+1}</td>${e()}${e()}${e()}${e()}${e()}${nr('-')}${nr('-')}${e()}${e()}${nr('-')}${nr('-')}${e()}${e()}${e()}</tr>`).join('')+`<tr>${lab(nmj,6)}${nr('-')}${nr('-')}${e()}${e()}${nr('-')}${nr('-')}${e()}${e()}${e()}</tr>`}).join('');
   const rs=RS&&RS.s?RS.s:has?TR:null,rr=RS&&RS.r?RS.r:rs?rs.map(Math.round):null,os=OS&&OS.s?OS.s:hao?TO:null,or=OS&&OS.r?OS.r:os?os.map(Math.round):null;
   const sm=(x,a,b)=>`<tr>${e()}${e()}${e()}${e()}${lab(x,2)}${nr(a?fx(a[0]):'-',1)}${nr(a?fx(a[1]):'-',1)}${lab(x,2)}${nr(b?fx(b[0]):'-',1)}${nr(b?fx(b[1]):'-',1)}${e()}${e()}${e()}</tr>`;
   const pct=rab>0&&tw>0?((tw-rab)/rab*100):null,ps=pct===null?'-':Math.abs(pct).toFixed(2).replace('.',',');
-  const cols=[2.3,2.6,2.2,21,6.4,6.4,7.7,7.7,6.4,6.4,7.9,7.7,5.4,3.3,6.8],who=nm?esc(nm)+' ':'';
+  akwDoc1.SH=SH;const cols=[2.3,2.6,2.2,21,6.4,6.4,7.7,7.7,6.4,6.4,7.9,7.7,5.4,3.3,6.8],who=nm?esc(nm)+' ':'';
   const bx='font-size:7.5px;line-height:1.35';
   return `<div class="pg land nf akw"><div style="border:1px solid #000"><div style="padding:4px 6px 3px;font-size:8px;line-height:1.3"><b>PT KERETA API INDONESIA (PERSERO)</b><br><br><b>Unit Bangunan Daop 2 Bandung</b><div style="text-align:center;font-size:9.5px;margin-top:6px"><b>${NG?'ANALISIS KEWAJARAN NEGOSIASI HARGA':'ANALISIS KEWAJARAN PENAWARAN HARGA'}</b><br><b>${esc(p.nama||'')}</b></div></div>
 <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:6.2px;margin:0"><colgroup>${cols.map(w=>`<col style="width:${w}%">`).join('')}</colgroup>
 <thead><tr>${hh('NO','rowspan="3"')}${hh('Vol','rowspan="3"')}${hh('Sat','rowspan="3"')}${hh('ITEM PEKERJAAN','rowspan="3"')}${hh('HARGA RAB','colspan="4"')}${hh((NG?'HARGA NEGOSIASI ':'HARGA PENAWARAN ')+esc(nm),'colspan="4"')}${hh('SELISIH','rowspan="3"')}${hh('(%)','rowspan="3"')}${hh('KETERANGAN','rowspan="3"')}</tr>
 <tr>${hh('Harga Satuan (Rp)','colspan="2"')}${hh('Jumlah Harga (Rp)','colspan="2"')}${hh('Harga Satuan (Rp)','colspan="2"')}${hh('Jumlah Harga (Rp)','colspan="2"')}</tr>
 <tr>${['Upah','Bahan','Upah','Bahan','Upah','Bahan','Upah','Bahan'].map(x=>hh(x)).join('')}</tr></thead>
-<tbody>${secs}
+<tbody>${secs}<!--AKWTAIL-->
 ${sm('JUMLAH SUB TOTAL',rs,os)}${sm('JUMLAH SUB TOTAL (PEMBULATAN)',rr,or)}
 <tr>${e()}${e()}${e()}${e()}${lab('JUMLAH TOTAL (SEBELUM PPN)',2)}${e()}${nr(fx(rab),1)}${lab('JUMLAH TOTAL (SEBELUM PPN)',2)}${e()}${nr(fx(tw),1)}${nr(pct===null?'-':fx(Math.abs(tw-rab)),1)}${nr(pct===null?'-':ps,1)}<td style="${c};font-weight:bold;white-space:normal;line-height:1.1;text-align:center;height:auto">Perbandingan Dengan Pagu Dana</td></tr><tr><td colspan="15" style="border:0!important;padding:0;white-space:normal;height:auto"><div style="${bx};padding:6px 0 6px"><table style="width:100%;margin:0"><tr><td style="width:28%;text-align:center;vertical-align:top;border:0!important"><b>Pendapat panitia :</b></td><td style="vertical-align:top;border:0!important"><b>${NG?`1. Harga hasil negosiasi ${who}lebih ${pct!==null&&pct>0?'tinggi':'rendah'} ${ps}% dari harga Pagu<br>2. Harga penawaran semula ${awal?rpx(awal):'-'} menjadi ${tw?rpx(tw):'-'} (turun ${awal>0&&tw>0?(Math.abs(awal-tw)/awal*100).toFixed(2).replace('.',',')+'%':'-'})`:`1. Penawaran harga ${who}lebih ${pct!==null&&pct>0?'tinggi':'rendah'} ${ps}% dari harga Pagu<br>2. ${who}sebagai penawar terendah ke-${rk||''}`}</b>${fct?'<br><i>Harga satuan penawaran dihitung proporsional terhadap harga satuan RAB (faktor '+fct.toFixed(5).replace('.',',')+').</i>':''}</td></tr></table>
 <table style="width:100%;margin-top:6px"><tr><td style="text-align:center;vertical-align:bottom;border:0!important;width:50%">Mengetahui :<br>Perwakilan unit PBJ yang ditunjuk<div style="height:34px"></div><b><u>${esc(SIGN.wakil)}</u></b><br>NIPP. ${esc(SIGN.wakilNipp)}</td><td style="text-align:center;vertical-align:bottom;border:0!important">Bandung, ${fmtL(t)}<br>Pejabat PBJ Unit Bangunan<br>Ketua,<div style="height:34px"></div><b><u>${esc(SIGN.ketua)}</u></b><br>NIPP. ${esc(SIGN.ketuaNipp)}</td></tr></table></div></td></tr></tbody></table></div></div>`}
