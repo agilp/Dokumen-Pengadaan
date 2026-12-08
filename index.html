@@ -2099,13 +2099,13 @@ function bakdRow(p){const z=bakdOf(p);
 function bakdDoc(p){const z=bakdOf(p),nm=lowNm(p),dir=nm?dirOf(nm):'',t=z.tgl;
   const tb=v=>{const n=Math.floor(Number(v)||0);return n?'('+terb(n)+' rupiah)':'(nol rupiah)'};
   const hr=n=>`${n} (${n?terb(n):'nol'})`;
-  const L1=(m,x)=>`<div style="display:flex;margin:0 0 4px;text-align:justify"><span style="width:28px;flex:none">${m}</span><span style="flex:1">${x}</span></div>`;
-  const L2=(m,x)=>`<div style="display:flex;margin:0 0 4px 28px;text-align:justify"><span style="width:20px;flex:none">${m}</span><span style="flex:1">${x}</span></div>`;
-  const c='border:1px solid #000;padding:2px 7px;vertical-align:top;line-height:1.35';
+  const L1=(m,x)=>`<div style="display:flex;margin:0 0 2px;text-align:justify"><span style="width:28px;flex:none">${m}</span><span style="flex:1">${x}</span></div>`;
+  const L2=(m,x)=>`<div style="display:flex;margin:0 0 2px 28px;text-align:justify"><span style="width:20px;flex:none">${m}</span><span style="flex:1">${x}</span></div>`;
+  const c='border:1px solid #000;padding:2px 7px;vertical-align:top;line-height:1.3';
   const tr=(n,u,v,k)=>`<tr><td style="${c};text-align:center">${n}</td><td style="${c};text-align:justify">${u}</td><td style="${c};text-align:justify">${rp2(v)}<br>${tb(v)}</td><td style="${c}">${k}</td></tr>`;
-  return `<div class="pg nf"><div style="padding:6px 16px 8px;line-height:1.42;font-size:13px;min-height:930px">
-<div style="height:60px">${kopTop(44,130)}</div>
-<div style="text-align:center;margin:4px 0 18px;line-height:1.5"><div style="font-weight:700">BERITA ACARA KESEPAKATAN DENDA</div><div>ATAS PEKERJAAN</div><div style="font-size:15px">${esc(p.nama)}</div><div>NOMOR: ${esc(z.no)}</div><div>TANGGAL: ${fmtL(t)}</div></div>
+  return `<div class="pg nf"><div style="padding:6px 16px 8px;line-height:1.34;font-size:13px;min-height:930px">
+<div style="height:46px">${kopTop(40,120)}</div>
+<div style="text-align:center;margin:0 0 12px;line-height:1.4"><div style="font-weight:700">BERITA ACARA KESEPAKATAN DENDA</div><div>ATAS PEKERJAAN</div><div style="font-size:15px">${esc(p.nama)}</div><div>NOMOR: ${esc(z.no)}</div><div>TANGGAL: ${fmtL(t)}</div></div>
 ${L1('1.','Menunjuk:')}
 ${L2('a.','Surat Perintah Kerja (SPK) Nomor: '+esc(z.sp.no)+' tanggal '+fmtL(z.sp.tgl)+' perihal '+esc(p.nama)+';')}
 ${L2('b.','Berita Acara Serah Terima (BAST) Nomor: '+esc(z.bs.no)+' tanggal '+fmtL(z.bs.tgl)+'.')}
@@ -2114,16 +2114,16 @@ ${L2('a.','MPPL sebagaimana tertuang di dalam SPK adalah '+hr(z.mppl)+' hari kal
 ${L2('b.','Denda keterlambatan sebagaimana diatur di dalam SPK sebesar 1&permil; (satu permil) dari Nilai SPK tanpa PPN untuk setiap hari kalender keterlambatan'+(z.cap?', dengan denda paling banyak 5% (lima persen) dari Nilai SPK tanpa PPN':'')+';')}
 ${L2('c.','Pihak Kedua telat menyerahkan pekerjaan selama '+hr(z.hari)+' hari melebihi MPPL yang telah disepakati di dalam SPK;')}
 ${L1('3.','Mempertimbangkan poin nomor 2 di atas, bahwa '+(nm?esc(ttlNm(nm)):'..........')+' bersedia dikenakan denda karena telah telat menyerahkan pekerjaan, dengan rincian sebagai berikut:')}
-<table style="width:calc(100% - 28px);margin:2px 0 10px 28px;border-collapse:collapse"><colgroup><col style="width:5%"><col style="width:30%"><col style="width:40%"><col style="width:25%"></colgroup>
+<table style="width:calc(100% - 28px);margin:2px 0 6px 28px;border-collapse:collapse"><colgroup><col style="width:5%"><col style="width:30%"><col style="width:40%"><col style="width:25%"></colgroup>
 <tr><td style="${c};text-align:center">No</td><td style="${c};text-align:center">Uraian</td><td style="${c};text-align:center">Nilai (Rp.)</td><td style="${c};text-align:center">Keterangan</td></tr>
 ${tr('1','Nilai Surat Perintah Kerja (SPK)',z.spk,'Tidak Termasuk PPN')}
 ${tr('2','Nilai Denda Keterlambatan ('+z.hari+' hari kalender)',z.denda,z.cap?'Maksimal 5% dari Nilai SPK':'')}
 ${tr('3','Nilai Tagihan Setelah Dikurangi Denda',z.tag,'Tidak Termasuk PPN')}
 </table>
 ${L1('4.','Demikian Berita Acara Kesepakatan Denda ini dibuat untuk dipergunakan sebagaimana semestinya.')}
-<div style="page-break-inside:avoid;break-inside:avoid"><p style="text-align:center;margin:18px 0 14px">Bandung, ${fmtL(t).toUpperCase()}</p>
+<div style="page-break-inside:avoid;break-inside:avoid"><p style="text-align:center;margin:10px 0 8px">Bandung, ${fmtL(t).toUpperCase()}</p>
 <table style="width:100%"><tr><td style="width:50%;text-align:center;vertical-align:top;border:0!important">PT KERETA API INDONESIA (Persero)<br>DAERAH OPERASI 2 BANDUNG</td><td style="width:50%;text-align:center;vertical-align:top;border:0!important"><div style="max-width:240px;margin:0 auto">${nm?esc(String(nm).toUpperCase()):'&nbsp;'}</div></td></tr>
-<tr><td style="height:78px;border:0!important"></td><td style="border:0!important"></td></tr>
+<tr><td style="height:68px;border:0!important"></td><td style="border:0!important"></td></tr>
 <tr><td style="text-align:center;border:0!important"><u>${esc(SIGN.mgr)}</u><br>Manager Bangunan</td><td style="text-align:center;border:0!important"><u>${esc(dir)||'&nbsp;'.repeat(30)}</u><br>Direktur</td></tr></table></div>
 ${kopBot().replace('class="kopaddr"','class="kopaddr" style="left:19.3mm!important"').replace('class="kopfoot"','class="kopfoot" style="width:28%!important;max-width:230px!important"')}
 </div></div>`}
