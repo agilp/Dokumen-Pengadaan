@@ -3949,10 +3949,15 @@ function clSnap(w){try{w.__pgf&&w.__pgf()}catch(_){}const d=w.document;
 function clToast(msg,ok,ms){let t=document.getElementById('cltoast');if(!t){t=document.createElement('div');t.id='cltoast';t.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;max-width:92vw;padding:12px 18px;border-radius:12px;color:#fff;font:500 13px/1.45 inherit;box-shadow:0 8px 28px rgba(0,0,0,.25)';document.body.appendChild(t)}
   t.style.background=ok===false?'#B3261E':'#1F4079';t.innerHTML=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>{t.style.display='none'},ms||9000)}
 function clSave(html,lb,flow){const name=clName(lb||(window.CLP&&window.CLP.label)||'dokumen');window.CLP=null;
-  try{const doc=clClean(html,flow);window.__clLast={name,html:doc,at:Date.now()};
-    const u=URL.createObjectURL(new Blob([doc],{type:'text/html;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);
-    if(window.__clU)URL.revokeObjectURL(window.__clU);window.__clU=u;
-    clToast('<b>File siap cetak disimpan ke Downloads</b><br>'+esc(name)+'<br>Kalau tidak muncul di Downloads (cek ikon unduhan di pojok kanan atas browser, atau izinkan "download beberapa file"), <a href="'+u+'" download="'+esc(name)+'" style="color:#FFD27A;font-weight:700;text-decoration:underline">klik di sini untuk menyimpan</a>. Setelah itu minta Claude mencetaknya.',true,30000)}catch(e){console.error(e);clToast('Gagal menyimpan file untuk Claude: '+esc(e.message||e),false)}
+  let doc;try{doc=clClean(html,flow);window.__clLast={name,html:doc,at:Date.now()}}catch(e){console.error(e);clToast('Gagal menyiapkan file untuk Claude: '+esc(e.message||e),false);return name}
+  const ok=()=>clToast('<b>File siap cetak tersimpan di Downloads</b><br>'+esc(name)+'<br>Sekarang tinggal minta Claude mencetaknya.',true,15000);
+  /* jalur unduh sama persis dengan Ekspor data (JSON) */
+  (async()=>{try{const dl=window.claude&&claude.use?await claude.use('downloads'):null;
+      if(dl){const r=await dl.save({filename:name,data:doc});if(r&&r.status==='saved')ok();else clToast('Penyimpanan dibatalkan.',false)}
+      else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc],{type:'text/html'}));a.download=name;document.body.appendChild(a);a.click();a.remove();
+        if(window.__clU)URL.revokeObjectURL(window.__clU);window.__clU=a.href;
+        clToast('<b>File siap cetak diunduh ke Downloads</b><br>'+esc(name)+'<br>Kalau tidak muncul, <a href="'+a.href+'" download="'+esc(name)+'" style="color:#FFD27A;font-weight:700;text-decoration:underline">klik di sini untuk menyimpan</a>. Setelah itu minta Claude mencetaknya.',true,30000)}
+    }catch(e){console.error(e);clToast('Gagal menyimpan file untuk Claude: '+esc(e.message||e),false)}})();
   return name}
 /* Dipanggil di semua tempat yang tadinya window.print(): kalau tombol Claude yang ditekan, simpan file; kalau tidak, cetak biasa. */
 function cPrint(w){w=w||window;if(!clOn()){w.print();return}
