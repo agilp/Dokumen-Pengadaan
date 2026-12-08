@@ -1973,23 +1973,15 @@ ${RK_L(0,'3.','Demikian kami sampaikan, atas perhatiannya diucapkan terima kasih
 V.rdsppb=()=>{const p=pkg(cur);return docView('RDS Permohonan Pembayaran','RDS Permohonan Pembayaran',ppbDoc(p),[],'flat')};
 function ppbDoc(p){
   const nm=mitraNm(p),mt=rowOf(p,'Surat Permohonan Pembayaran Mitra'),sp=rowOf(p,'Surat Perintah Kerja (SPK)'),nil=(p.mon&&Number(p.mon.spk))||0;
-  const X='-webkit-print-color-adjust:exact;print-color-adjust:exact;',Z='padding:2px 4px;border:0!important;vertical-align:top';
-  const hr=(a,b)=>`<tr><td style="${Z};width:150px">${a}</td><td style="${Z};width:18px">:</td><td style="${Z}" colspan="3">${b}</td></tr>`;
-  const sr=(a,j,n,ni)=>`<tr><td style="${Z};width:150px">${a}</td><td style="${Z};width:18px">:</td><td style="${Z};width:160px">${j}</td><td style="${Z}">${esc(n)}</td><td style="${Z};white-space:nowrap">NIPP. ${esc(ni)}</td></tr>`;
-  const tb=(SIGN.temb||[]).map(t=>`<div>${esc(t.jab)} | ${esc(t.nama)} | ${esc(t.nipp)}</div>`).join('');
-  const kv=(a,b)=>`<tr><td style="${Z};width:150px">${a}</td><td style="${Z};width:18px">:</td><td style="${Z}">${b}</td></tr>`;
-  return `<div class="pg nf"><div style="font-size:13px;line-height:1.35">
-<div style="border:1px solid #1F3A68;margin-bottom:14px"><div style="background:#0596D1;color:#fff;padding:6px 8px;font-size:14px;${X}">Dokumen - Nota Dinas</div>
-<div style="background:#E8E8E8;color:#1F3A68;padding:6px 4px 14px;${X}"><table style="width:100%;border-collapse:collapse;color:inherit">
-${hr('Perihal','Permohonan Pembayaran Tagihan '+esc(nm)+' '+esc(String(p.nama||'')))}${hr('Klasifikasi Dokumen','KF.304')}
-${sr('Penanda Tangan','Manager Bangunan',SIGN.mgr,SIGN.mgrNipp)}${sr('Penerima','Manager Keuangan',SIGN.keu,SIGN.keuNipp)}
-${hr('Tembusan',tb)}</table></div></div>
-<div style="border:1px solid #1F3A68;padding:10px 12px">
-${RK_L(0,'1.','Menunjuk permohonan pembayaran tagihan '+esc(nm)+' nomor : '+esc(mt.no)+' tanggal '+fmtL(mt.tgl)+':')}
-<table style="margin:2px 0 6px 24px;border-collapse:collapse">${kv('Nomor Kontrak',esc(sp.no))}${kv('Pekerjaan',esc(String(p.nama||'')))}${kv('Nilai','Rp '+(nil?nil.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}):'-'))}${kv('Terbilang',nil?'('+esc(Terb(nil))+' Rupiah)':'')}</table>
-${RK_L(0,'2.','Sehubungan dengan hal tersebut, perkenan bantuan Bapak Manager Keuangan terkait proses pembayaran lebih lanjut.')}
-${RK_L(0,'3.','Demikian disampaikan, atas bantuan dan kerjasamanya diucapkan terima kasih.')}
-</div></div></div>`}
+  const X='-webkit-print-color-adjust:exact;print-color-adjust:exact;',B='border:0!important;border-bottom:1px solid #D5DCE6!important;vertical-align:top;padding:6px 10px';
+  const kv=(a,b,st='')=>`<tr><td style="${B};width:118px;background:#F3F5F9;color:#1F3A68;font-weight:bold;${X}">${a}</td><td style="${B};width:10px;padding-left:0;padding-right:0;background:#F3F5F9;color:#1F3A68;${X}">:</td><td style="${B};${st}">${b}</td></tr>`;
+  const it=(n,t)=>`<table style="width:100%;border-collapse:collapse;margin:0 0 10px"><tr><td style="border:0!important;padding:0;width:26px;vertical-align:top">${n}</td><td style="border:0!important;padding:0;vertical-align:top;text-align:justify">${t}</td></tr></table>`;
+  const det=`<table style="width:100%;border-collapse:collapse;margin:8px 0 2px;border-top:2px solid #1F3A68;border-bottom:2px solid #1F3A68;${X}">${kv('Nomor Kontrak',esc(sp.no||'-'))}${kv('Pekerjaan',esc(String(p.nama||'-')))}${kv('Nilai','Rp '+(nil?nil.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}):'-'),'font-weight:bold')}${kv('Terbilang',nil?esc(Terb(nil))+' Rupiah':'-','font-style:italic')}</table>`;
+  return `<div class="pg nf"><div style="font-size:14px;line-height:1.5;color:#111">
+${it('1.','Menunjuk permohonan pembayaran tagihan <b>'+esc(nm)+'</b> nomor '+esc(mt.no||'-')+' tanggal '+fmtL(mt.tgl)+', dengan rincian sebagai berikut:'+det)}
+${it('2.','Sehubungan dengan hal tersebut, perkenan bantuan Bapak Manager Keuangan terkait proses pembayaran lebih lanjut.')}
+${it('3.','Demikian disampaikan, atas bantuan dan kerjasamanya diucapkan terima kasih.')}
+</div></div>`}
 V.bapp=()=>{const p=pkg(cur);return docView('BA Pengujian Barang/Jasa','BA Pengujian Barang/Jasa',bappDoc(p),[],'flat')};
 function bappDoc(p){
   const k=rks(p),d=rowOf(p,'BA Pengujian Barang/Jasa'),t=d.tgl,nm=mitraNm(p),m=mitM(nm),mt=rowOf(p,'Surat Permohonan Pengujian Mitra'),pp=rowOf(p,'RDS Permohonan Pengujian'),sp=rowOf(p,'Surat Perintah Kerja (SPK)'),pd=rowOf(p,'Persetujuan Dana');
