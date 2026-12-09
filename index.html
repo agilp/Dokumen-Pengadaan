@@ -1229,8 +1229,8 @@ let editId=null;
 /* ===== Ekspedisi berkas: sirkulasi antar unit (pengganti buku ekspedisi) =====
    Data: EKS = log serah terima, disimpan terpisah dari P/timeline (kunci paket id + nama dokumen, bukan indeks baris). */
 let EKS=[];
-const EKU=['Staf Non Sta','Assmen Non Sta','Manager Bangunan','Pejabat Pengadaan / PBJ','PPP / PP','Keuangan','Mitra'];
-const EKBATAS={'Assmen Non Sta':1,'Manager Bangunan':2,'Keuangan':3};
+const EKU=['Staf Non Sta','PBJ','Hukum','Keuangan'];
+const EKBATAS={'PBJ':2,'Hukum':2,'Keuangan':3};
 const EKA={kirim:'Dikirim',terima:'Diterima',kembali:'Dikembalikan',arsip:'Diarsipkan'};
 let eksUI={pid:null,unit:'',arsip:false,lp:'',open:null,f:{dok:'',dari:'Staf Non Sta',ke:'',cat:''},msg:''};
 const eksKey=(pid,dok)=>pid+'|'+dok;
@@ -1270,7 +1270,7 @@ V.ekspedisi=()=>{
   const rows=all.filter(o=>(eksUI.arsip||!o.ars)&&(!eksUI.unit||o.unit===eksUI.unit));
   const L=eksLog();
   return `<div class="head"><span class="tag">Ekspedisi berkas</span><h1>Sirkulasi berkas antar unit</h1><p>Pengganti buku ekspedisi. Catat setiap berkas yang dikirim dan diterima antar unit, lalu lihat posisi berkas dan sudah berapa lama tertahan.</p></div>
-  <div class="tlk"><div class="tk a"><small>Dalam perjalanan</small><b>${aktif.filter(o=>o.jalan).length}</b><em>menunggu diterima</em></div><div class="tk b"><small>Di unit</small><b>${aktif.filter(o=>!o.jalan).length}</b><em>sudah diterima</em></div><div class="tk c"><small>Lewat batas</small><b>${aktif.filter(o=>o.lewat).length}</b><em>Assmen 1, Manager 2, Keuangan 3 hari kerja</em></div><div class="tk d"><small>Diarsipkan</small><b>${all.length-aktif.length}</b><em>selesai beredar</em></div></div>
+  <div class="tlk"><div class="tk a"><small>Dalam perjalanan</small><b>${aktif.filter(o=>o.jalan).length}</b><em>menunggu diterima</em></div><div class="tk b"><small>Di unit</small><b>${aktif.filter(o=>!o.jalan).length}</b><em>sudah diterima</em></div><div class="tk c"><small>Lewat batas</small><b>${aktif.filter(o=>o.lewat).length}</b><em>PBJ 2, Hukum 2, Keuangan 3 hari kerja</em></div><div class="tk d"><small>Diarsipkan</small><b>${all.length-aktif.length}</b><em>selesai beredar</em></div></div>
   ${eksDl()}
   <div class="panel"><div class="panel-h"><h2>Kirim berkas</h2><span class="sp"></span><span class="src">${esc(eksUI.msg)}</span></div>
    <div class="grid2">
