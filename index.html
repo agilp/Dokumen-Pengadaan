@@ -1128,7 +1128,9 @@ function gen(p,raw){
   R.push(['Penagihan','RDS Permohonan Pembayaran','-',by]);
   const RES=R.map((r,i)=>{let tg=r[3],no=r[2];if(!raw&&p.dt&&p.dt[i]){tg=d0(p.dt[i]);no=String(no).replace(/\/[IVX]+\/DO\.2-\d{4}$/,'/'+ROMAN[tg.getUTCMonth()+1]+'/DO.2-'+tg.getUTCFullYear())}const mit=r[2]===ex;if(mit&&p.nov&&p.nov[i])no=p.nov[i];const bl=r[1]==='Laporan Penyelesaian Pekerjaan'||r[1]==='As Build Drawing',lk=LOCKMAP[r[1]]||'';return {i,mit,blank:bl,lock:lk,tahap:r[0],dok:r[1],no:bl?'':no,tgl:tg,st:(()=>{const nv=(p.nov&&p.nov[i])||'';const mm=/^Surat Penawaran Mitra (\d)/.exec(r[1]);if(mit){if(!nv)return 'Belum';if(mm){const tw=(p.rks&&p.rks.tawar||[])[Number(mm[1])-1];return Number(tw)>0?'Selesai':'Proses'}return 'Selesai'}return tg<=TODAY?'Selesai':'Belum'})()};});
   {const fz=RES.find(x=>x.dok==='Selesai pekerjaan (batas akhir)'),pu=RES.find(x=>x.dok==='Surat Permohonan Pengujian Mitra');
-    if(fz&&pu){pu.tgl=wd(fz.tgl,-PU_WD);pu.lock=PU_WD+' hari kerja sebelum Selesai pekerjaan (batas akhir)';if(!pu.mit)pu.st=pu.tgl<=TODAY?'Selesai':'Belum'}}
+    if(fz&&pu){pu.tgl=wd(fz.tgl,-PU_WD);pu.lock=PU_WD+' hari kerja sebelum Selesai pekerjaan (batas akhir)';if(!pu.mit)pu.st=pu.tgl<=TODAY?'Selesai':'Belum';
+      const mv=(x,n)=>{x.tgl=wd(pu.tgl,n);x.lock=n+' hari kerja setelah Surat Permohonan Pengujian Mitra';if(x.no)x.no=String(x.no).replace(/\/[IVX]+\/DO\.2-\d{4}$/,'/'+ROMAN[x.tgl.getUTCMonth()+1]+'/DO.2-'+x.tgl.getUTCFullYear());x.st=x.tgl<=TODAY?'Selesai':'Belum'};
+      RES.forEach(x=>{if(x.dok==='RDS Permohonan Pengujian')mv(x,1);else if(PU_D2.includes(x.dok))mv(x,2)})}}
   RES.filter(x=>x.lock).forEach(dp=>{const sp=RES.find(x=>x.dok===dp.lock);if(sp){dp.tgl=sp.tgl;dp.st=dp.tgl<=TODAY?'Selesai':'Belum'}});
   {const a0=RES.find(x=>x.dok==='Surat Perintah Kerja (SPK)'),a1=RES.find(x=>x.dok==='Surat Permohonan Pengujian Mitra');
     if(a0&&a1)RES.forEach(x=>{if(x.dok==='Laporan Mingguan Pekerjaan dan Kurva S'||x.dok.startsWith('Dokumentasi 0%')){x.range=true;x.tgl0=a0.tgl;x.tgl=a1.tgl;x.st=x.tgl<=TODAY?'Selesai':'Belum'}})}
@@ -1136,6 +1138,8 @@ function gen(p,raw){
 }
 /* Surat Permohonan Pengujian Mitra = PU_WD hari kerja (tanpa Sabtu, Minggu, HOL) sebelum Selesai pekerjaan (batas akhir) */
 const PU_WD=5;
+/* RDS Permohonan Pengujian = +1 hari kerja; BAPP (dan dokumen bertanggal sama) serta BAST = +2 hari kerja dari Surat Permohonan Pengujian Mitra */
+const PU_D2=['BA Pengujian Barang/Jasa','Lampiran BA Pengujian','Dokumentasi Pengujian','Pakta Integritas Penguji','BA Serah Terima (BAST)'];
 const LOCKMAP={'Bill of Quantity (BOQ)':'Surat Permintaan Penawaran Harga','Invoice dan Lampiran':'Surat Permohonan Pembayaran Mitra','Kwitansi':'Surat Permohonan Pembayaran Mitra','Laporan Penyelesaian Pekerjaan':'Surat Permohonan Pengujian Mitra','Daftar Penerimaan Barang dan Jasa':'Surat Permohonan Pengujian Mitra','Surat Jaminan Mutu':'BA Serah Terima (BAST)','Analisis Kewajaran Penawaran Harga Mitra 1':'BA Analisis Kewajaran Harga','Analisis Kewajaran Penawaran Harga Mitra 2':'BA Analisis Kewajaran Harga','Analisis Kewajaran Penawaran Harga Mitra 3':'BA Analisis Kewajaran Harga','Analisis Kewajaran Negosiasi':'BA Negosiasi'};
 const STAGES=['Perencanaan','Persiapan','Penjelasan','Penawaran','Negosiasi','SPK','Serah terima','Penagihan'];
 const late=x=>false;
