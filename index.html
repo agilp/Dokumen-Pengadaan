@@ -2379,7 +2379,8 @@ ${it(5,'Apabila saya melanggar hal-hal yang telah saya nyatakan dalam PAKTA INTE
 <div style="margin:40px 0 0 52%;text-align:center">........., Tanggal..........................<br>CV/PT ${nm?esc(nm):'...........................'}</div>
 <div style="height:80px"></div>
 <div style="margin-left:52%;text-align:center"><b><u>${dir||'NAMA JELAS'}</u></b><br><b>${dir?'DIREKTUR':'JABATAN'}</b></div></div></div>`};
-  return [0,1,2].map(page).join('')}
+  /* dicetak 1x saja (blanko umum, nama CV/PT diisi tangan oleh mitra) */
+  return page(-1)}
 const nmK=p=>String(p.nama||'').replace(/^pekerjaan\s+/i,'');
 const rowOf=(p,st)=>gen(p).find(x=>x.dok.startsWith(st));
 const mitNo=(r,w=20)=>{const v=r&&r.no&&r.no!=='(nomor dari mitra)'&&r.no!=='-'?String(r.no):'';return v?`<span class="mitno" title="Nomor dari mitra (diisi manual di Timeline)">${esc(v)}</span>`:'<span class="mitno kosong" title="Nomor dari mitra belum diisi. Isi di Timeline, atau tulis tangan setelah dicetak.">'+'. '.repeat(w).trim()+'</span>'};
@@ -3658,7 +3659,7 @@ document.addEventListener('click',e=>{
     if(act==='doc-copy'){rksCopy();return}
     if(act==='doc-edit'){const el=document.getElementById('rksdoc');if(!el)return;const mk=el.dataset.mek;if(ME_KEY===mk){meSave(el);ME_KEY=null}else{ME_KEY=mk}render(true);if(ME_KEY){const e2=document.getElementById('rksdoc');if(e2){e2.dataset.base=e2.innerHTML;e2.focus({preventScroll:true})}}return}
     if(act==='doc-edit-reset'){const el=document.getElementById('rksdoc');if(!el)return;ME_KEY=null;meSet(el.dataset.mek,null);render(true);const m=document.getElementById('rksmsg');if(m)m.textContent='Isi surat kembali otomatis dari data.';return}
-    if(act==='doc-print'){cPrint(window);return}
+    if(act==='doc-print'){docPrint2();return}
     if(act==='mit-add'){MIT.push(Object.fromEntries(MKEYS.map(k=>[k,''])));mSel=MIT.length-1;render(true);window.scrollTo(0,0);return}
     if(act==='mit-close'){if(mSel!==null&&MIT[mSel]){const o=MIT[mSel].nama;mitNorm(MIT[mSel]);if(o!==MIT[mSel].nama){try{mitRename(o,MIT[mSel].nama)}catch(_){}}}mSel=null;render(true);return}
     if(act==='mit-del'){if(a.dataset.armed){MIT.splice(mSel,1);mSel=null;render(true)}else{a.dataset.armed='1';a.textContent='Yakin hapus?'}return}
@@ -3893,8 +3894,10 @@ const rsIc={rp:'M12 3v18M16 7.5c0-1.7-1.8-3-4-3s-4 1.3-4 3 1.8 2.5 4 3 4 1.3 4 3
 const rsSec=(ic,t,items)=>`<div class="rs-sec"><h4><svg viewBox="0 0 24 24"><path d="${rsIc[ic]}"/></svg>${t}</h4>${items}</div>`;
 function avoidBreaks(root){root.querySelectorAll('table').forEach(tb=>{if(/NIPP|NIP\./.test(tb.textContent)&&tb.rows.length<=8)tb.style.breakInside='avoid'});root.querySelectorAll('div[style*="border:2px"],div[style*="border:1.5px"],div[style*="border:1px solid"]').forEach(d=>{if(d.textContent.length<1200)d.style.breakInside='avoid'});return root}
 function avoidHtml(h){const t=document.createElement('template');t.innerHTML=h;avoidBreaks(t.content);const d=document.createElement('div');d.appendChild(t.content);return d.innerHTML}
+/* Dokumen yang dicetak 2 rangkap (semua berkas maupun Print satu dokumen) */
+const DUP2=['spkdoc','spklamp','suratpern'];
 function tlAllHtml(){{const p0=pkg(cur);if(p0){const k0=rks(p0);if(!Array.isArray(k0.peserta))k0.peserta=['','',''];if(!Array.isArray(k0.tawar))k0.tawar=['','',''];}}const keys=docOrder(),css=[...document.querySelectorAll('style')].filter(x=>!['pgsize','tlpst','rsprint','rbpf'].includes(x.id)).map(x=>x.textContent).join('\n');let body='',n=0;const skip=[],names=[];
-  keys.forEach(k=>{try{const t=document.createElement('template');t.innerHTML=V[k]();const ps=t.content.querySelectorAll('.paper');if(!ps.length){skip.push(TITLES[k]);return}ps.forEach(pp=>{pp.dataset.k=k;pp.removeAttribute('id');avoidBreaks(pp);body+='<div class="pbk">'+pp.outerHTML+'</div>';n++});names.push(TITLES[k])}catch(e){skip.push(TITLES[k])}});
+  keys.forEach(k=>{try{const t=document.createElement('template');t.innerHTML=V[k]();const ps=t.content.querySelectorAll('.paper');if(!ps.length){skip.push(TITLES[k]);return}ps.forEach(pp=>{pp.dataset.k=k;pp.removeAttribute('id');avoidBreaks(pp);const one='<div class="pbk">'+pp.outerHTML+'</div>';body+=one.repeat(DUP2.includes(k)?2:1);n++});names.push(TITLES[k])}catch(e){skip.push(TITLES[k])}});
   return {n,skip,names,html:'<!doctype html><html><head><meta charset="utf-8"><title>&nbsp;</title><style>'+css+'</style><style>@page{size:A4 portrait;margin:0}@page land{size:A4 landscape;margin:0}html,body{margin:0;background:#fff}tr{break-inside:avoid}.pbk{break-after:page}.pbk:last-child{break-after:auto}.pbk:has(.pg.land){page:land}</style></head><body><div class="paperwrap">'+body+'</div></body></html>'}}
 function tlPrintAll(){const m=document.getElementById('tlmsg'),r=tlAllHtml();if(!r.n){window.CLP=null;if(m)m.textContent='Belum ada berkas yang bisa dicetak untuk paket ini.';return}
   if(clOn()){const nm=clSave(r.html,'semua-berkas',true);if(m)m.textContent=r.n+' berkas disimpan untuk Claude: '+nm+(r.skip.length?' (dilewati: '+r.skip.join(', ')+')':'');return}
@@ -4033,6 +4036,11 @@ function clSave(html,lb,flow){const name=clName(lb||(window.CLP&&window.CLP.labe
         clToast('<b>File siap cetak diunduh ke Downloads</b><br>'+esc(name)+'<br>Kalau tidak muncul, <a href="'+a.href+'" download="'+esc(name)+'" style="color:#FFD27A;font-weight:700;text-decoration:underline">klik di sini untuk menyimpan</a>. Setelah itu minta Claude mencetaknya.',true,30000)}
     }catch(e){console.error(e);clToast('Gagal menyimpan file untuk Claude: '+esc(e.message||e),false)}})();
   return name}
+/* Print satu dokumen: SPK, Lampiran SPK dan Surat Pernyataan ikut 2 rangkap */
+function docPrint2(){const pp=document.querySelector('.paperwrap .paper[data-k]');if(!pp||!DUP2.includes(pp.dataset.k)){cPrint(window);return}
+  const c=pp.cloneNode(true);c.removeAttribute('id');c.classList.add('dupcp');c.style.breakBefore='page';c.style.pageBreakBefore='always';pp.after(c);
+  let done=false;const rm=()=>{if(done)return;done=true;c.remove();window.removeEventListener('afterprint',rm)};
+  window.addEventListener('afterprint',rm);try{cPrint(window)}finally{setTimeout(rm,clOn()?0:1500)}}
 /* Dipanggil di semua tempat yang tadinya window.print(): kalau tombol Claude yang ditekan, simpan file; kalau tidak, cetak biasa. */
 function cPrint(w){w=w||window;if(!clOn()){w.print();return}
   const lb=window.CLP.label;let html;try{html=clSnap(w)}catch(e){console.error(e);window.CLP=null;clToast('Gagal menyiapkan file untuk Claude.',false);return}
