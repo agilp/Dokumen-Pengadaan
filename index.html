@@ -460,6 +460,23 @@ table.tl select.sel{padding:4px 8px}
  table.tl td:nth-child(4){grid-column:2;grid-row:1 / span 3;display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap}
 }
 .nmin{min-width:210px}
+/* Nomor dari mitra (diisi manual): ungu lembut, beda dari navy (data sistem), oranye (tahap) dan hijau (selesai) */
+:root{--mit:#5B3B9A;--mit-soft:#F2EDFB;--mit-line:#B9A3E3}
+.mitw{display:flex;align-items:center;gap:6px;min-width:250px}
+.mitb{flex:none;font:700 9.5px/1 Inter,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mit);background:var(--mit-soft);border:1px solid var(--mit-line);border-radius:999px;padding:3px 7px}
+input.cell.nmin{background:var(--mit-soft);border:1px solid var(--mit-line);color:var(--mit);font-weight:600}
+input.cell.nmin:placeholder-shown{border-style:dashed;background:#FBF9FE;font-weight:400}
+input.cell.nmin::placeholder{color:#9C88C4;font-style:italic}
+input.cell.nmin:hover{border-color:var(--mit)}input.cell.nmin:focus{border-color:var(--mit);background:#fff;box-shadow:0 0 0 3px rgba(91,59,154,.15)}
+.mitlg{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}.mitlg i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--mit-soft);border:1px dashed var(--mit)}
+.mitno{background:var(--mit-soft);color:var(--mit);box-shadow:inset 0 -1.5px 0 var(--mit-line);border-radius:3px;padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mitno.kosong{letter-spacing:.06em}
+@media print{.mitno{background:none!important;color:inherit!important;box-shadow:none!important;padding:0!important}}
+#rksdoc[contenteditable="true"]{outline:2px dashed #E8751A;outline-offset:6px;cursor:text}
+#rksdoc[contenteditable="true"]:focus{outline-style:solid}
+@media print{#rksdoc[contenteditable]{outline:none!important}.medit{display:none!important}}
+.medit{border-left:4px solid #E8751A;background:#FFF6EC}
+.btn.on{background:#E8751A;border-color:#E8751A;color:#fff}
 .twin{min-width:170px}
 .paper.land{max-width:1140px}
 .pg.land{min-height:0;padding:30px 36px}.pg.lp{min-height:0;padding:30px 36px}.pg.akw{padding:6px!important;height:auto!important;min-height:0!important}.pg.aw{padding-left:40px;padding-right:40px}.pg.fit{padding-left:40px;padding-right:40px}.pg.fit .kopaddr{left:40px}.pg.fit .kopfoot{right:40px}
@@ -735,7 +752,7 @@ table.tl tr.done td.dt .dn{background:#DDF3EA;color:#1F8A70}table.tl tr.next td.
 #tlprint .tpk{display:block;height:53px;width:auto;max-width:176px;object-fit:contain;margin:0 0 2mm auto}#tlprint h1{margin:0;font-size:19px;letter-spacing:.04em;color:#14294F}#tlprint h2{margin:3px 0 10px;font-size:13px;font-weight:600;color:#444;border-bottom:3px solid #E8751A;padding-bottom:7px}
 #tlprint .tpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}#tlprint .tpi span{border:1px solid #D2DCEE;border-radius:8px;padding:6px 9px;background:#F5F8FD}#tlprint .tpi small{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:#667}#tlprint .tpi b{font-size:11.5px;color:#14294F}
 #tlprint table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5px}#tlprint th:nth-child(1){width:30px}#tlprint th:nth-child(3){width:30%}#tlprint th:nth-child(4){width:24%}#tlprint th:nth-child(5){width:56px}#tlprint td{word-wrap:break-word}#tlprint th{background:#14294F!important;color:#fff!important;text-align:left;padding:6px 8px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;-webkit-print-color-adjust:exact;print-color-adjust:exact}#tlprint td{padding:5px 8px;border-bottom:1px solid #E1E7F1;vertical-align:top}#tlprint tr{page-break-inside:avoid}
-#tlprint td.c{text-align:center;width:42px}#tlprint td.m{font-family:ui-monospace,Menlo,monospace;font-size:10.5px}#tlprint td.ok{color:#1F8A70;font-weight:700}#tlprint tr.tph td{background:#E8751A!important;color:#fff;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}#tlprint .tpf{margin-top:8px;font-size:9.5px;color:#667;text-align:right}}
+#tlprint td.c{text-align:center;width:42px}#tlprint td.m{font-family:ui-monospace,Menlo,monospace;font-size:10.5px}#tlprint td.ok{color:#1F8A70;font-weight:700}#tlprint td.mit{background:#F2EDFB!important;color:#5B3B9A;font-weight:600;border-left:3px solid #8E6FCB;-webkit-print-color-adjust:exact;print-color-adjust:exact}#tlprint td.mit.kosong{color:#9C88C4;font-weight:400;font-style:italic}#tlprint .tlg{margin:-4px 0 8px;font-size:9.5px;color:#556}#tlprint .tlg i{display:inline-block;width:10px;height:10px;vertical-align:-1px;margin-right:4px;background:#F2EDFB;border-left:3px solid #8E6FCB;-webkit-print-color-adjust:exact;print-color-adjust:exact}#tlprint tr.tph td{background:#E8751A!important;color:#fff;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}#tlprint .tpf{margin-top:8px;font-size:9.5px;color:#667;text-align:right}}
 /* judul monitoring berwarna */
 table.montbl thead th{background:linear-gradient(180deg,#1E3F75,#14294F)!important;color:#fff!important;border:0!important;border-right:1px solid rgba(255,255,255,.14)!important;letter-spacing:.07em;font-size:11px;box-shadow:inset 0 -3px 0 #E8751A}
 table.montbl thead th.gh{box-shadow:none;letter-spacing:.14em;font-size:11.5px;color:#fff!important}
@@ -1211,11 +1228,11 @@ V.timeline=()=>{
   const p=pkg(cur),s=stat(p);let last='';
   return `<div class="head"><span class="tag">Timeline dokumen</span><h1>Paket ${p.no}</h1><p>${esc(p.nama)}</p></div>
   <div class="tlk"><div class="tk a"><small>Nilai RAB</small><b>${rp(p.rab)}</b><em>sebelum PPN</em></div><div class="tk b"><small>Termasuk PPN ${p.ppn}%</small><b>${rp(withPPN(p.rab))}</b><em>nilai pekerjaan</em></div><div class="tk c"><small>Penyerahan</small><b>${p.pen} hari</b><em>retensi ${p.ret} hari</em></div><div class="tk d"><small>Progres dokumen</small><b>${s.s}/${s.t}</b><div class="tkbar"><i style="width:${s.pct}%"></i></div><em>${s.pct}% selesai${s.next?' · berikut: '+esc(s.next.dok):''}</em></div></div>
-  <div class="panel"><div class="panel-h"><h2>Urutan dokumen</h2><button type="button" class="btn sm pri" data-act="tl-printall">⎙ Cetak semua berkas (PDF)</button><button type="button" class="btn sm" data-act="tl-print">⎙ Cetak timeline</button><button type="button" class="btn sm" data-act="tl-printall" data-cl="semua-berkas" title="Simpan semua berkas paket ini sebagai file siap cetak di Downloads, lalu Claude yang mencetak">🖨 Semua berkas lewat Claude</button><button type="button" class="btn sm" data-act="tl-print" data-cl="timeline" title="Simpan timeline sebagai file siap cetak di Downloads, lalu Claude yang mencetak">🖨 Timeline lewat Claude</button><span class="sp"></span><span class="src" id="tlmsg">${esc(tlNote)}</span>
+  <div class="panel"><div class="panel-h"><h2>Urutan dokumen</h2><button type="button" class="btn sm pri" data-act="tl-printall">⎙ Cetak semua berkas (PDF)</button><button type="button" class="btn sm" data-act="tl-print">⎙ Cetak timeline</button><button type="button" class="btn sm" data-act="tl-printall" data-cl="semua-berkas" title="Simpan semua berkas paket ini sebagai file siap cetak di Downloads, lalu Claude yang mencetak">🖨 Semua berkas lewat Claude</button><button type="button" class="btn sm" data-act="tl-print" data-cl="timeline" title="Simpan timeline sebagai file siap cetak di Downloads, lalu Claude yang mencetak">🖨 Timeline lewat Claude</button><span class="sp"></span><span class="mitlg" title="Nomor yang tidak dibuat sistem, diisi manual dari surat mitra"><i></i>Nomor dari mitra (isi manual)</span><span class="src" id="tlmsg">${esc(tlNote)}</span>
     <label class="who" for="pk">Paket <select id="pk">${P.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${x.no} · ${esc(x.nama.slice(0,34))}…</option>`).join('')}</select></label></div>
   <div class="scroll"><table class="uni tl"><thead><tr><th>Dokumen</th><th>Nomor</th><th>Tanggal</th><th>Surat</th></tr></thead><tbody>
   ${s.d.map(x=>{let h='';if(x.tahap!==last){h=`<tr class="stagehd sg${Math.max(0,STAGES.indexOf(x.tahap))%8}"><td colspan="4"><i>${Math.max(0,STAGES.indexOf(x.tahap))+1}</i>${x.tahap}</td></tr>`;last=x.tahap}
-   return h+`<tr class="${x.st==='Selesai'?'done':''} ${late(x)?'late':''} ${s.next&&s.next.i===x.i?'next':''}"><td title="${esc(x.dok)}">${/^Surat Penawaran Mitra \d/.test(x.dok)?(()=>{const n=Number(x.dok.slice(-1))-1,cv=(rks(p).peserta||[])[n]||'',nm=mitOrder().map(i=>MIT[i].nama).filter(Boolean);return `<select class="cell" data-ps="${n}" aria-label="${esc(x.dok)}"><option value="">Pilih Mitra</option>${nm.map(y=>`<option ${y===cv?'selected':''}>${esc(y)}</option>`).join('')}${cv&&!nm.includes(cv)?`<option selected>${esc(cv)}</option>`:''}</select>`})():esc(x.dok)}</td><td class="mono" title="${esc(x.no)}">${x.blank?'-':x.mit?`<input class="cell mono nmin" data-nm="${x.i}" value="${esc(x.no==='(nomor dari mitra)'?'':x.no)}" placeholder="isi nomor dari mitra" aria-label="Nomor ${esc(x.dok)}">`:esc(x.no||'-')}</td>
+   return h+`<tr class="${x.st==='Selesai'?'done':''} ${late(x)?'late':''} ${s.next&&s.next.i===x.i?'next':''}"><td title="${esc(x.dok)}">${/^Surat Penawaran Mitra \d/.test(x.dok)?(()=>{const n=Number(x.dok.slice(-1))-1,cv=(rks(p).peserta||[])[n]||'',nm=mitOrder().map(i=>MIT[i].nama).filter(Boolean);return `<select class="cell" data-ps="${n}" aria-label="${esc(x.dok)}"><option value="">Pilih Mitra</option>${nm.map(y=>`<option ${y===cv?'selected':''}>${esc(y)}</option>`).join('')}${cv&&!nm.includes(cv)?`<option selected>${esc(cv)}</option>`:''}</select>`})():esc(x.dok)}</td><td class="mono" title="${esc(x.no)}">${x.blank?'-':x.mit?`<div class="mitw" title="Nomor ini diisi manual dari surat mitra"><span class="mitb">Mitra</span><input class="cell mono nmin" data-nm="${x.i}" value="${esc(x.no==='(nomor dari mitra)'?'':x.no)}" placeholder="isi nomor dari mitra" aria-label="Nomor ${esc(x.dok)}"></div>`:esc(x.no||'-')}</td>
    <td class="dt">${x.range?`<div class="dtw"><span class="dn" style="width:auto">${fmtL(x.tgl0)} s.d. ${fmtL(x.tgl)}</span></div>`:x.blank&&!x.lock?'':`<div class="dtw"><span class="dn">${DAYS[x.tgl.getUTCDay()]}</span><input class="cell dtin" type="date" data-dt="${x.i}" value="${iso(x.tgl)}" ${x.lock?'disabled title="Dikunci: mengikuti tanggal ${esc(x.lock)}"':''} aria-label="Tanggal ${esc(x.dok)}">${x.lock?'<span class="dlock" title="Dikunci">🔒</span>':''}</div>`}</td>
    <td>${/^Surat Penawaran Mitra \d/.test(x.dok)?(()=>{const n=Number(x.dok.slice(-1))-1;return `<a class="twlink ${((rks(p).tawar||[])[n])>0?'on':''}" href="#akw${n+1}" title="Nilai diisi di Analisis Kewajaran Penawaran Harga Mitra ${n+1}">${((rks(p).tawar||[])[n])>0?'🔗 '+rp(Number(rks(p).tawar[n])):'🔗 isi di Analisis Kewajaran'}</a>`})():docBtns(x.dok)}</td></tr>`}).join('')}
   ${bakdRow(p)}  </tbody></table></div>
@@ -1661,14 +1678,23 @@ ${RK_T1('Ketentuan lainnya yang tidak disebutkan di dalam Dokumen Pengadaan ini,
 <tr><td><b><u>${esc(SIGN.mgr)}</u></b><br>NIPP. ${esc(SIGN.mgrNipp)}</td><td><b><u>${esc(SIGN.ketua)}</u></b><br>NIPP. ${esc(SIGN.ketuaNipp)}</td></tr></table>`;
 }
 
+/* Edit manual: isi surat bisa diubah langsung di pratinjau; hasilnya disimpan di perangkat ini (localStorage), tidak ke Firebase */
+let ME_KEY=null;
+const meKey=(tag,start)=>{const p=pkg(cur);return 'dpEdit:'+(p?p.id:'')+':'+tag+'|'+start};
+const meGet=k=>{try{return localStorage.getItem(k)}catch(_){return null}};
+const meSet=(k,v)=>{try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch(_){return false}};
+const meUI=mk=>{const ov=meGet(mk),on=ME_KEY===mk;return{ov,on,
+  btn:`<button class="btn ${on?'on':''}" data-act="doc-edit" title="Ubah isi surat langsung di pratinjau sebelum dicetak">${on?'✓ Selesai edit':'✎ Edit manual'}</button>${ov!=null?'<button class="btn" data-act="doc-edit-reset" title="Buang hasil edit manual dan pakai lagi isi otomatis dari data">↺ Isi otomatis</button>':''}`,
+  note:on||ov!=null?`<div class="note medit">${on?'<b>Mode edit manual.</b> Klik langsung teks pada surat untuk mengubahnya. Perubahan tersimpan otomatis di perangkat ini. Klik <b>Selesai edit</b> bila sudah.':'<b>Surat ini memakai hasil edit manual</b> (tersimpan di perangkat ini). Perubahan data tidak masuk ke surat ini sampai Anda klik <b>Isi otomatis</b>.'}</div>`:'',
+  attr:` data-mek="${esc(mk)}"${on?' contenteditable="true" spellcheck="false"':''}`}};
 function docView(tag,start,body,miss,cls=''){
-  const p=pkg(cur),d=gen(p).find(x=>x.dok.startsWith(start));
+  const p=pkg(cur),d=gen(p).find(x=>x.dok.startsWith(start)),me=meUI(meKey(tag,start));
   return `<div class="head notpv"><span class="tag">${tag}</span><h1>Paket ${esc(p.no)}</h1><p>${esc(p.nama)}</p></div>
   <div class="panel notpv"><div class="panel-h"><h2>Pratinjau cetak</h2>${d?`<span class="chip">${esc(d.no)}</span>`:''}<span class="sp"></span><span class="src" id="rksmsg"></span>
-    <a class="btn" href="#timeline">Timeline</a><button class="btn" data-act="pk-edit">Ubah identitas surat</button><button class="btn" data-act="doc-copy">Salin ke Word</button><button class="btn" data-act="doc-print">Print</button><button class="btn" data-act="doc-print" data-cl="dokumen" title="Simpan file siap cetak ke Downloads, lalu Claude yang mencetak">🖨 Cetak lewat Claude</button><button class="btn pri" data-act="pv-on">Pratinjau layar penuh</button></div>
-   <div class="note">Isian surat diambil dari form paket, jadi di sini tinggal diperiksa lalu dicetak. Untuk mencetak, klik Print atau buka menu cetak peramban (Ctrl+P, atau Cmd+P di Mac): yang tercetak hanya isi surat. Bila menu cetak tidak terbuka dari halaman ini, pakai Salin ke Word lalu cetak dari Word.${miss.length?`<br><b style="color:var(--warn)">Belum terisi: ${miss.join(', ')}.</b> Klik Ubah identitas surat untuk melengkapi.`:''}</div></div>
+    <a class="btn" href="#timeline">Timeline</a><button class="btn" data-act="pk-edit">Ubah identitas surat</button><button class="btn" data-act="doc-copy">Salin ke Word</button>${me.btn}<button class="btn" data-act="doc-print">Print</button><button class="btn" data-act="doc-print" data-cl="dokumen" title="Simpan file siap cetak ke Downloads, lalu Claude yang mencetak">🖨 Cetak lewat Claude</button><button class="btn pri" data-act="pv-on">Pratinjau layar penuh</button></div>
+   <div class="note">Isian surat diambil dari form paket, jadi di sini tinggal diperiksa lalu dicetak. Untuk mencetak, klik Print atau buka menu cetak peramban (Ctrl+P, atau Cmd+P di Mac): yang tercetak hanya isi surat. Bila menu cetak tidak terbuka dari halaman ini, pakai Salin ke Word lalu cetak dari Word.${miss.length?`<br><b style="color:var(--warn)">Belum terisi: ${miss.join(', ')}.</b> Klik Ubah identitas surat untuk melengkapi.`:''}</div>${me.note}</div>
   <div class="pvbar"><button class="btn pri sm" data-act="pv-off">Keluar pratinjau</button><span>Cetak dengan Ctrl+P (Cmd+P di Mac). Hanya isi surat yang tercetak.</span></div>
-  <div class="paperwrap"><div class="paper ${cls==='lng'?'':cls}${(start.startsWith('Rencana Kerja dan Syarat')||cls==='lng')?' rksp':start==='Daftar Pengambilan Dokumen'?' dfp':''}" id="rksdoc">${(start.startsWith('Rencana Kerja dan Syarat')||start==='Daftar Pengambilan Dokumen'||cls==='lng')?`<table class="rkstab"><thead><tr><td><div class="rkspad"></div></td></tr></thead><tfoot><tr><td><div class="rkspad"></div></td></tr></tfoot><tbody><tr><td>${body}</td></tr></tbody></table>`:body}</div></div>`}
+  <div class="paperwrap"><div class="paper ${cls==='lng'?'':cls}${(start.startsWith('Rencana Kerja dan Syarat')||cls==='lng')?' rksp':start==='Daftar Pengambilan Dokumen'?' dfp':''}" id="rksdoc"${me.attr}>${me.ov!=null?me.ov:(start.startsWith('Rencana Kerja dan Syarat')||start==='Daftar Pengambilan Dokumen'||cls==='lng')?`<table class="rkstab"><thead><tr><td><div class="rkspad"></div></td></tr></thead><tfoot><tr><td><div class="rkspad"></div></td></tr></tfoot><tbody><tr><td>${body}</td></tr></tbody></table>`:body}</div></div>`}
 V.rks=()=>{const p=pkg(cur),k=rks(p),miss=[];
   if(!k.peserta.some(Boolean))miss.push('peserta');
   return docView('Surat RKS','Rencana Kerja dan Syarat',rksDoc(p),miss)};
@@ -2009,7 +2035,7 @@ function pppDoc(p){
 ${RK_L(0,'1.','Menunjuk :')}
 ${RK_L(24,'a.','Surat Tugas Executive Vice President Daerah Operasi 2 Bandung Nomor : '+esc(surtugN(k))+';')}
 ${RK_L(24,'b.','Surat Perintah Kerja (SPK) antara PT Kereta Api Indonesia (Persero) Daerah Operasi 2 Bandung dengan No : '+esc(sp.no)+' tanggal '+fmtL(sp.tgl)+' tentang '+esc(nmK(p))+';')}
-${RK_L(24,'c.','Surat No : '+esc(mt.no)+' tanggal '+fmtL(mt.tgl)+' perihal Permohonan Pengujian Pekerjaan .')}
+${RK_L(24,'c.','Surat No : '+mitNo(mt)+' tanggal '+fmtL(mt.tgl)+' perihal Permohonan Pengujian Pekerjaan .')}
 ${RK_L(0,'2.','Sehubungan dengan hal tersebut di atas, kami mohon untuk dapat dilakukan pengujian/pemeriksaan atas pekerjaan tersebut sesuai dengan ketentuan yang berlaku.')}
 ${RK_L(0,'3.','Demikian kami sampaikan, atas perhatiannya diucapkan terima kasih.')}
 <p class="sans" style="margin:14px 0 0">PT Kereta Api Indonesia (Persero)<br>DAOP 2 Bandung</p><div style="height:70px"></div>
@@ -2022,7 +2048,7 @@ function ppbDoc(p){
   const it=(n,t)=>`<table style="width:100%;border-collapse:collapse;margin:0 0 10px"><tr><td style="border:0!important;padding:0;width:26px;vertical-align:top">${n}</td><td style="border:0!important;padding:0;vertical-align:top;text-align:justify">${t}</td></tr></table>`;
   const det=`<table style="width:100%;border-collapse:collapse;margin:8px 0 2px;border-top:2px solid #1F3A68;border-bottom:2px solid #1F3A68;${X}">${kv('Nomor Kontrak',esc(sp.no||'-'))}${kv('Pekerjaan',esc(String(p.nama||'-')))}${kv('Nilai','Rp '+(nil?nil.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}):'-'),'font-weight:bold')}${kv('Terbilang',nil?esc(Terb(nil))+' Rupiah':'-','font-style:italic')}</table>`;
   return `<div class="pg nf"><div style="font-size:14px;line-height:1.5;color:#111">
-${it('1.','Menunjuk permohonan pembayaran tagihan <b>'+esc(nm)+'</b> nomor '+esc(mt.no||'-')+' tanggal '+fmtL(mt.tgl)+', dengan rincian sebagai berikut:'+det)}
+${it('1.','Menunjuk permohonan pembayaran tagihan <b>'+esc(nm)+'</b> nomor '+mitNo(mt)+' tanggal '+fmtL(mt.tgl)+', dengan rincian sebagai berikut:'+det)}
 ${it('2.','Sehubungan dengan hal tersebut, perkenan bantuan Bapak Manager Keuangan terkait proses pembayaran lebih lanjut.')}
 ${it('3.','Demikian disampaikan, atas bantuan dan kerjasamanya diucapkan terima kasih.')}
 </div></div>`}
@@ -2042,7 +2068,7 @@ function bappDoc(p){
 <div style="padding:10px 6px 14px;${bd}">
 ${li('1.','Pada hari ini, '+hariL(t)+', kami Panitia penguji barang / jasa yang dibentuk berdasarkan Surat Tugas Surat Tugas Executive Vice President Daerah Operasi 2 Bandung Nomor : '+esc(surtugN(k))+' (Disesuaikan jika ada perubahan)dengan ini menyatakan hal - hal sebagai berikut :"','margin:0 0 12px')}
 <div style="margin-left:16px">${li('a.','Bertempat di Bandung telah menguji barang/pekerjaan yang diserahkan oleh :')}
-<table style="margin-left:16px;border-collapse:collapse">${kv('Nama Rekanan',esc(nm))}${kv('Alamat',esc(m.alamat||''))}${kv('Permintaan Pengujian',esc(mt.no),fmtL(mt.tgl))}${kv('Permintaan Pengujian',esc(pp.no),fmtL(pp.tgl))}${one('Berkaitan dengan Kontrak Surat Perintah Kerja / Perjanjian Kerja :')}${kv('Nomor',esc(sp.no),fmtL(sp.tgl))}</table>
+<table style="margin-left:16px;border-collapse:collapse">${kv('Nama Rekanan',esc(nm))}${kv('Alamat',esc(m.alamat||''))}${kv('Permintaan Pengujian',mitNo(mt),fmtL(mt.tgl))}${kv('Permintaan Pengujian',esc(pp.no),fmtL(pp.tgl))}${one('Berkaitan dengan Kontrak Surat Perintah Kerja / Perjanjian Kerja :')}${kv('Nomor',esc(sp.no),fmtL(sp.tgl))}</table>
 ${li('b.','Pengadaan Barang / Jasa tersebut sesuai dengan :','margin-top:12px')}
 <table style="margin-left:16px;border-collapse:collapse">${one('Nota Permintaan Persetujuan Dana (NPD Acc)/ Ijin Prinsip :')}<tr><td style="${Z};width:56px">Nomor</td><td style="${Z};width:10px">:</td><td style="${Z};width:304px">${esc(p.pr||'')}</td><td style="${Z};width:80px">Tanggal</td><td style="${Z};width:14px">:</td><td style="${Z};white-space:nowrap">${fmtL(pd.tgl)}</td></tr><tr><td style="${Z}">Untuk</td><td style="${Z}">:</td><td colspan="4" style="${Z};text-align:center;font-size:13px"><b>${esc(nmK(p))}</b></td></tr></table></div>
 ${li('2.','Berdasarkan hasil pengujian barang / jasa sebagaimana tertera dalam daftar terlampir, panitia berkesimpulan bahwa :','margin:26px 0 0')}
@@ -2206,7 +2232,7 @@ function lembarDoc(p){
   D.push(`<tr><td style="${c};text-align:center">5</td><td colspan="7" style="${c}">Penawaran :</td></tr>`);
   [0,1,2].forEach(i=>{const nm=k.peserta[i],m=mitM(nm),mr=rr('Surat Penawaran Mitra '+(i+1));
     D.push(`<tr><td style="${c};text-align:center">${'abc'[i]}</td><td colspan="7" style="${c}"><b>${esc(nm||'')}</b></td></tr>`);
-    D.push(line('-','Rincian Penawaran<br>Nilai Penawaran',1,esc(mr.no),bp,rpb(tw[i]),1));
+    D.push(line('-','Rincian Penawaran<br>Nilai Penawaran',1,mitNo(mr,10),bp,rpb(tw[i]),1));
     D.push(line('-','Rekening Bank<br>MPPL',m.noRek?1:3,esc([m.bank,m.noRek].filter(Boolean).join(' ')),null,mp?'MPPL '+esc(mp):'',1));
     D.push(line('-','Pakta Integritas',1,'',bp,'',1));
     const dd=v=>{v=String(v||'').trim();if(!v)return null;let x=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);if(x)v=x[3]+'-'+x[2].padStart(2,'0')+'-'+x[1].padStart(2,'0');v=v.slice(0,10);return /^\d{4}-\d\d-\d\d$/.test(v)&&!isNaN(d0(v))?d0(v):null};
@@ -2361,6 +2387,7 @@ ${it(5,'Apabila saya melanggar hal-hal yang telah saya nyatakan dalam PAKTA INTE
   return page(-1)}
 const nmK=p=>String(p.nama||'').replace(/^pekerjaan\s+/i,'');
 const rowOf=(p,st)=>gen(p).find(x=>x.dok.startsWith(st));
+const mitNo=(r,w=20)=>{const v=r&&r.no&&r.no!=='(nomor dari mitra)'&&r.no!=='-'?String(r.no):'';return v?`<span class="mitno" title="Nomor dari mitra (diisi manual di Timeline)">${esc(v)}</span>`:'<span class="mitno kosong" title="Nomor dari mitra belum diisi. Isi di Timeline, atau tulis tangan setelah dicetak.">'+'. '.repeat(w).trim()+'</span>'};
 const dtL=x=>DAYS[x.getUTCDay()]+', '+fmtL(x);
 const letterHead=(d,k)=>`<div style="min-height:90px">${kopTop()}</div>
 <table style="width:100%;margin-top:4px"><tr><td><table><tr><td style="width:100px">Nomor</td><td style="width:14px">:</td><td>${esc(d.no)}</td></tr><tr><td>Sifat</td><td>:</td><td>Terbatas</td></tr><tr><td>Lampiran</td><td>:</td><td>${esc(k.lampiran||'-')}</td></tr></table></td><td style="text-align:right;vertical-align:top">${fmtL(d.tgl)}</td></tr></table>
@@ -2477,6 +2504,11 @@ ${RK_L(0,'5.','Demikian kami sampaikan, atas perhatiannya diucapkan terima kasih
 <p class="sans" style="margin:0"><b><u>${esc(SIGN.ketua)}</u></b><br>${esc(SIGN.jabatan)}</p>
 <p class="kopaddr">PT. KERETA API INDONESIA (PERSERO) DAERAH OPERASI 2 BANDUNG<br>Jl. STASIUN SELATAN No. 25 BANDUNG Telp. (022) 4230147 Fax. (022) 4230150</p><img class="kopfoot" src="${FOOT2}" alt="" style="width:30%;max-width:260px"></div>`;
 }
+let meT=0;
+function meSave(el){if(!el||!el.dataset.mek)return;clearTimeout(meT);const h=el.innerHTML;if(meGet(el.dataset.mek)==null&&el.dataset.base===h)return;const ok=meSet(el.dataset.mek,h);const m=document.getElementById('rksmsg');if(m)m.textContent=ok?'Edit manual tersimpan di perangkat ini.':'Edit manual gagal disimpan (penyimpanan peramban penuh atau diblokir).'}
+document.addEventListener('input',e=>{const el=e.target&&e.target.closest&&e.target.closest('#rksdoc[contenteditable="true"]');if(!el)return;clearTimeout(meT);meT=setTimeout(()=>meSave(el),400)},true);
+document.addEventListener('focusout',e=>{if(e.target&&e.target.id==='rksdoc'&&e.target.isContentEditable)meSave(e.target)});
+window.addEventListener('hashchange',()=>{const el=document.getElementById('rksdoc');if(el&&el.isContentEditable)meSave(el);ME_KEY=null});
 function rksCopy(){
   const el=document.getElementById('rksdoc'),msg=document.getElementById('rksmsg');if(!el)return;
   const ok='Surat tersalin. Tempel di Word dengan Ctrl+V.',no='Penyalinan ditolak browser. Blok isi surat secara manual lalu salin.';
@@ -2972,11 +3004,11 @@ const umSec=()=>{const L=umRows();if(umCur!=null&&!L.some(x=>x.i===umCur))umCur=
   const hd=`<div class="sub-h notpv" style="margin-top:18px;border-top:1px solid var(--line)"><h3>Tutupan UMDS</h3><span class="src">Ceklist kelengkapan, surat pernyataan, dan G.61 untuk baris UMDS yang diklik di tabel atas</span></div>`;
   if(umCur==null)return '<div id="umtut">'+hd+'<div class="note notpv" style="margin:10px 0">Klik satu baris UMDS di tabel atas (atau tombol Tutupan) untuk membuka dokumennya.</div></div>';
   const r=MON[umCur],v=umv(r),f=(k,l,t='text',ph='')=>`<label class="fld"><span>${l}</span><input class="cell" type="${t}" data-um="${k}" value="${esc(v[k]||'')}" placeholder="${esc(ph)}"></label>`;
-  const body=umTab==='ck'?umCkDoc(r):umTab==='pn'?umPnDoc(r):umPjDoc(r);
-  return '<div id="umtut">'+hd+`<div class="panel notpv"><div class="panel-h"><h2>Tutupan UMDS · ${esc(r.pekerjaan||'Pekerjaan')}</h2><span class="sp"></span><button class="btn" data-act="doc-copy">Salin ke Word</button><button class="btn" data-act="doc-print">Print</button><button class="btn" data-act="doc-print" data-cl="dokumen" title="Simpan file siap cetak ke Downloads, lalu Claude yang mencetak">🖨 Cetak lewat Claude</button><button class="btn pri" data-act="pv-on">Pratinjau layar penuh</button></div><div class="tabs" style="display:flex;gap:6px;margin:8px 0 12px;flex-wrap:wrap">${UMTABS.map(t=>`<button class="btn sm${umTab===t[0]?' pri':''}" data-umk="${t[0]}">${t[1]}</button>`).join('')}</div>
+  const me=meUI('dpEdit:umds:'+umCur+':'+(r.pekerjaan||'')+'|'+umTab),body=me.ov!=null?me.ov:umTab==='ck'?umCkDoc(r):umTab==='pn'?umPnDoc(r):umPjDoc(r);
+  return '<div id="umtut">'+hd+`<div class="panel notpv"><div class="panel-h"><h2>Tutupan UMDS · ${esc(r.pekerjaan||'Pekerjaan')}</h2><span class="sp"></span><button class="btn" data-act="doc-copy">Salin ke Word</button>${me.btn}<button class="btn" data-act="doc-print">Print</button><button class="btn" data-act="doc-print" data-cl="dokumen" title="Simpan file siap cetak ke Downloads, lalu Claude yang mencetak">🖨 Cetak lewat Claude</button><button class="btn pri" data-act="pv-on">Pratinjau layar penuh</button></div><div class="tabs" style="display:flex;gap:6px;margin:8px 0 12px;flex-wrap:wrap">${UMTABS.map(t=>`<button class="btn sm${umTab===t[0]?' pri':''}" data-umk="${t[0]}">${t[1]}</button>`).join('')}</div>${me.note}
    </div>
   <div class="pvbar"><button class="btn pri sm" data-act="pv-off">Keluar pratinjau</button><span>Cetak dengan Ctrl+P (Cmd+P di Mac). Hanya isi surat yang tercetak.</span></div>
-  <div class="paperwrap"><div class="paper${umTab==='pj'?' land':''}" id="rksdoc">${body}</div></div></div>`};
+  <div class="paperwrap"><div class="paper${umTab==='pj'?' land':''}" id="rksdoc"${me.attr}>${body}</div></div></div>`};
 V.umds=()=>V.monitoring();
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-umi],[data-umk],[data-nb-csv]');if(!b)return;
   if(b.dataset.umi!==undefined){umCur=Number(b.dataset.umi);if(!b.dataset.umk&&umTab==null)umTab='ck';if(b.dataset.umk)umTab=b.dataset.umk;monTab.ang='OPEX';monTab.sub='UMDS';const go=()=>setTimeout(()=>{const t=document.getElementById('umtut');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},60);if((location.hash||'')!=='#monitoring'){window._umGo=1;location.hash='#monitoring'}else{render(true);go()}return}
@@ -3599,6 +3631,7 @@ document.addEventListener('keydown',e=>{const d=document.getElementById('rbsug')
   else if(e.key==='Enter'){e.preventDefault();rbPick(Number(d.dataset.i),Number(its[rbSugI].dataset.pick))}
   else if(e.key==='Escape')rbSugHide()});
 let lastHash=(location.hash||'').slice(1),navStack=[],goingBack=false;
+document.addEventListener('focusout',e=>{if(e.target&&e.target.id==='rksdoc'&&e.target.isContentEditable)meSave(e.target)});
 window.addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1);if(!goingBack&&h!==lastHash)navStack.push(lastHash);goingBack=false;lastHash=h;render()});
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-act]');
@@ -3628,6 +3661,8 @@ document.addEventListener('click',e=>{
     if(act==='pv-on'){document.body.classList.add('pv');window.scrollTo(0,0);return}
     if(act==='pv-off'){document.body.classList.remove('pv');return}
     if(act==='doc-copy'){rksCopy();return}
+    if(act==='doc-edit'){const el=document.getElementById('rksdoc');if(!el)return;const mk=el.dataset.mek;if(ME_KEY===mk){meSave(el);ME_KEY=null}else{ME_KEY=mk}render(true);if(ME_KEY){const e2=document.getElementById('rksdoc');if(e2){e2.dataset.base=e2.innerHTML;e2.focus({preventScroll:true})}}return}
+    if(act==='doc-edit-reset'){const el=document.getElementById('rksdoc');if(!el)return;ME_KEY=null;meSet(el.dataset.mek,null);render(true);const m=document.getElementById('rksmsg');if(m)m.textContent='Isi surat kembali otomatis dari data.';return}
     if(act==='doc-print'){docPrint2();return}
     if(act==='mit-add'){MIT.push(Object.fromEntries(MKEYS.map(k=>[k,''])));mSel=MIT.length-1;render(true);window.scrollTo(0,0);return}
     if(act==='mit-close'){if(mSel!==null&&MIT[mSel]){const o=MIT[mSel].nama;mitNorm(MIT[mSel]);if(o!==MIT[mSel].nama){try{mitRename(o,MIT[mSel].nama)}catch(_){}}}mSel=null;render(true);return}
@@ -3852,7 +3887,7 @@ const ketuaOf=k=>KT_NEW()?'SINGGIH SUTRISNO':k.ketua;
 (()=>{const dm={};DOCMAP.forEach(([n,k])=>{if(!dm[k])dm[k]=n});
   Object.keys(dm).forEach(key=>{const orig=V[key];if(typeof orig!=='function')return;
     V[key]=function(){const p=pkg(cur);let r;try{r=p&&rowOf(p,dm[key])}catch(_){}SIGN_AT=r&&r.tgl&&r.tgl.getTime?r.tgl:null;
-      try{let h=orig.apply(this,arguments);if(KT_NEW()&&typeof h==='string')h=h.replace(/(^|[^A-Za-z])Ketua(?=,| PBJ| Pejabat| Pengadaan)/g,'$1PYMT Ketua').replace(/>KETUA</g,'>PYMT KETUA<').replace(/(^|[^A-Za-z])KETUA(?= PBJ| PEJABAT| PENGADAAN)/g,'$1PYMT KETUA');return h}finally{SIGN_AT=null}}})})();
+      try{let h=orig.apply(this,arguments);if(KT_NEW()&&typeof h==='string')h=h.replace(/(^|[^A-Za-z])(?<!PYMT )Ketua(?=,| PBJ| Pejabat| Pengadaan)/g,'$1PYMT Ketua').replace(/>KETUA</g,'>PYMT KETUA<').replace(/(^|[^A-Za-z])(?<!PYMT )KETUA(?= PBJ| PEJABAT| PENGADAAN)/g,'$1PYMT KETUA');return h}finally{SIGN_AT=null}}})})();
 setTimeout(render,0);
 boot();
 
@@ -3879,10 +3914,10 @@ function tlPrintAll(){const m=document.getElementById('tlmsg'),r=tlAllHtml();if(
   fr.onload=()=>{setTimeout(()=>{try{fr.contentWindow.focus();cPrint(fr.contentWindow)}catch(e){window.print()}setTimeout(()=>fr.remove(),120000)},700)};document.body.appendChild(fr)}
 function tlPrint(){const p=pkg(cur),s=stat(p);const old=document.getElementById('tlprint');if(old)old.remove();
   let last='',rows='';s.d.forEach((x,k)=>{if(x.tahap!==last){rows+=`<tr class="tph"><td colspan="5">${esc(x.tahap)}</td></tr>`;last=x.tahap}
-    rows+=`<tr><td class="c">${k+1}</td><td>${esc(x.dok)}</td><td class="m">${esc(x.no==='(nomor dari mitra)'?'':(x.no||'-'))}</td><td style="white-space:nowrap;padding-right:6px">${x.range?fmtL(x.tgl0)+' s.d.<br>'+fmtL(x.tgl):x.blank&&!x.lock?'':DAYS[x.tgl.getUTCDay()]+', '+fmtL(x.tgl)}</td><td class="c ${x.st==='Selesai'?'ok':''}">${x.st==='Selesai'?'Selesai':'Belum'}</td></tr>`});
+    rows+=`<tr><td class="c">${k+1}</td><td>${esc(x.dok)}</td>${x.mit?(x.no&&x.no!=='(nomor dari mitra)'?`<td class="m mit">${esc(x.no)}</td>`:'<td class="m mit kosong">belum diisi (dari mitra)</td>'):`<td class="m">${esc(x.no||'-')}</td>`}<td style="white-space:nowrap;padding-right:6px">${x.range?fmtL(x.tgl0)+' s.d.<br>'+fmtL(x.tgl):x.blank&&!x.lock?'':DAYS[x.tgl.getUTCDay()]+', '+fmtL(x.tgl)}</td><td class="c ${x.st==='Selesai'?'ok':''}">${x.st==='Selesai'?'Selesai':'Belum'}</td></tr>`});
   const d=document.createElement('div');d.id='tlprint';d.innerHTML=`<img class="tpk" src="${KAIDEF}" alt=""><h1>TIMELINE PENGADAAN</h1><h2>Paket ${esc(p.no)} · ${esc(p.nama)}</h2>
    <div class="tpi"><span><small>Nilai RAB (sebelum PPN)</small><b>${rp(p.rab)}</b></span><span><small>Termasuk PPN ${p.ppn}%</small><b>${rp(withPPN(p.rab))}</b></span><span><small>Nilai SPK (non PPN)</small><b>${spkNilai(p)>0?rp(spkNilai(p)):'-'}</b></span><span><small>Masa pelaksanaan</small><b>${p.pen} hari kalender</b></span></div>
-   <table><thead><tr><th>No</th><th>Dokumen</th><th>Nomor</th><th>Tanggal</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table><p class="tpf">Dicetak ${DAYS[TODAY.getUTCDay()]}, ${fmt(TODAY)}</p>`;
+   <p class="tlg"><i></i>Kolom berwarna ungu: nomor dari mitra, diisi manual.</p><table><thead><tr><th>No</th><th>Dokumen</th><th>Nomor</th><th>Tanggal</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table><p class="tpf">Dicetak ${DAYS[TODAY.getUTCDay()]}, ${fmt(TODAY)}</p>`;
   document.body.appendChild(d);const st=document.createElement('style');st.id='tlpst';st.textContent='@page{size:A4 portrait;margin:12mm 6mm}';document.body.appendChild(st);document.body.classList.add('ptl');
   const done=()=>{document.body.classList.remove('ptl');const a=document.getElementById('tlprint');if(a)a.remove();const b=document.getElementById('tlpst');if(b)b.remove();window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>cPrint(window),80)}
 function showResumeCx(i,r,b,h){cpMig(r);const s=cpSum(r),D=x=>x?fmt(d0(x)):'-',R=n=>n||n===0?rp(n):'-',v=x=>x&&x!=='-'?esc(x):'-',row=(l,x)=>`<div class="rr"><span>${l}</span><b>${x}</b></div>`;
