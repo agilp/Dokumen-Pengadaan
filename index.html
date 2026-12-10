@@ -1316,7 +1316,7 @@ V.dashboard=()=>{
   ${P.map((p,i)=>`<tr data-open="${p.id}" tabindex="0"><td class="mono">${p.no}</td><td title="${esc(p.nama)}">${esc(p.nama)}</td><td><div class="rowbar"><div class="bar-t"><i style="width:${S[i].pct}%"></i></div><span class="mono">${S[i].pct}%</span></div></td><td class="num">${S[i].late}</td></tr>`).join('')}
   </tbody></table></div></div>`;
 };
-const monNo=(r,i)=>{const sc=angOf(r)==='CAPEX'?'CAPEX|':'OPEX|'+tipeOf(r);let n=0;for(let k=0;k<=i&&k<MON.length;k++)if(inScope(MON[k],sc))n++;return String(n||i+1)};
+const monNo=(r,i)=>{if(r&&String(r.no??"").trim())return String(r.no).trim();const sc=angOf(r)==='CAPEX'?'CAPEX|':'OPEX|'+tipeOf(r);let n=0;for(let k=0;k<=i&&k<MON.length;k++)if(inScope(MON[k],sc))n++;return String(n||i+1)};
 const fmtN=n=>n===null||n===undefined||n===''?'':Math.round(n).toLocaleString('id-ID');
 const PPNT=12,PPNDPP=11/12,ppnOf=v=>(Number(v)||0)*PPNT/100*PPNDPP,withPPN=v=>(Number(v)||0)+ppnOf(v);
 const mkPkg=mi=>{const r=MON[mi];if(!r)return;let p=P.find(x=>x.mon===r);
