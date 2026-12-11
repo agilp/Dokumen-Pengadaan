@@ -2082,6 +2082,8 @@ function ppbDoc(p){
   const it=(n,t)=>`<p style="margin:0 0 8px;padding-left:24px;text-indent:-24px;text-align:justify">${n}&nbsp;&nbsp;${t}</p>`;
   const det=`<table style="width:calc(100% - 24px);margin:0 0 10px 24px;border-collapse:collapse">${kv('Nomor Kontrak',esc(sp.no||'-'))}${kv('Pekerjaan',esc(String(p.nama||'-')))}${kv('Nilai','Rp '+(nil?nil.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}):'-'))}${kv('Terbilang',nil?esc(Terb(nil))+' Rupiah':'-')}</table>`;
   return `<div class="pg nf"><div style="font-size:14px;line-height:1.5;color:#000">
+<p style="margin:0 0 2px"><b>Perihal : Permohonan Pembayaran Tagihan ${esc(nm)} ${esc(String(p.nama||''))}</b></p>
+<p style="margin:0 0 14px">Klasifikasi Dokumen : KF.304</p>
 ${it('1.','Menunjuk permohonan pembayaran tagihan '+esc(nm)+' nomor '+mitNo(mt)+' tanggal '+fmtL(mt.tgl)+', dengan rincian sebagai berikut:')}
 ${det}
 ${it('2.','Sehubungan dengan hal tersebut di atas, mohon untuk ditindaklanjuti proses pembayaran oleh Bagian Keuangan Daerah Operasi 2 Bandung.')}
