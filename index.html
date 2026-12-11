@@ -1144,8 +1144,10 @@ function gen(p,raw){
       for(const f of ['nov','st']){const o2=p[f];if(o2&&typeof o2==='object'){const q={};for(const k in o2){const n=Number(k);q[Number.isInteger(n)&&m[n]!==undefined?m[n]:k]=o2[k]}p[f]=q}}
       p.rv=10}}
   {const ix=R.findIndex(r=>r[1]==='Surat Permintaan Penawaran Harga');R.splice(ix,0,['Penjelasan','Bill of Quantity (BOQ)','-',ae]);
-    if(p.rv===10){if(Array.isArray(p.dt)&&p.dt.length>ix)p.dt.splice(ix,0,p.dt[ix]);
-      for(const f of ['nov','st']){const o=p[f];if(o&&typeof o==='object'){const q={};for(const k in o){const n=Number(k);q[Number.isInteger(n)&&n>=ix?n+1:k]=o[k]}p[f]=q}}p.rv=11}}
+    // BOQ ditandai p.boq (bukan rv 11): tab versi lama hanya mengenal rv 5..10 dan akan menjalankan ulang semua migrasi bila melihat rv 11.
+    if(p.rv===11){p.rv=10;p.boq=1}
+    if(p.rv===10&&!p.boq){if(Array.isArray(p.dt)&&p.dt.length===R.length)p.dt.splice(ix,0,p.dt[ix]);
+      for(const f of ['nov','st']){const o=p[f];if(o&&typeof o==='object'){const q={};for(const k in o){const n=Number(k);q[Number.isInteger(n)&&n>=ix?n+1:k]=o[k]}p[f]=q}}p.boq=1}}
   R.push(['Penagihan','RDS Permohonan Pembayaran','-',by]);
   const RES=R.map((r,i)=>{let tg=r[3],no=r[2];if(!raw&&p.dt&&p.dt[i]){tg=d0(p.dt[i]);no=String(no).replace(/\/[IVX]+\/DO\.2-\d{4}$/,'/'+ROMAN[tg.getUTCMonth()+1]+'/DO.2-'+tg.getUTCFullYear())}const mit=r[2]===ex;if(mit&&p.nov&&p.nov[i])no=p.nov[i];const bl=r[1]==='Laporan Penyelesaian Pekerjaan'||r[1]==='As Build Drawing',lk=LOCKMAP[r[1]]||'';return {i,mit,blank:bl,lock:lk,tahap:r[0],dok:r[1],no:bl?'':no,tgl:tg,st:(()=>{const nv=(p.nov&&p.nov[i])||'';const mm=/^Surat Penawaran Mitra (\d)/.exec(r[1]);if(mit){if(!nv)return 'Belum';if(mm){const tw=(p.rks&&p.rks.tawar||[])[Number(mm[1])-1];return Number(tw)>0?'Selesai':'Proses'}return 'Selesai'}return tg<=TODAY?'Selesai':'Belum'})()};});
   {const fz=RES.find(x=>x.dok==='Selesai pekerjaan (batas akhir)'),pu=RES.find(x=>x.dok==='Surat Permohonan Pengujian Mitra');
