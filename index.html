@@ -2077,12 +2077,13 @@ ${RK_L(0,'3.','Demikian kami sampaikan, atas perhatiannya diucapkan terima kasih
 V.rdsppb=()=>{const p=pkg(cur);return docView('RDS Permohonan Pembayaran','RDS Permohonan Pembayaran',ppbDoc(p),[],'flat')};
 function ppbDoc(p){
   const nm=mitraNm(p),mt=rowOf(p,'Surat Permohonan Pembayaran Mitra'),sp=rowOf(p,'Surat Perintah Kerja (SPK)'),nil=(p.mon&&Number(p.mon.spk))||0;
-  const X='-webkit-print-color-adjust:exact;print-color-adjust:exact;',B='border:0!important;border-bottom:1px solid #D5DCE6!important;vertical-align:top;padding:6px 10px';
-  const kv=(a,b,st='')=>`<tr><td style="${B};width:118px;background:#F3F5F9;color:#1F3A68;font-weight:bold;${X}">${a}</td><td style="${B};width:10px;padding-left:0;padding-right:0;background:#F3F5F9;color:#1F3A68;${X}">:</td><td style="${B};${st}">${b}</td></tr>`;
-  const it=(n,t)=>`<table style="width:100%;border-collapse:collapse;margin:0 0 10px"><tr><td style="border:0!important;padding:0;width:26px;vertical-align:top">${n}</td><td style="border:0!important;padding:0;vertical-align:top;text-align:justify">${t}</td></tr></table>`;
-  const det=`<table style="width:100%;border-collapse:collapse;margin:8px 0 2px;border-top:2px solid #1F3A68;border-bottom:2px solid #1F3A68;${X}">${kv('Nomor Kontrak',esc(sp.no||'-'))}${kv('Pekerjaan',esc(String(p.nama||'-')))}${kv('Nilai','Rp '+(nil?nil.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}):'-'),'font-weight:bold')}${kv('Terbilang',nil?esc(Terb(nil))+' Rupiah':'-','font-style:italic')}</table>`;
-  return `<div class="pg nf"><div style="font-size:14px;line-height:1.5;color:#111">
-${it('1.','Menunjuk permohonan pembayaran tagihan <b>'+esc(nm)+'</b> nomor '+mitNo(mt)+' tanggal '+fmtL(mt.tgl)+', dengan rincian sebagai berikut:'+det)}
+  const B='border:1px solid #000!important;vertical-align:top;padding:4px 8px;color:#000;background:#fff';
+  const kv=(a,b)=>`<tr><td style="${B};width:130px">${a}</td><td style="${B}">${b}</td></tr>`;
+  const it=(n,t)=>`<p style="margin:0 0 8px;padding-left:24px;text-indent:-24px;text-align:justify">${n}&nbsp;&nbsp;${t}</p>`;
+  const det=`<table style="width:calc(100% - 24px);margin:0 0 10px 24px;border-collapse:collapse">${kv('Nomor Kontrak',esc(sp.no||'-'))}${kv('Pekerjaan',esc(String(p.nama||'-')))}${kv('Nilai','Rp '+(nil?nil.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}):'-'))}${kv('Terbilang',nil?esc(Terb(nil))+' Rupiah':'-')}</table>`;
+  return `<div class="pg nf"><div style="font-size:14px;line-height:1.5;color:#000">
+${it('1.','Menunjuk permohonan pembayaran tagihan '+esc(nm)+' nomor '+mitNo(mt)+' tanggal '+fmtL(mt.tgl)+', dengan rincian sebagai berikut:')}
+${det}
 ${it('2.','Sehubungan dengan hal tersebut, perkenan bantuan Bapak Manager Keuangan terkait proses pembayaran lebih lanjut.')}
 ${it('3.','Demikian disampaikan, atas bantuan dan kerjasamanya diucapkan terima kasih.')}
 </div></div>`}
