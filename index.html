@@ -1299,6 +1299,7 @@ V.baru=()=>{
   </div></div>
   <div class="panel"><div class="panel-h"><h2>Identitas surat</h2><span class="chip">dipakai RKS dan berkas lain</span></div>
    ${G('Ketentuan',`${rk('rk_spt','Tahun SPT tahunan terakhir','sptTahun')}${rk('rk_sptb','Bulan SPT masa (minimal)','sptBulan')}${rk('rk_skf','SKF minimal terbit di','skf')}`)}
+   ${G('Surat dari mitra',`${rk('rk_nego','No. surat penawaran setelah negosiasi (mitra pemenang)','negoNo','text','placeholder="contoh: 051/NEGO/TKM/VIII/2026"','w2')}`)}
    <div class="note">Peserta diambil dari pilihan mitra di timeline, mitra pelaksana dari penawar terendah, dan jam penawaran diatur otomatis. Nomor surat, tanggal surat, waktu pelaksanaan, dan tarif PPN diambil dari data di atas.</div>
    <div class="note" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" type="submit">${E?'Simpan perubahan':'Simpan dan lihat timeline'}</button><a class="btn" href="#" data-go="${E&&prefill.back?prefill.back:''}" data-clear="1">Batal</a></div></div></form>`;
 };
@@ -2272,7 +2273,7 @@ function lembarDoc(p){
   [0,1,2].forEach(i=>{const nm=k.peserta[i],m=mitM(nm),mr=rr('Surat Penawaran Mitra '+(i+1));
     D.push(`<tr><td style="${c};text-align:center">${'abc'[i]}</td><td colspan="7" style="${c}"><b>${esc(nm||'')}</b></td></tr>`);
     D.push(line('-','Rincian Penawaran<br>Nilai Penawaran',1,mitNo(mr,10),bp,rpb(tw[i]),1));
-    D.push(line('-','Rekening Bank<br>MPPL',m.noRek?1:3,esc([m.bank,m.noRek].filter(Boolean).join(' ')),null,mp?'MPPL '+esc(mp):'',1));
+    D.push(line('-','Rekening Bank<br>MPPL',m.noRek?1:3,[esc(m.bank||''),m.noRek?'<span style="white-space:nowrap">'+esc(m.noRek)+'</span>':''].filter(Boolean).join(' '),null,mp?'MPPL '+esc(mp):'',1));
     D.push(line('-','Pakta Integritas',1,'',bp,'',1));
     const dd=v=>{v=String(v||'').trim();if(!v)return null;let x=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);if(x)v=x[3]+'-'+x[2].padStart(2,'0')+'-'+x[1].padStart(2,'0');v=v.slice(0,10);return /^\d{4}-\d\d-\d\d$/.test(v)&&!isNaN(d0(v))?d0(v):null};
     D.push(line('-','Akta Pendirian',m.aktaNo?1:3,esc(m.aktaNo||''),dd(m.aktaTgl),esc(m.notaris?'Notaris '+m.notaris:''),1));
