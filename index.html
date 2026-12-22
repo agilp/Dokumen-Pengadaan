@@ -3958,7 +3958,9 @@ const capRows=()=>MON.map((r,i)=>i).filter(i=>angOf(MON[i])==='CAPEX');
 const capHas=x=>{const t=String(x??'').trim();return !!t&&t!=='-'};
 const capTerNm=(x,j)=>{const k=String(x.ke||'').trim();return !k?'Termin '+(j+1):/^[0-9IVX]+$/i.test(k)?'Termin '+k:k};
 function capGen(r){cpMig(r);const D=[],F=(k,j,f)=>k+'|'+j+'|'+f,mk=(tahap,dok,nos,tk,tv,n,x)=>D.push({tahap,dok,nos,tk,tgl:capHas(tv)?tv:'',n:Number(n)||0,st:nos.some(q=>capHas(q[1]))&&capHas(tv)?'Selesai':'Belum',...x});
-  {const b=r.crab,ni=b?(b.items||[]).filter(x=>x.t==='i').length:0;D.push({tahap:'RAB',dok:'Rencana Anggaran Biaya (RAB)',rab:1,nos:[],rno:b&&b.no||'',tgl:'',n:Number(b&&b.tot)||0,sub:b?b.file+(ni?' · '+ni+' item':''):'',st:b?'Selesai':'Belum'})}
+  {const b=r.crab,ni=b?(b.items||[]).filter(x=>x.t==='i').length:0;D.push({tahap:'Pengajuan',dok:'Rencana Anggaran Biaya (RAB)',rab:1,nos:[],rno:b&&b.no||'',tgl:'',n:Number(b&&b.tot)||0,sub:b?b.file+(ni?' · '+ni+' item':''):'',st:b?'Selesai':'Belum'})}
+  mk('Pengajuan','Justifikasi Kebutuhan Barang dan Jasa',[['',r.jkn,F('','','jkn')]],F('','','jkt'),r.jkt,0);
+  mk('Pengajuan','Justifikasi Penunjukan Langsung',[['',r.jpn,F('','','jpn')]],F('','','jpt'),r.jpt,0);
   mk('Kontrak','Kontrak Perjanjian',[['Pihak 1',r.kp1,F('','','kp1')],['Pihak 2',r.kp2,F('','','kp2')]],F('','','ktgl'),r.ktgl,r.knilai);
   r.adds.forEach((x,j)=>{if([x.p1,x.p2,x.t].some(capHas)||Number(x.n))mk('Addendum','Addendum '+(ROM[j]||j+1),[['Pihak 1',x.p1,F('adds',j,'p1')],['Pihak 2',x.p2,F('adds',j,'p2')]],F('adds',j,'t'),x.t,x.n)});
   r.tms.forEach((x,j)=>{const nm=capTerNm(x,j),sub=[capHas(x.p)?x.p+'%':'',capHas(x.mg)?'minggu '+x.mg:''].filter(Boolean).join(' · ');
@@ -3971,7 +3973,7 @@ const capStat=r=>{const d=capGen(r),s=d.filter(x=>x.st==='Selesai').length;retur
 const capPick=()=>{const L=capRows();if(!L.includes(capCur))capCur=L.length?L[0]:null;return capCur};
 V.captl=()=>{const i=capPick();
   if(i===null)return '<div class="head"><span class="tag">Timeline CAPEX</span><h1>Belum ada pekerjaan CAPEX</h1><p>Tambahkan pekerjaan di Monitoring, tab CAPEX.</p></div><a class="btn" href="#monitoring">Ke Monitoring</a>';
-  const r=MON[i],s=capStat(r),c=cpSum(r),na=s.d.filter(x=>x.tahap==='Addendum').length,end=s.d[s.d.length-1].tgl,SG=['RAB','Kontrak','Addendum','Termin dan tagihan','Selesai pekerjaan'];let last='',no=0;
+  const r=MON[i],s=capStat(r),c=cpSum(r),na=s.d.filter(x=>x.tahap==='Addendum').length,end=s.d[s.d.length-1].tgl,SG=['Pengajuan','Kontrak','Addendum','Termin dan tagihan','Selesai pekerjaan'];let last='',no=0;
   return `<div class="head"><span class="tag">Timeline CAPEX</span><h1>CAPEX ${monNo(r,i)}</h1><p>${esc(r.pekerjaan||'(belum diberi judul)')}</p></div>
   <div class="tlk"><div class="tk a"><small>Nilai kontrak awal</small><b>${c.k?rp(c.k):'-'}</b><em>WBS ${esc(r.wbs||'-')}</em></div><div class="tk b"><small>Nilai akhir</small><b>${c.tot?rp(c.tot):'-'}</b><em>${na?na+' addendum':'tanpa addendum'}</em></div><div class="tk c"><small>MPPL</small><b>${/^\s*\d+\s*$/.test(String(r.kmppl||''))?esc(r.kmppl)+' hari':esc(r.kmppl||'-')}</b><em>${end?'berakhir '+fmt(d0(end)):'tanggal akhir belum terhitung'}</em></div><div class="tk d"><small>Progres dokumen</small><b>${s.s}/${s.t}</b><div class="tkbar"><i style="width:${s.pct}%"></i></div><em>${s.pct}% selesai${s.next?' · berikut: '+esc(s.next.dok):''}</em></div></div>
   <div class="panel"><div class="panel-h"><h2>Urutan dokumen</h2><button type="button" class="btn sm" data-act="cap-print">⎙ Cetak timeline</button><button type="button" class="btn sm" data-act="cap-print" data-cl="timeline" title="Simpan timeline sebagai file siap cetak di Downloads, lalu Claude yang mencetak">🖨 Timeline lewat Claude</button><span class="sp"></span>
