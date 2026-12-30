@@ -4288,7 +4288,7 @@ function rbDocAhs(r){
   const head=(sat,ur,u,b)=>`<tr><td class="l" style="text-align:center">${esc(sat)}</td><td colspan="5">${esc(ur)}</td><td><div class="rpy"><span>Rp</span><span>${u?rbF2(u):'-'}</span></div></td><td><div class="rpy"><span>Rp</span><span>${b?rbF2(b):'-'}</span></div></td></tr>`;
   const blk=e=>{if(e.m){const x=e.m,hu=rbN(x.hu),hb=rbN(x.hb);
       return `<table class="rpa">${CG}${head(x.sat,x.uraian,hu,hb)}${hb?`<tr><td class="l">Bahan</td><td colspan="7"></td></tr>`+row('','1,00',esc(x.sat),esc(x.uraian),hb,0,hb):''}${hu?`<tr><td class="l">Upah</td><td colspan="7"></td></tr>`+row('','1,00',esc(x.sat),esc(x.uraian),hu,hu,0):''}<tr><td colspan="8" style="height:8px"></td></tr></table>`}
-    const x=AHS[e.a],sw=e.sw,p=ahsP(x,sw),ref=x.cu?`<tr><td class="l">LAB</td><td colspan="7">Analisa manual</td></tr>`:x.k?`<tr><td class="l">LAB</td><td colspan="7">PERDIR KAI 2025 No. ${esc(String(x.k).replace(/\.$/,''))}.</td></tr>`:`<tr><td class="l">LAB</td><td colspan="7"></td></tr>`;
+    const x=AHS[e.a],sw=e.sw,p=ahsP(x,sw),ref=x.cu?`<tr><td class="l">LAB</td><td colspan="7">${CAHS[x.id]&&CAHS[x.id].src?`Adopsi PERDIR KAI 2025 No. ${esc(String(CAHS[x.id].src).replace(/\.$/,''))}.`:'Analisa manual'}</td></tr>`:x.k?`<tr><td class="l">LAB</td><td colspan="7">PERDIR KAI 2025 No. ${esc(String(x.k).replace(/\.$/,''))}.</td></tr>`:`<tr><td class="l">LAB</td><td colspan="7"></td></tr>`;
     const g=(lab,arr,col)=>arr.length?ref.replace('LAB',lab)+arr.map(([c,k])=>{const pu=ahsUnit(x,c,sw),q=k*pu,ce=pcOf(c)?c:SWE(sw,c);return row('',rbV2(k),esc(rbCS(ce,x)),esc(rbCN(ce,x)),pu,col==='u'?q:0,col==='b'?q:0)}).join('')+'<tr><td colspan="8" style="height:8px"></td></tr>':'';
     return `<table class="rpa">${CG}${head(x.s,x.u,p.u,p.b)}${g('Bahan',x.b,'b')}${g('Upah',x.w,'u')}${g('Alat',x.a,'u')}</table>`};
   const G=rbDocGroups(r);
@@ -4397,16 +4397,21 @@ function caSum(){const x=AHS[AHSBASE+caSel];if(!x)return '';const p=ahsP(x);retu
 function caTot(){const x=AHS[AHSBASE+caSel];if(!x)return '';const p=ahsP(x);return `<tr><td colspan="4" class="num"><b>Jumlah bahan</b></td><td class="num">${rbFmt(p.b)}</td><td></td></tr><tr><td colspan="4" class="num"><b>Jumlah upah dan alat</b></td><td class="num">${rbFmt(p.u)}</td><td></td></tr><tr><td colspan="4" class="num"><b>Harga satuan pekerjaan</b></td><td class="num"><b>${rbFmt(p.u+p.b)}</b></td><td></td></tr>`}
 function caRow(l,i){const key=l.j+'|'+String(l.n||'').trim(),ci=COMP.findIndex(c=>c.key===key),pr=ci>=0?dhP(ci):0,inp=(f,v,w,ex)=>`<input class="rbin" ${ex||''} data-ca="f" data-i="${i}" data-f="${f}" value="${esc(v==null?'':v)}" style="width:${w};${ex?'text-align:right':''}">`;
   return `<tr data-cai="${i}"><td><input class="rbin" list="cal_${l.j}" data-ca="f" data-i="${i}" data-f="n" value="${esc(l.n||'')}" style="width:100%" placeholder="Uraian komponen"></td><td>${inp('s',l.s,'62px')}</td><td>${inp('k',l.k,'78px','type="number" step="any" min="0"')}</td><td><input class="rbin" type="number" step="any" min="0" data-ca="h" data-i="${i}" value="${pr||''}" style="width:112px;text-align:right" placeholder="harga"></td><td class="num caj">${rbFmt(rbN(l.k)*pr)}</td><td><button class="btn sm" data-ca="del" data-i="${i}" title="Hapus baris">×</button></td></tr>`}
+/* Salinan lama belum menyimpan kode sumbernya: usulkan analisa PERDIR yang paling mirip komponennya, pengguna yang memutuskan */
+function caSrc(){const c=CAHS[caSel],x=AHS[AHSBASE+caSel];if(!c||c.src||!x)return '';const S=y=>new Set([...y.b,...y.w,...y.a].map(([i,k])=>i+'|'+k)),A=S(x);if(A.size<3)return '';
+  let t=null,m=0;for(let i=0;i<AHSBASE;i++){const y=AHS[i];if(!y.k)continue;const B=S(y);let n=0;A.forEach(q=>{if(B.has(q))n++});const v=n/Math.max(A.size,B.size);if(v>m){m=v;t=y}}
+  return t&&m>=.6?`<div class="note" style="margin:0 16px 10px">Komponennya mirip PERDIR No. <b>${esc(t.k)}</b> (${esc(t.u)}). <button class="btn sm" data-ca="srcok" data-k="${esc(String(t.k).trim())}">Pakai sebagai sumber adopsi</button></div>`:''}
 function caEditor(){if(caSel==null||!CAHS[caSel]||CAHS[caSel].del)return '<div class="note">Pilih satu analisa manual di sebelah kiri, atau klik “+ Analisa baru”.</div>';
   const c=CAHS[caSel];c.l=c.l||[];
   const sec=(j,t)=>`<tr><td colspan="6" style="background:#F3F6FB"><b>${t}</b></td></tr>`+c.l.map((l,i)=>l.j===j?caRow(l,i):'').join('')+`<tr><td colspan="6"><button class="btn sm" data-ca="add" data-j="${j}">+ baris ${t.toLowerCase()}</button></td></tr>`;
   const dl=j=>`<datalist id="cal_${j}">${COMP.filter(x=>x.j===j).map(x=>`<option value="${esc(x.n)}"></option>`).join('')}</datalist>`;
-  return `<div class="panel-h"><h2>Analisa manual</h2><span class="sp"></span><button class="btn sm" data-ca="rm" style="color:var(--bad)">Hapus analisa</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;padding:0 16px 10px"><label style="flex:1;min-width:220px"><span class="src">Uraian pekerjaan</span><input class="rbin" data-ca="u" value="${esc(c.u||'')}" style="width:100%" placeholder="mis. Pasang keramik 40x40 pola diagonal"></label><label><span class="src">Satuan</span><input class="rbin" data-ca="s0" value="${esc(c.s||'')}" style="width:90px" placeholder="m²"></label></div><style>.casum{display:flex;gap:8px;flex-wrap:wrap;margin:0 16px 10px}.casum span{flex:1;min-width:130px;background:#F3F6FB;border-radius:10px;padding:7px 10px;display:flex;flex-direction:column}.casum small{font-size:11px;color:#64748b}.casum b{font-size:15px}.casum .hs{background:#FFF3E6}.casum .hs b{color:#C2410C;font-size:17px}</style><div id="catop" class="casum">${caSum()}</div>${dl('b')}${dl('u')}${dl('a')}<div class="scroll"><table class="uni"><thead><tr><th>Uraian komponen</th><th>Sat</th><th class="num">Koef.</th><th class="num">Harga</th><th class="num">Jumlah</th><th></th></tr></thead><tbody id="catb">${sec('b','Bahan')}${sec('u','Upah')}${sec('a','Peralatan')}</tbody><tbody id="catot">${caTot()}</tbody></table></div>`}
+  return `<div class="panel-h"><h2>Analisa manual</h2><span class="sp"></span><button class="btn sm" data-ca="rm" style="color:var(--bad)">Hapus analisa</button></div><div style="display:flex;gap:10px;flex-wrap:wrap;padding:0 16px 10px"><label style="flex:1;min-width:220px"><span class="src">Uraian pekerjaan</span><input class="rbin" data-ca="u" value="${esc(c.u||'')}" style="width:100%" placeholder="mis. Pasang keramik 40x40 pola diagonal"></label><label><span class="src">Satuan</span><input class="rbin" data-ca="s0" value="${esc(c.s||'')}" style="width:90px" placeholder="m²"></label><label><span class="src">Adopsi dari PERDIR No.</span><input class="rbin" data-ca="src" list="cal_src" value="${esc(c.src||'')}" style="width:190px" placeholder="kosong = analisa manual"></label></div><datalist id="cal_src">${AHS.slice(0,AHSBASE).filter(x=>x.k).map(x=>`<option value="${esc(String(x.k).trim())}">${esc(x.u)}</option>`).join('')}</datalist><div id="casrc">${caSrc()}</div><style>.casum{display:flex;gap:8px;flex-wrap:wrap;margin:0 16px 10px}.casum span{flex:1;min-width:130px;background:#F3F6FB;border-radius:10px;padding:7px 10px;display:flex;flex-direction:column}.casum small{font-size:11px;color:#64748b}.casum b{font-size:15px}.casum .hs{background:#FFF3E6}.casum .hs b{color:#C2410C;font-size:17px}</style><div id="catop" class="casum">${caSum()}</div>${dl('b')}${dl('u')}${dl('a')}<div class="scroll"><table class="uni"><thead><tr><th>Uraian komponen</th><th>Sat</th><th class="num">Koef.</th><th class="num">Harga</th><th class="num">Jumlah</th><th></th></tr></thead><tbody id="catb">${sec('b','Bahan')}${sec('u','Upah')}${sec('a','Peralatan')}</tbody><tbody id="catot">${caTot()}</tbody></table></div>`}
 function caSync(){cahsBuild();const e=document.getElementById('calist');if(e)e.innerHTML=caList();const t=document.getElementById('catot');if(t)t.innerHTML=caTot();const tp=document.getElementById('catop');if(tp)tp.innerHTML=caSum();const n=document.getElementById('cacnt');if(n)n.textContent=CAHS.filter(c=>!c.del).length+' analisa'}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ca]');if(!b||b.tagName==='INPUT')return;const a=b.dataset.ca,i=Number(b.dataset.i);
   if(a==='new'){CAHS.push({u:'',s:'',l:[{j:'b',n:'',s:'',k:''},{j:'u',n:'',s:'',k:''}]});caSel=CAHS.length-1;cahsBuild();const p=document.getElementById('capanel');if(p)p.outerHTML=caPanel();return}
   if(a==='sel'){caSel=Number(b.dataset.n);const d=document.getElementById('caed');if(d)d.innerHTML=caEditor();document.getElementById('calist').innerHTML=caList();return}
   const c=CAHS[caSel];if(!c)return;
+  if(a==='srcok'){c.src=b.dataset.k;caSync();document.getElementById('caed').innerHTML=caEditor();return}
   if(a==='add'){c.l.push({j:b.dataset.j,n:'',s:'',k:''});document.getElementById('caed').innerHTML=caEditor();return}
   if(a==='del'){c.l.splice(i,1);caSync();document.getElementById('caed').innerHTML=caEditor();return}
   if(a==='rm'){if(!confirm('Hapus analisa manual ini?'))return;c.del=1;caSel=null;caSync();document.getElementById('caed').innerHTML=caEditor();return}
@@ -4414,6 +4419,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.ca)return;const a=t.dataset.ca,c=CAHS[caSel];if(!c)return;
   if(a==='u'){c.u=t.value;caSync();return}
   if(a==='s0'){c.s=t.value;caSync();return}
+  if(a==='src'){c.src=t.value.trim();caSync();const h=document.getElementById('casrc');if(h)h.innerHTML=caSrc();return}
   const i=Number(t.dataset.i),l=c.l[i];if(!l)return;
   if(a==='f'){const f=t.dataset.f;l[f]=t.value;if(f==='n'){const m=COMP.find(x=>x.key===l.j+'|'+t.value.trim());if(m&&!l.s){l.s=m.s;}}}
   if(a==='h'){const nm=String(l.n||'').trim();if(!nm){alert('Isi uraian komponen dulu.');t.value='';return}const key=l.j+'|'+nm;cahsBuild();const d=DHS[key]||(DHS[key]={});d.h=t.value===''?'':Number(t.value);if(d.h&&!d.st)d.st='manual'}
@@ -4571,9 +4577,39 @@ const navPos=new Map(),navSt=(k,d)=>{const x={k,d};try{history.replaceState(x,''
 let navCur=history.state&&history.state.k?history.state:navSt(navNew(),0);
 try{history.scrollRestoration='manual'}catch(_){}
 window.addEventListener('scroll',()=>{if((location.hash||'').slice(1)===lastHash)navY=window.scrollY},{passive:true});
-function navTo(y){/* tinggi halaman bisa berubah sesaat setelah digambar, jadi diulang sebentar kecuali pengguna sudah menggulir */
+function navTo(y,T=[0,80,300]){/* tinggi halaman bisa berubah sesaat setelah digambar, jadi diulang sebentar kecuali pengguna sudah menggulir */
   let stop=false;const off=()=>{stop=true},ev=['wheel','touchstart','keydown','mousedown'];ev.forEach(e=>window.addEventListener(e,off,{once:true,passive:true}));
-  const go=()=>{if(!stop)window.scrollTo({top:y,behavior:'instant'})};go();[0,80,300].forEach(t=>setTimeout(go,t));setTimeout(()=>ev.forEach(e=>window.removeEventListener(e,off)),320)}
+  const go=()=>{if(!stop)window.scrollTo({top:y,behavior:'instant'})};go();T.forEach(t=>setTimeout(go,t));setTimeout(()=>ev.forEach(e=>window.removeEventListener(e,off)),T[T.length-1]+20)}
+/* Refresh: tampilan terakhir (pekerjaan, paket, tab, saringan, posisi gulir) disimpan di sessionStorage saat halaman ditinggalkan,
+   lalu dipulihkan setelah data selesai dimuat. Baris Monitoring dicocokkan dengan namanya karena urutannya bisa berubah. */
+let uiOn=false;
+const UI_K='dp.ui',UI_SC='.monsc,.ahslist,#side',UI_Q=['q','qm'];
+const uiRef=i=>i!=null&&MON[i]?[i,String(MON[i].pekerjaan||'')]:null;
+const uiIdx=x=>{if(!x)return null;const nm=r=>String(r&&r.pekerjaan||'');if(MON[x[0]]&&nm(MON[x[0]])===x[1])return x[0];const j=x[1]?MON.findIndex(r=>nm(r)===x[1]):-1;return j<0?null:j};
+function uiSnap(){const h=(location.hash||'').slice(1),el=id=>document.getElementById(id);
+  return {h,y:window.scrollY,sc:[...document.querySelectorAll(UI_SC)].map(e=>[e.scrollTop,e.scrollLeft]),q:UI_Q.map(id=>el(id)?el(id).value:''),pv:document.body.classList.contains('pv'),
+    cur,cap:uiRef(capCur),rab:uiRef(rabSel),um:uiRef(umCur),rs:h==='monitoring'&&el('rs_body')?uiRef(window._rsI):null,op:[...opOpen].map(uiRef).filter(Boolean),
+    mit:mSel!==null&&MIT[mSel]?[mSel,MIT[mSel].nama]:null,pre:h==='baru'&&prefill?{...prefill,mi:undefined,m:uiRef(prefill.mi)}:null,
+    v:{inTab,cpView,opView,umTab,rabTab,rbDocSel,rbAhsSel,cdTab,nbQ,nbJ,katG,katBr,katC,katM,katQ,katN,ang:monTab.ang,sub:monTab.sub,gt:gdgUI.t,gv:gdgUI.view},nav:[...navPos].slice(-40)}}
+function uiSave(){if(!uiOn)return;try{sessionStorage.setItem(UI_K,JSON.stringify(uiSnap()))}catch(_){}}
+function uiLoad(){let s=null;try{s=JSON.parse(sessionStorage.getItem(UI_K)||'null')}catch(_){}if(!s||!s.v)return null;
+  try{if(P.some(p=>p.id===s.cur))cur=s.cur;capCur=uiIdx(s.cap);umCur=uiIdx(s.um);{const i=uiIdx(s.rab);if(i!==null)rabSel=i}
+    opOpen.clear();s.op.map(uiIdx).forEach(i=>{if(i!==null)opOpen.add(i)});
+    const v=s.v;({inTab,cpView,opView,umTab,rabTab,rbDocSel,rbAhsSel,cdTab,nbQ,nbJ,katG,katBr,katC,katM,katQ,katN}=v);monTab.ang=v.ang;monTab.sub=v.sub;gdgUI.t=v.gt;gdgUI.view=v.gv;
+    s.nav.forEach(([k,x])=>navPos.set(k,x));
+    if((location.hash||'').slice(1)!==s.h)return null;
+    if(s.mit&&MIT[s.mit[0]]&&MIT[s.mit[0]].nama===s.mit[1])mSel=s.mit[0];
+    if(s.pre){const mi=uiIdx(s.pre.m);prefill={...s.pre};delete prefill.m;delete prefill.mi;if(mi!==null)prefill.mi=mi}
+    return s}catch(e){console.error(e);return null}}
+/* gambar ulang halaman lalu kembalikan saringan, ringkasan, dan posisi gulir seperti pada s */
+function uiDraw(s){if(!s){render(true);return}
+  window._keepPv=s.pv;render(true);
+  UI_Q.forEach((id,i)=>{const e=document.getElementById(id);if(e&&s.q[i]){e.value=s.q[i];e.dispatchEvent(new Event('input',{bubbles:true}))}});
+  const rs=uiIdx(s.rs);if(rs!==null)try{showResume(rs)}catch(_){}
+  document.querySelectorAll(UI_SC).forEach((e,i)=>{if(s.sc[i]){e.scrollTop=s.sc[i][0];e.scrollLeft=s.sc[i][1]}});
+  navTo(s.y,[0,80,300,800,1500])}
+window.addEventListener('pagehide',uiSave);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')uiSave()});
 document.addEventListener('focusout',e=>{if(e.target&&e.target.id==='rksdoc'&&e.target.isContentEditable)meSave(e.target)});
 window.addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1),st=history.state,back=st&&st.k?st:null;
   navPos.set(navCur.k,{y:navY,inTab,mSel,ang:monTab.ang,sub:monTab.sub});
@@ -4817,15 +4853,15 @@ async function boot(){
     if(!FB)adRef.onSnapshot(async sn=>{const dd=sn.data()||{slots:[]};SAVE.slots=dd.slots||[];await resolveNames(user);showWho();
       if(SAVE.uid&&!SAVE.owner&&SAVE.slots.indexOf(SAVE.uid)<0){SAVE.ready=false;pgate('<h2>Akses dilepas</h2><p>Slot admin Anda dilepas oleh pemilik. Muat ulang halaman untuk mendaftar kembali jika slot masih ada.</p>')}
       else if((location.hash||'').replace('#','')==='admin')render(true)},()=>{});
-    watch('data',str=>{SAVE.pending=()=>{applyState(str);SAVE.last=str};applyRemote()});
+    watch('data',str=>{SAVE.pending=()=>{/* paket yang sedang dibuka di sini tidak ikut pindah saat perangkat lain menyimpan */const c=cur;applyState(str);if(P.some(p=>p.id===c))cur=c;SAVE.last=snapState()};applyRemote()});
     watch('gudang',str=>{SAVE.pending=()=>{gdgApply(str);SAVE.gdg=str};applyRemote()});
     for(const k in IMG)watch('img_'+k,v=>{SAVE.pending=()=>{IMG[k].set(v);SAVE.img[k]=v};applyRemote()});
     return 'ok'})();
   let r;try{r=await Promise.race([run,tmo])}catch(e){r='error'}
   const msg={noid:'Anda belum masuk. Masuk ke claude.ai lalu buka kembali halaman ini.',full:'Dua admin sudah terdaftar. Minta pemilik halaman melepas satu slot.',busy:'Pendaftaran sedang diproses orang lain. Muat ulang halaman.'};
   if(msg[r]){pgate(`<h2>Tidak bisa masuk</h2><p>${msg[r]}</p>`);return}
-  if(r==='ok'){SAVE.ready=true;pgate('');showWho();render(true);setSt('Tersimpan');setInterval(tick,2000);tick();bkLoad().then(()=>{if(new Date().getDay()===5||new Date().getDay()===6||new Date().getDay()===0||new Date().getDay()===1)bkRun(false);else bkRun(false);render(true)});bkRemind()}
-  else{pgate('');SAVE.db=null;const w=document.getElementById('who');if(w)w.textContent='Mode lokal';setSt(r==='local'?'Data tidak tersimpan':'Database tidak terjangkau')}
+  if(r==='ok'){SAVE.ready=true;pgate('');showWho();uiDraw(uiLoad());uiOn=true;setSt('Tersimpan');setInterval(tick,2000);tick();bkLoad().then(()=>{if(new Date().getDay()===5||new Date().getDay()===6||new Date().getDay()===0||new Date().getDay()===1)bkRun(false);else bkRun(false);uiDraw(uiSnap())});bkRemind()}
+  else{pgate('');SAVE.db=null;const w=document.getElementById('who');if(w)w.textContent='Mode lokal';setSt(r==='local'?'Data tidak tersimpan':'Database tidak terjangkau');if(r==='local'){uiDraw(uiLoad());uiOn=true}}
 }
 
 /* Ketua PBJ: 14 September s.d. 1 Desember 2026 diganti Singgih Sutrisno (PYMT Ketua) */
