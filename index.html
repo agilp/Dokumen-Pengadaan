@@ -952,7 +952,7 @@ body .tabs .tab.on{background:#fff;color:#14284B;box-shadow:0 6px 16px -8px rgba
 .paper .rpt thead td{background:#0A2463;color:#fff;font-weight:700;text-align:center}
 .paper .rpt tr.sec td{background:#0A2463;color:#fff;font-weight:700}.paper .rpt tr.spc td{height:12px}
 .paper .rpt tr.jml td,.paper .rpt tr.tt td{padding-top:2px;padding-bottom:2px}.rpt tr{page-break-inside:avoid}.rpt thead{display:table-header-group}
-.rpm{display:flex;justify-content:space-between;gap:8px}
+.rpm{display:flex;justify-content:space-between;gap:5px;white-space:nowrap}.rbp,.rbp *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .paper .rpd td{font-size:11px}
 .paper .rps{font-weight:700;color:#0A2463;margin:10px 0 6px;padding-left:2px;page-break-after:avoid}
 .rpb{background:#0A2463;color:#fff;font-weight:700;padding:3px 6px;margin:12px 0 10px;page-break-after:avoid}
@@ -4252,6 +4252,8 @@ const rbMn=(v,b)=>v?`<div class="rpm"${b?' style="font-weight:700"':''}><span>Rp
 const rbV2=n=>n===''||n==null?'':Number(n).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:4});
 const rbSgd=role=>SGL.find(y=>String(y.role).trim().toLowerCase()===role.toLowerCase())||{nama:'',nipp:''};
 function rbDocRab(r){const c=rbCalc(r);
+  /* lebar kolom angka mengikuti angka terbesar supaya tidak menabrak garis */
+  const wd=(v,b)=>Math.ceil(rbF2(v).length*(b?5.5:5.3)+(b?31:30)),wh=Math.max(84,...c.rows.filter(w=>w.t==='i').map(w=>wd(Math.max(w.hu,w.hb)))),wn=Math.max(92,wd(Math.max(c.TU,c.TB,c.U,c.B),1));
   const E='<td></td>';let prev='';
   const body=c.rows.map(w=>{let h='';
     if(w.t==='h'&&!w.sub){h=`<tr class="sec"><td></td><td></td><td style="text-align:center">${w.l}</td><td colspan="5">${esc(w.x.uraian)}</td></tr>`}
@@ -4266,7 +4268,7 @@ function rbDocRab(r){const c=rbCalc(r);
   return `<div class="pg nf rbp"><img src="${RBKOP}" alt="" style="display:block;height:54px;width:auto;margin:0 0 14px -2px">
 <table class="rph" style="margin:0 0 12px 0"><tr><td style="width:96px">NOMOR</td><td style="width:20px">:</td><td>${esc(rbNoOf(r))}</td></tr><tr><td>PEKERJAAN</td><td>:</td><td>${esc(r.pekerjaan||'')}</td></tr><tr><td>LOKASI</td><td>:</td><td>Daop 2 Bandung</td></tr></table>
 <p style="margin:0 0 6px;font-weight:700">RENCANA ANGGARAN BIAYA</p>
-<table class="rpt"><colgroup><col style="width:26px"><col style="width:48px"><col style="width:30px"><col><col style="width:84px"><col style="width:84px"><col style="width:92px"><col style="width:92px"></colgroup><thead><tr><td rowspan="2" style="width:30px">NO</td><td rowspan="2" style="width:62px">VOL</td><td rowspan="2" style="width:34px">SAT</td><td rowspan="2">URAIAN PEKERJAAN</td><td colspan="2">HARGA SATUAN (Rp)</td><td colspan="2">NILAI PEKERJAAN (Rp)</td></tr><tr><td style="width:88px">UPAH</td><td style="width:88px">BAHAN</td><td style="width:88px">UPAH</td><td style="width:88px">BAHAN</td></tr></thead><tbody>${body||'<tr><td colspan="8" style="text-align:center;padding:14px;color:#888">Belum ada uraian pekerjaan.</td></tr>'}
+<table class="rpt"><colgroup><col style="width:26px"><col style="width:48px"><col style="width:30px"><col><col style="width:${wh}px"><col style="width:${wh}px"><col style="width:${wn}px"><col style="width:${wn}px"></colgroup><thead><tr><td rowspan="2" style="width:30px">NO</td><td rowspan="2" style="width:62px">VOL</td><td rowspan="2" style="width:34px">SAT</td><td rowspan="2">URAIAN PEKERJAAN</td><td colspan="2">HARGA SATUAN (Rp)</td><td colspan="2">NILAI PEKERJAAN (Rp)</td></tr><tr><td style="width:88px">UPAH</td><td style="width:88px">BAHAN</td><td style="width:88px">UPAH</td><td style="width:88px">BAHAN</td></tr></thead><tbody>${body||'<tr><td colspan="8" style="text-align:center;padding:14px;color:#888">Belum ada uraian pekerjaan.</td></tr>'}
 <tr class="tt"><td colspan="6" style="text-align:right"><b>JUMLAH SUB TOTAL</b></td><td>${rbMn(c.TU,1)}</td><td>${rbMn(c.TB,1)}</td></tr>
 <tr class="tt"><td colspan="6" style="text-align:right"><b>JUMLAH SUB TOTAL (PEMBULATAN)</b></td><td>${rbMn(c.U,1)}</td><td>${rbMn(c.B,1)}</td></tr>
 ${T('JUMLAH TOTAL (SEBELUM PPN)',c.tot,1)}${T('DPP (11/12 X JUMLAH HARGA JUAL SEBELUM PPN)',c.dpp,1)}${T('PPN 12%',c.ppn,1)}${T('JUMLAH TOTAL (SETELAH PPN)',c.all,1)}
@@ -4536,17 +4538,46 @@ function rbDocLk(r){const c=rbCalc(r),P=['Assistant Manager Perawatan Bangunan D
 function rbAllHtml(r){const save=rbDocSel,names=[['rab','RAB'],['ahs','Lampiran Analisa'],['hs','Daftar Harga Satuan'],['jus','Justifikasi'],['lk','Lembar Kontrol']];let body='',n=0;const skip=[];
   names.forEach(([k,t])=>{try{rbDocSel=k;const h=rbDoc(r);if(h&&String(h).trim()){body+='<div class="pbk"><div class="paper flat">'+avoidHtml(h)+'</div></div>';n++}else skip.push(t)}catch(e){skip.push(t)}});rbDocSel=save;
   const css=[...document.querySelectorAll('style')].filter(x=>!['pgsize','tlpst','rsprint','rbpf'].includes(x.id)).map(x=>x.textContent).join('\n');
-  return {n,skip,html:'<!doctype html><html><head><meta charset="utf-8"><title>&nbsp;</title><style>'+css+'</style><style>@page{size:A4 portrait;margin:0}html,body{margin:0;background:#fff}tr{break-inside:avoid}.pbk{break-after:page}.pbk:last-child{break-after:auto}</style></head><body><div class="paperwrap">'+body+'</div></body></html>'}}
+  return {n,skip,html:'<!doctype html><html><head><meta charset="utf-8"><title>&nbsp;</title><style>'+css+'</style><style>@page{size:A4 portrait;margin:0}html,body{margin:0;background:#fff}tr{break-inside:avoid}.pbk{break-after:page}.pbk:last-child{break-after:auto}</style>'+RBFCSS+'</head><body><div class="paperwrap">'+body+'</div></body></html>'}}
+/* Pembagian halaman cetakan RAB, Analisa, Harga Satuan, Justifikasi, Lembar Kontrol. Dijalankan di iframe cetak sebelum dicetak:
+   1) kalau lebih sedikit dari satu halaman, isi dikecilkan sampai muat; 2) kalau memang panjang, halaman dibagi sendiri:
+   kepala tabel diulang, judul bagian tidak tertinggal di bawah, tanda tangan selalu bersama jumlah dan beberapa baris terakhir. */
+const RBFR='position:fixed;left:-9999px;top:0;width:794px;height:1123px;border:0;visibility:hidden';
+const RBFCSS='<style>@media screen{.paperwrap{padding:0!important;margin:0!important;display:block!important}.paper.flat,.paper.flat:has(.pg.rbp){padding:0!important;margin:0!important;border:0!important;width:210mm!important;max-width:none!important;zoom:1!important;min-height:0!important}.paper.flat .pg.nf.rbp{padding:10mm 12mm!important;margin:0!important;border:0!important;width:210mm!important;max-width:none!important;box-sizing:border-box!important;height:auto!important;min-height:0!important;overflow:visible!important}}.rbz{display:flow-root}</style>';
+function rbFit(d){const MM=96/25.4,CAP=277*MM-6;
+  d.querySelectorAll('.pg.rbp').forEach(pg=>{const z=d.createElement('div');z.className='rbz';while(pg.firstChild)z.append(pg.firstChild);pg.append(z);
+    const lk=pg.classList.contains('lkx'),H=()=>z.getBoundingClientRect().height,set=v=>{z.style.zoom=v===1?'':v};
+    /* daftar blok: kn = ikut blok berikutnya, kp = ikut blok sebelumnya */
+    const blocks=()=>{const B=[];[...z.children].forEach(e=>{
+        if(e.matches('table.rpt,table.jt')&&e.tBodies.length)[...e.tBodies].forEach(b=>[...b.rows].forEach(t=>B.push({e:t,tb:e})));else if(e.offsetHeight||e.tagName==='IMG')B.push({e})});
+      B.forEach((b,i)=>{const e=b.e,c=e.classList;b.kn=b.tb?c.contains('sec')||c.contains('spc')||(b.tb.classList.contains('rpt')&&!c.contains('tt')&&!c.contains('jml')&&!e.cells[0].textContent.trim()):!e.matches('table')||c.contains('rph');b.kp=b.tb&&(c.contains('jml')||c.contains('tt'))});
+      const L=B.length-1;if(L>0&&!B[L].tb&&B[L].e.matches('table')&&!B[L].e.matches('.rpa'))B[L].kp=true;
+      /* sisakan sedikitnya tiga baris isi bersama jumlah dan tanda tangan */
+      let i=L,n=0;while(i>0&&(B[i].kp||n<3)){if(!B[i].kp){if(!B[i].tb)break;n++;if(n===3)break;B[i].kp=true}i--}
+      B.forEach((b,i)=>{const t=b.e.getBoundingClientRect(),q=B[i+1]&&B[i+1].e.getBoundingClientRect();b.h=(q?q.top:Math.max(t.bottom,z.getBoundingClientRect().bottom))-t.top;if(q&&B[i+1].tb&&B[i+1].tb!==b.tb&&B[i+1].tb.tHead)b.h-=B[i+1].tb.tHead.getBoundingClientRect().height;b.th=b.tb&&b.tb.tHead?b.tb.tHead.getBoundingClientRect().height:0});
+      return B};
+    const plan=()=>{const B=blocks(),G=[];B.forEach((b,i)=>{if(i&&(b.kp||B[i-1].kn))G[G.length-1].push(b);else G.push([b])});
+      const P=[];let cur=null,h=0,tb=null;G.forEach(g=>{const add=f=>{let s=0,t=f?null:tb;g.forEach(b=>{if(b.tb!==t){s+=b.th;t=b.tb}s+=b.h});return s};let a=add(!cur);if(cur&&h+a>CAP){cur=null;a=add(true)}if(!cur){cur=[];P.push(cur);h=0}cur.push(...g);h+=a;tb=g[g.length-1].tb});return P};
+    if(H()<=CAP)return;
+    const one=lk?.7:.86;for(let v=.98;v>=one-.001;v-=.02){set(+v.toFixed(2));if(H()<=CAP)return}
+    set(1);if(lk)return;
+    let P=plan();const n0=P.length;if(n0>2)for(let v=.98;v>=.919;v-=.02){set(+v.toFixed(2));const q=plan();if(q.length<n0){P=q;break}set(1)}
+    if(P.length<2)return;const zm=z.style.zoom,sib=[];
+    P.forEach((bl,i)=>{const g=pg.cloneNode(false),w=z.cloneNode(false);w.style.zoom=zm;g.append(w);let src=null,tb=null;
+      bl.forEach(b=>{if(!b.tb){w.append(b.e);src=null;return}if(b.tb!==src){src=b.tb;const t=src.cloneNode(false);[...src.children].forEach(k=>{if(k.matches('colgroup,thead'))t.append(k.cloneNode(true))});tb=d.createElement('tbody');t.append(tb);w.append(t)}tb.append(b.e)});
+      const f=w.firstElementChild;if(f&&i)f.style.marginTop='0';
+      if(i<P.length-1){g.style.setProperty('break-after','page','important');g.style.setProperty('page-break-after','always','important')}sib.push(g)});
+    pg.replaceWith(...sib)})}
 function rbPrintAll(){const r=rbCur();if(!r)return;const x=rbAllHtml(r);if(!x.n)return;
   const old=document.getElementById('rbpf');if(old)old.remove();
-  const fr=document.createElement('iframe');fr.id='rbpf';fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';fr.srcdoc=x.html;
-  fr.onload=()=>{setTimeout(()=>{try{fr.contentWindow.focus();cPrint(fr.contentWindow)}catch(e){window.print()}setTimeout(()=>fr.remove(),120000)},700)};document.body.appendChild(fr)}
+  const fr=document.createElement('iframe');fr.id='rbpf';fr.style.cssText=RBFR;fr.srcdoc=x.html;
+  fr.onload=()=>{setTimeout(()=>{try{rbFit(fr.contentDocument)}catch(e){console.error(e)}try{fr.contentWindow.focus();cPrint(fr.contentWindow)}catch(e){window.print()}setTimeout(()=>fr.remove(),120000)},700)};document.body.appendChild(fr)}
 function rbPrintDoc(){const src=document.getElementById('rksdoc');if(!src){cPrint(window);return}
   const css=[...document.querySelectorAll('style')].filter(x=>x.id!=='pgsize').map(x=>x.textContent).join('\n');
   const old=document.getElementById('rbpf');if(old)old.remove();
-  const fr=document.createElement('iframe');fr.id='rbpf';fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
-  fr.srcdoc='<!doctype html><html><head><meta charset="utf-8"><title>&nbsp;</title><style>'+css+'</style><style>@page{size:A4 portrait;margin:0}html,body{margin:0;background:#fff}</style></head><body><div class="paperwrap"><div class="paper flat">'+src.innerHTML+'</div></div></body></html>';
-  fr.onload=()=>{setTimeout(()=>{try{fr.contentWindow.focus();cPrint(fr.contentWindow)}catch(e){window.print()}setTimeout(()=>fr.remove(),60000)},400)};
+  const fr=document.createElement('iframe');fr.id='rbpf';fr.style.cssText=RBFR;
+  fr.srcdoc='<!doctype html><html><head><meta charset="utf-8"><title>&nbsp;</title><style>'+css+'</style><style>@page{size:A4 portrait;margin:0}html,body{margin:0;background:#fff}</style>'+RBFCSS+'</head><body><div class="paperwrap"><div class="paper flat">'+src.innerHTML+'</div></div></body></html>';
+  fr.onload=()=>{setTimeout(()=>{try{rbFit(fr.contentDocument)}catch(e){console.error(e)}try{fr.contentWindow.focus();cPrint(fr.contentWindow)}catch(e){window.print()}setTimeout(()=>fr.remove(),60000)},400)};
   document.body.appendChild(fr)}
 function rbSugHide(){const e=document.getElementById('rbsug');if(e)e.remove()}
 function rbSugShow(inp){rbSugHide();const i=Number(inp.dataset.ri),x=rbItems(rbCur())[i];if(!x||x.t==='h')return;const t=dbNm(inp.value).split(/\s+/).filter(Boolean);if(!t.length)return;
