@@ -4251,6 +4251,8 @@ const rbF2=n=>Number(n||0).toLocaleString('id-ID',{minimumFractionDigits:2,maxim
 const rbMn=(v,b)=>v?`<div class="rpm"${b?' style="font-weight:700"':''}><span>Rp</span><span>${rbF2(v)}</span></div>`:'';
 const rbV2=n=>n===''||n==null?'':Number(n).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:4});
 const rbSgd=role=>SGL.find(y=>String(y.role).trim().toLowerCase()===role.toLowerCase())||{nama:'',nipp:''};
+/* Pimpinan Daop: jabatannya di Data input bisa tertulis "Kepala Daerah Operasi 2 Bandung", "Executive Vice President ...", atau "EVP ..." */
+const rbEvp=()=>{const T=[/^kepala daerah operasi/i,/^(executive vice|evp\b)/i,/^(plt|plh|pymt)\.?\s*(kepala daerah|executive vice|evp\b)/i];for(const t of T){const x=SGL.find(y=>t.test(String(y.role).trim())&&String(y.nama||'').trim());if(x)return x}return SGL.find(y=>/^hendra wahyono/i.test(String(y.nama||'').trim()))||{nama:'HENDRA WAHYONO',nipp:'41124'}};
 function rbDocRab(r){const c=rbCalc(r);
   /* lebar kolom angka mengikuti angka terbesar supaya tidak menabrak garis */
   const wd=(v,b)=>Math.ceil(rbF2(v).length*(b?5.5:5.3)+(b?31:30)),wh=Math.max(84,...c.rows.filter(w=>w.t==='i').map(w=>wd(Math.max(w.hu,w.hb)))),wn=Math.max(92,wd(Math.max(c.TU,c.TB,c.U,c.B),1));
@@ -4281,7 +4283,7 @@ const rbDocGroups=r=>{const g=[];let c=null,n=0,sn=0,seen=[];const clean=c=>{c.e
     if(a!=null){const sk=a+'|'+swk(x);if(!seen.includes(sk)){seen.push(sk);c.e.push({a,sw:x.sw})}}else c.e.push({m:x})});
   if(c)clean(c);return g.filter(k=>k.e.some(y=>!y.sub))};
 const rbCN=(c,x)=>String(COMP[c].n).startsWith('=')?x.u:COMP[c].n,rbCS=(c,x)=>String(COMP[c].s).startsWith('=')?x.s:COMP[c].s;
-function rbSignRow(c,bt,sg,L,R){if(c&&Number(c.tot)>=200000000){const K=rbSgd('Kepala Daerah Operasi 2 Bandung'),w=x=>x.replace('width:50%','width:33.33%');return w(sg('Menyetujui','Kepala Daerah Operasi 2 Bandung',K))+w(sg('Mengetahui','Manager Bangunan Daop 2 Bandung',L))+w(sg('Bandung, '+bt,'Assman Perawatan Bangunan Dinas Non Stasiun',R))}return sg('Mengetahui / Menyetujui','Manager Bangunan Daop 2 Bandung',L)+sg('Bandung, '+bt,'Assman Perawatan Bangunan Dinas Non Stasiun',R)}
+function rbSignRow(c,bt,sg,L,R){if(c&&Number(c.tot)>=200000000){const K=rbEvp(),w=x=>x.replace('width:50%','width:33.33%');return w(sg('Menyetujui','Kepala Daerah Operasi 2 Bandung',K))+w(sg('Mengetahui','Manager Bangunan Daop 2 Bandung',L))+w(sg('Bandung, '+bt,'Assman Perawatan Bangunan Dinas Non Stasiun',R))}return sg('Mengetahui / Menyetujui','Manager Bangunan Daop 2 Bandung',L)+sg('Bandung, '+bt,'Assman Perawatan Bangunan Dinas Non Stasiun',R)}
 function rbSignBlk(r){const d=r.rabTgl?new Date(r.rabTgl):new Date(),bt=(isNaN(d)?new Date():d).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});const L=rbSgd('Manager Bangunan'),R=rbSgd('Penerima Barang Jasa');const sg=(top,lab,x)=>`<td style="width:50%;text-align:center;vertical-align:top;border:0!important;font-weight:700">${top}<br>${lab}<div style="height:100px"></div><u>${esc(x.nama)}</u><br>NIPP. ${esc(x.nipp)}</td>`;return `<table style="width:100%;margin-top:16px;page-break-inside:avoid"><tr><td style="width:50%;border:0!important"></td>${sg('Bandung, '+bt,'Assman Perawatan Bangunan Dinas Non Stasiun',R)}</tr></table>`}
 function rbDocAhs(r){
   const CG='<colgroup><col style="width:56px"><col style="width:44px"><col style="width:44px"><col><col style="width:100px"><col style="width:16px"><col style="width:104px"><col style="width:104px"></colgroup>';
@@ -4506,7 +4508,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||t.dataset.ps!=='f')return;POSA[t.dataset.k][Number(t.dataset.i)]=t.value.trim()});
 function rbDocJus(r){const j=rbJ(r);j.nama=r.pekerjaan||'';const c=rbCalc(r),t=r.rabTgl?new Date(r.rabTgl):new Date(),yr=(isNaN(t)?new Date():t).getFullYear(),lines=s=>(Array.isArray(s)?s:[s]).map(x=>String(x).trim()).filter(Boolean),media=String(r.tipe||'UMDS').toUpperCase().replace(/^OPEX\s*/,''),sub=lines(j.sub),lat=lines(j.latar),al=lines(j.alasan);
   const ol=a=>a.map((x,i)=>`<div style="display:flex;gap:6px"><span style="width:16px;flex:none;text-align:right">${i+1}</span><span style="text-align:justify">${esc(x)}</span></div>`).join('');
-  const L=rbSgd('Kepala Daerah Operasi 2 Bandung'),M=rbSgd('Manager Bangunan');
+  const L=rbEvp(),M=rbSgd('Manager Bangunan');
   const sg=(top,lab,x)=>`<td style="width:50%;text-align:center;vertical-align:top;border:0!important">${top}<br>${lab}<div style="height:90px"></div><b><u>${esc(x.nama)}</u></b><br>NIPP. ${esc(x.nipp)}</td>`;
   return `<div class="pg nf rbp jsx"><p style="text-align:center;font-weight:700;margin:0 0 14px">JUSTIFIKASI KEBUTUHAN BARANG / JASA</p>
 <table class="jt"><tr><td class="n">1</td><td class="k">UNIT / BAGIAN KERJA</td><td>Bangunan Dinas Daop 2 Bandung</td></tr>
@@ -5116,7 +5118,7 @@ function cjDef(r){cpMig(r);cjFix(r);const j=r.cj||{},g=(k,d)=>capHas(j[k])?j[k]:
   o.ka=g('ka','Meningkatkan Kenyamanan dan Keamanan Untuk Pegawai;\nMeningkatkan kualitas dan umur Bangunan Dinas.');
   o.px=g('px',(kap?'PT KA Properti Manajemen merupakan anak perusahaan di bidang konstruksi yang memiliki pengalaman terhadap bangunan gedung sehingga proses lebih efisien dan efektif, menghemat biaya dan mencapai kecepatan dan ketepatan waktu.\n':'')+'Berupa pekerjaan '+o.nama+'.');
   o.pm=g('pm','Sehubungan hal tersebut di atas agar proses '+o.nama+' dilaksanakan dengan metode Penunjukan Langsung.').replace(/(Penunjukan|Pemilihan) Langsung/g,cpMtd(r));
-  const E=sg(/^kepala daerah operasi/i);o.evj=g('evj','Executive Vice President');o.evp=g('evp',E.nama||'');o.evpn=g('evpn',j.evp?'':E.nipp||'');
+  const E=rbEvp();o.evj=g('evj','Executive Vice President');o.evp=g('evp',E.nama||'');o.evpn=g('evpn',j.evp?'':E.nipp||'');
   o.lok=g('lok',o.nama.replace(/^(pekerjaan\s+)?(relokasi|renovasi|pembangunan|perbaikan|penataan|rehabilitasi)\s+/i,''));o.um=g('um','30');o.gb=j.gb||'';o.gx=j.gx||'';
   /* Sinkronisasi: nomor dan tanggal di r (skrn, skrt, skbn, skt) supaya sama dengan Timeline, sisanya di r.cj. Manager PBJ dari SGL, hasil pembahasan (SKH) teks tetap. */
   const Q=sg(/^manager pengadaan/i),hr=parseInt(r.kmppl)||0,um=parseFloat(String(o.um).replace(',','.'))||0,lq=k=>{const x=MON.filter(x=>x!==r&&angOf(x)==='CAPEX'&&x.cj&&capHas(x.cj[k])).pop();return x?x.cj[k]:''};/* tembusan mengikuti pekerjaan CAPEX lain */
@@ -5813,7 +5815,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   else if(a==='it'){const t=row.querySelector('textarea'),x=t.selectionStart,y=t.selectionEnd;if(y>x){const m=t.value.slice(x,y),n=/^\*.*\*$/.test(m)?m.slice(1,-1):'*'+m.trim()+'*';t.setRangeText(n,x,y,'select')}t.focus()}
   cdPtSave(k)});
 /* Penanda tangan dipilih dari daftar pejabat di Data input. n = kunci nama di r.cj, n+'n' = NIPP. */
-const CDS={evp:/^kepala daerah operasi/i,mgr:/^manager bangunan$/i,dep:/^deputy/i};
+const CDS={evp:/^((plt|plh|pymt)\.?\s*)?(kepala daerah operasi|executive vice|evp\b)/i,mgr:/^manager bangunan$/i,dep:/^deputy/i};
 const cdNip=x=>x?'NIPP '+x:'NIPP belum diisi';
 function cdPick(r,n,l){const j=r.cj||{},nm=String(j[n]||'').trim(),L=SGL.filter(x=>String(x.nama||'').trim()),d=SGL.find(x=>CDS[n].test(String(x.role||'').trim()))||{},
    seen=new Set([d.nama]),A=L.filter(x=>!seen.has(x.nama)&&seen.add(x.nama)),def=!nm&&!j[n+'n']||nm&&nm===d.nama&&(j[n+'n']||'')===(d.nipp||''),hit=!def&&A.find(x=>x.nama===nm&&(j[n+'n']||'')===(x.nipp||'')),man=!def&&!hit,
