@@ -938,6 +938,7 @@ body .tabs .tab.on{background:#fff;color:#14284B;box-shadow:0 6px 16px -8px rgba
 .vdot{font-size:11px;color:#E8751A}.vdot.ok{color:#1F8A70;font-weight:800}
 @media(max-width:900px){.hsk{grid-template-columns:1fr 1fr}.hsm{grid-column:1/-1}}
 .ahg1{border:1px solid var(--line);border-left:6px solid var(--gc);border-radius:12px;background:#fff;margin:0 0 8px;overflow:hidden}
+.ahslist>*,#ahslist>*{flex-shrink:0}
 .ahg1>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 12px;font-size:13px;background:linear-gradient(90deg,color-mix(in srgb,var(--gc) 10%,#fff),#fff)}
 .ahg1>summary::-webkit-details-marker,.ahg2>summary::-webkit-details-marker{display:none}
 .ahg1>summary i{flex:none;width:28px;height:28px;border-radius:9px;background:var(--gc);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center}
@@ -4264,7 +4265,8 @@ const rbItems=r=>r.rabItems||(r.rabItems=[]);
 const dhP=ci=>rbN((DHS[COMP[ci].key]||{}).h);
 const dhOk=i=>dhP(i)>0||!!pcOf(i);
 const pcBadge=i=>{const r=pcOf(i);return `<span class="chip ok" title="Dihitung otomatis di tiap analisa dari total ${r.b==='a'?'peralatan':'bahan'} analisa itu">otomatis · ${r.t==='n'?String(r.p).replace('.',',')+'%':'% sesuai koef.'} dari ${r.b==='a'?'alat':'bahan'}</span>`};
-const PCRE=/(\d+(?:[.,]\d+)?)\s*%\s*(?:dari\s*)?(bahan|peralatan)/i;
+/* persen dari bahan/rangka/material/peralatan, mis. "Assesoris 100%xrangka", "10% dari bahan" */
+const PCRE=/(\d+(?:[.,]\d+)?)\s*%\s*(?:x|×|\*|dari)?\s*(bahan|peralatan|rangka|material)/i;
 function pcOf(ci){const c=COMP[ci];if(c._pc!==undefined)return c._pc;const m=PCRE.exec(c.n);let r=null;if(m)r={p:parseFloat(m[1].replace(',','.')),b:/peralatan/i.test(m[2])?'a':'b',t:'n'};else if(String(c.s).trim()==='%'&&/perlengkapan|alat\s*bantu|peralatan|aksesoris/i.test(c.n))r={b:'b',t:'u'};return c._pc=r}
 const SWE=(sw,c)=>sw&&sw[c]!=null?sw[c]:c,swk=x=>x&&x.sw&&Object.keys(x.sw).length?JSON.stringify(x.sw):'';
 const ahsBase=(x,w,sw)=>{let s=0;(w==='a'?x.a:x.b).forEach(([c,k])=>{if(!pcOf(c))s+=k*dhP(SWE(sw,c))});return s};
