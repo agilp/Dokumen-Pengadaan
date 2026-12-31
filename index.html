@@ -4177,6 +4177,9 @@ let PTA=(()=>{try{const v=JSON.parse(localStorage.getItem('petaAset4'));if(Array
 PTA.forEach(a=>{if(!a.foto&&a.jenis==='Stasiun'&&PT_FOTO[a.lok])a.foto=PT_FOTO[a.lok]});
 let ptMode=(()=>{try{return localStorage.getItem('ptMode')||'anim'}catch(_){return 'anim'}})();let ptFo=false,ptF={jenis:'',kondisi:'',kab:'',q:''},ptMap=null,ptLayer=null,ptAdd=false,ptSel=null;
 const ptSave=()=>{try{localStorage.setItem('petaAset4',JSON.stringify(PTA))}catch(_){}};
+/* Peta aset ikut disimpan ke database (store/aset) supaya sama di semua perangkat; foto bawaan stasiun tidak ikut disimpan */
+const ptAsStr=()=>JSON.stringify(PTA.map(a=>a.foto&&a.foto===PT_FOTO[a.lok]?{...a,foto:''}:a));
+function ptApply(str){try{const v=JSON.parse(str);if(!Array.isArray(v)||!v.length)return;v.forEach(a=>{if(!a.foto&&a.jenis==='Stasiun'&&PT_FOTO[a.lok])a.foto=PT_FOTO[a.lok]});PTA=v;ptSave()}catch(_){}}
 const ptList=()=>PTA.filter(a=>(!ptF.jenis||a.jenis===ptF.jenis)&&(!ptF.kondisi||a.kondisi===ptF.kondisi)&&(!ptF.kab||a.kab===ptF.kab)&&(!ptF.q||(a.nama+' '+a.lok).toLowerCase().includes(ptF.q.toLowerCase())));
 V.peta=()=>{const L=ptList(),cnt=k=>PTA.filter(a=>a.kondisi===k).length;
   return `<div class="head"><span class="tag">Peta aset</span><h1>Peta aset Daop 2 Bandung</h1><p>Data simulasi untuk mencoba pemetaan. Saat ini hanya stasiun yang ditampilkan, dengan koordinat perkiraan. Aset lain bisa ditambahkan nanti.</p></div>
@@ -4932,6 +4935,7 @@ async function tick(){if(!SAVE.ready||SAVE.busy)return;SAVE.busy=true;try{
     if(st!==SAVE.last){SAVE.ver=await putBlob('data',st);SAVE.last=st}}
   {const gs=JSON.stringify(GDG);if(SAVE.gdg!==undefined&&gs!==SAVE.gdg){setSt('Menyimpan…');await putBlob('gudang',gs);SAVE.gdg=gs}}
   {const as=JSON.stringify(ANGT);if(SAVE.ang!==undefined&&as!==SAVE.ang){setSt('Menyimpan…');await putBlob('anggaran',as);SAVE.ang=as}}
+  {const ps=ptAsStr();if(SAVE.aset!==undefined&&ps!==SAVE.aset){setSt('Menyimpan…');await putBlob('aset',ps);SAVE.aset=ps}}
   for(const k in IMG){const v=IMG[k].get();if(v!==SAVE.img[k]){if(v.length>3e6){setSt('Gambar terlalu besar');SAVE.img[k]=v;continue}await putBlob('img_'+k,v);SAVE.img[k]=v}}
   setSt('Tersimpan')}catch(e){setSt('Gagal menyimpan')}finally{SAVE.busy=false}}
 function applyRemote(){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){setTimeout(applyRemote,2500);return}
@@ -5026,12 +5030,14 @@ async function boot(){
     if(str){applyState(str);SAVE.last=str}
     {const gs=await getBlob('gudang');if(gs===undefined){SAVE.gdg=undefined}else{if(gs)gdgApply(gs);SAVE.gdg=gs||JSON.stringify(GDG)}}
     {const as=await getBlob('anggaran');if(as===undefined){SAVE.ang=undefined}else{if(as)angApply(as);SAVE.ang=as||JSON.stringify(ANGT)}}
+    {const ps=await getBlob('aset');if(ps===undefined){SAVE.aset=undefined}else{if(ps)ptApply(ps);SAVE.aset=ps||''}}
     for(const k in IMG){const v=await getBlob('img_'+k);if(v!==null&&v!==undefined){IMG[k].set(v);SAVE.img[k]=v}else SAVE.img[k]=IMG[k].get()}
     if(!FB)adRef.onSnapshot(async sn=>{const dd=sn.data()||{slots:[]};SAVE.slots=dd.slots||[];await resolveNames(user);showWho();
       if(SAVE.uid&&!SAVE.owner&&SAVE.slots.indexOf(SAVE.uid)<0){SAVE.ready=false;pgate('<h2>Akses dilepas</h2><p>Slot admin Anda dilepas oleh pemilik. Muat ulang halaman untuk mendaftar kembali jika slot masih ada.</p>')}
       else if((location.hash||'').replace('#','')==='admin')render(true)},()=>{});
     watch('data',(str,at)=>{JSON.parse(str);SAVE.pending.push(()=>dataMasuk(str,at));applyRemote()});
     watch('anggaran',str=>{SAVE.pending.push(()=>{angApply(str);SAVE.ang=str});applyRemote()});
+    watch('aset',str=>{SAVE.pending.push(()=>{ptApply(str);SAVE.aset=str});applyRemote()});
     watch('gudang',str=>{SAVE.pending.push(()=>{gdgApply(str);SAVE.gdg=str});applyRemote()});
     for(const k in IMG)watch('img_'+k,v=>{SAVE.pending.push(()=>{IMG[k].set(v);SAVE.img[k]=v});applyRemote()});
     return 'ok'})();
