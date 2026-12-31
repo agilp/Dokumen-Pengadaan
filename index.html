@@ -4882,25 +4882,51 @@ document.addEventListener('submit',e=>{
   ensureDt(p);push(r);P.push(p);cur=p.id;prefill=null;location.hash='timeline';
 });
 /* ===== Penyimpanan database dan login 2 admin ===== */
-const SAVE={db:null,uid:null,owner:false,slots:[],names:{},ready:false,last:'',img:{},busy:false,tab:Math.random().toString(36).slice(2,9),pending:null};
+const SAVE={db:null,uid:null,owner:false,slots:[],names:{},ready:false,last:'',img:{},busy:false,tab:Math.random().toString(36).slice(2,9),pending:[],ver:undefined};
 const pgate=h=>{let o=document.getElementById('gate');if(!o){o=document.createElement('div');o.id='gate';document.body.appendChild(o)}o.innerHTML=h?`<div class="gc">${h}</div>`:'';o.style.display=h?'flex':'none'};
 const setSt=t=>{const e=document.getElementById('savest');if(e)e.textContent=t};
 const snapState=()=>JSON.stringify({P:P.map(p=>({...p,mon:MON.indexOf(p.mon)})),MON,MIT,SGL,nextId,cur,DHS,BUD,CAHS,POSA});
 function applyState(str){const o=JSON.parse(str);MON=o.MON;MIT=o.MIT;P.length=0;o.P.forEach(p=>{p.mon=p.mon>=0?MON[p.mon]:undefined;P.push(p)});SGL.length=0;o.SGL.forEach(x=>SGL.push(x));nextId=o.nextId;cur=o.cur;DHS=o.DHS||{};CAHS=Array.isArray(o.CAHS)?o.CAHS:[];if(o.POSA&&Array.isArray(o.POSA.pos)&&Array.isArray(o.POSA.sub))POSA=o.POSA;if(AHSD)cahsBuild();if(Array.isArray(o.BUD)&&o.BUD.length){BUD=o.BUD;BUD.forEach((r,i)=>{const sp=bdSplit(r.ci);if(sp&&!r.fc){r.fc=sp.fc;r.ci=sp.ci}if(!r.fc&&!r.ci&&BUDCI[i]){const d=bdSplit(BUDCI[i]);r.fc=d.fc;r.ci=d.ci}})}syncSign()}
 const IMG={top:{get:()=>KOP.top||'',set:v=>{KOP.top=v}},bot:{get:()=>KOP.bot===FOOTDEF?'':KOP.bot||'',set:v=>{KOP.bot=v||FOOTDEF}},logo:{get:()=>{const i=document.getElementById('logoimg');return i&&!i.hidden&&i.src.startsWith('data:')?i.src:''},set:v=>{if(v)setLogo(v)}}};
 const CH=80000;
-async function putBlob(name,str){const n=Math.max(1,Math.ceil(str.length/CH));for(let i=0;i<n;i++)await SAVE.db.doc('store/'+name+'_'+i).set({s:str.slice(i*CH,(i+1)*CH)});await SAVE.db.doc('store/'+name).set({n,by:SAVE.tab,at:Date.now()})}
+async function putBlob(name,str){const n=Math.max(1,Math.ceil(str.length/CH));for(let i=0;i<n;i++)await SAVE.db.doc('store/'+name+'_'+i).set({s:str.slice(i*CH,(i+1)*CH)});const at=Date.now();await SAVE.db.doc('store/'+name).set({n,by:SAVE.tab,at});return at}
 async function getBlob(name){const m=await SAVE.db.doc('store/'+name).get();if(!m.exists)return null;const n=m.data().n;let o='';for(let i=0;i<n;i++){const d=await SAVE.db.doc('store/'+name+'_'+i).get();if(!d.exists)return undefined;o+=d.data().s}return o}
 async function tick(){if(!SAVE.ready||SAVE.busy)return;SAVE.busy=true;try{
-  const st=snapState();if(st!==SAVE.last){setSt('Menyimpan…');await putBlob('data',st);SAVE.last=st}
+  let st=snapState();if(st!==SAVE.last){setSt('Menyimpan…');
+    /* data di database lebih baru dari yang dipegang tab ini: gabungkan dulu, jangan menimpa */
+    const m=await SAVE.db.doc('store/data').get(),md=m.exists?m.data():null;
+    if(md&&md.at!==SAVE.ver){const str=await getBlob('data');if(!str)throw new Error('data sedang ditulis');dataMasuk(str,md.at);applyRemote();st=snapState()}
+    if(st!==SAVE.last){SAVE.ver=await putBlob('data',st);SAVE.last=st}}
   {const gs=JSON.stringify(GDG);if(SAVE.gdg!==undefined&&gs!==SAVE.gdg){setSt('Menyimpan…');await putBlob('gudang',gs);SAVE.gdg=gs}}
   {const as=JSON.stringify(ANGT);if(SAVE.ang!==undefined&&as!==SAVE.ang){setSt('Menyimpan…');await putBlob('anggaran',as);SAVE.ang=as}}
   for(const k in IMG){const v=IMG[k].get();if(v!==SAVE.img[k]){if(v.length>3e6){setSt('Gambar terlalu besar');SAVE.img[k]=v;continue}await putBlob('img_'+k,v);SAVE.img[k]=v}}
   setSt('Tersimpan')}catch(e){setSt('Gagal menyimpan')}finally{SAVE.busy=false}}
 function applyRemote(){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){setTimeout(applyRemote,2500);return}
-  const f=SAVE.pending;SAVE.pending=null;if(f)f();render(true)}
+  const q=SAVE.pending;SAVE.pending=[];q.forEach(f=>f());render(true)}
+/* Gabung tiga arah: b = versi terakhir yang sama-sama dipegang, l = tab ini, r = database. Bagian yang hanya berubah di satu sisi diambil dari sisi itu; bentrok = tab ini. */
+const g3Eq=(a,b)=>a===b||JSON.stringify(a)===JSON.stringify(b),g3Ob=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const g3Key=x=>g3Ob(x)?String(x.id??x.pekerjaan??x.nama??x.u??x.uraian??JSON.stringify(x)):JSON.stringify(x);
+/* indeks b yang sudah dihapus di s; null kalau urutannya tidak bisa dicocokkan */
+function g3Del(b,s){const d=[];let j=0;b.forEach((x,i)=>{if(j<s.length&&(b.length-i===s.length-j||g3Eq(x,s[j])||g3Key(x)===g3Key(s[j])))j++;else d.push(i)});return j===s.length?d:null}
+function gab3(b,l,r){if(g3Eq(l,r)||g3Eq(r,b))return l;if(g3Eq(l,b))return r;
+  if(g3Ob(l)&&g3Ob(r)){const B=g3Ob(b)?b:{},o={};[...new Set([...Object.keys(r),...Object.keys(l)])].forEach(k=>{const v=gab3(B[k],l[k],r[k]);if(v!==undefined)o[k]=v});return o}
+  if(Array.isArray(l)&&Array.isArray(r)&&Array.isArray(b)){
+    const dl=l.length<b.length?g3Del(b,l):[],dr=r.length<b.length?g3Del(b,r):[];if(!dl||!dr)return l;
+    const o=[];let il=0,ir=0;b.forEach((x,i)=>{const L=!dl.includes(i),R=!dr.includes(i),vl=L?l[il++]:0,vr=R?r[ir++]:0;if(L&&R)o.push(gab3(x,vl,vr));else if(L&&!g3Eq(vl,x))o.push(vl);else if(R&&!g3Eq(vr,x))o.push(vr)});
+    const xr=r.slice(ir),xl=l.slice(il).filter(x=>!xr.some(y=>g3Eq(x,y)));return [...o,...xr,...xl]}
+  return l}
+function gabState(bs,ls,rs){ahsInit();const [b,l,r]=[bs,ls,rs].map(x=>JSON.parse(x));
+  /* analisa baru di kedua sisi: nomor analisa milik tab ini bergeser ke belakang */
+  const nb=(b.CAHS||[]).length,nr=(r.CAHS||[]).length;if(nr>nb&&(l.CAHS||[]).length>nb)l.MON.forEach(m=>(m.rabItems||[]).forEach(x=>{if(x.ahs>=AHSBASE+nb)x.ahs+=nr-nb}));
+  /* hubungan paket ke baris Monitoring ikut barisnya, bukan nomor urutnya */
+  [b,l,r].forEach(o=>o.P.forEach(p=>{const m=o.MON[p.mon];delete p.mon;if(m)m._pk=[...(m._pk||[]),p.id]}));
+  const o=gab3(b,l,r);o.P.forEach(p=>{p.mon=o.MON.findIndex(m=>(m._pk||[]).includes(p.id))});o.MON.forEach(m=>{delete m._pk});
+  o.nextId=Math.max(l.nextId||0,r.nextId||0,...o.P.map(p=>p.id+1));o.cur=l.cur;return JSON.stringify(o)}
+function dataMasuk(str,at){if(at!==undefined&&at===SAVE.ver)return;const c=cur,st=snapState(),kotor=SAVE.last&&st!==SAVE.last;
+  applyState(kotor?gabState(SAVE.last,st,str):str);/* paket yang sedang dibuka di sini tidak ikut pindah saat perangkat lain menyimpan */if(P.some(p=>p.id===c))cur=c;
+  SAVE.last=kotor?str:snapState();SAVE.ver=at}
 function watch(name,onStr){let first=true;SAVE.db.doc('store/'+name).onSnapshot(async sn=>{if(first){first=false;return}if(!sn.exists)return;const d=sn.data();if(d.by===SAVE.tab)return;
-  try{const str=await getBlob(name);if(!str&&str!=='')return;onStr(str)}catch(_){}},()=>{})}
+  try{const str=await getBlob(name);if(!str&&str!=='')return;onStr(str,d.at)}catch(_){}},()=>{})}
 const roleName=i=>i===0?'Admin 1 (input)':i===1?'Admin 2 (verifikasi)':'Pemilik';
 async function resolveNames(user){try{const ps=await user.profiles(SAVE.slots.filter(Boolean));for(const id in ps)SAVE.names[id]=ps[id].name||''}catch(_){}}
 function showWho(){const i=SAVE.slots.indexOf(SAVE.uid),e=document.getElementById('who');if(e)e.textContent=(SAVE.me&&SAVE.me.name?SAVE.me.name+' · ':'')+roleName(i>=0?i:(SAVE.owner?-1:-2))}
@@ -4963,7 +4989,7 @@ async function boot(){
       if(SAVE.slots.indexOf(me.id)<0){if(SAVE.slots.length>=2)return 'full';SAVE.slots.push(me.id);await adRef.set({slots:SAVE.slots})}
     }
     await resolveNames(user);
-    const str=await getBlob('data');
+    const vm=await db.doc('store/data').get(),str=await getBlob('data');SAVE.ver=vm.exists?vm.data().at:undefined;
     if(str){applyState(str);SAVE.last=str}
     {const gs=await getBlob('gudang');if(gs===undefined){SAVE.gdg=undefined}else{if(gs)gdgApply(gs);SAVE.gdg=gs||JSON.stringify(GDG)}}
     {const as=await getBlob('anggaran');if(as===undefined){SAVE.ang=undefined}else{if(as)angApply(as);SAVE.ang=as||JSON.stringify(ANGT)}}
@@ -4971,10 +4997,10 @@ async function boot(){
     if(!FB)adRef.onSnapshot(async sn=>{const dd=sn.data()||{slots:[]};SAVE.slots=dd.slots||[];await resolveNames(user);showWho();
       if(SAVE.uid&&!SAVE.owner&&SAVE.slots.indexOf(SAVE.uid)<0){SAVE.ready=false;pgate('<h2>Akses dilepas</h2><p>Slot admin Anda dilepas oleh pemilik. Muat ulang halaman untuk mendaftar kembali jika slot masih ada.</p>')}
       else if((location.hash||'').replace('#','')==='admin')render(true)},()=>{});
-    watch('data',str=>{SAVE.pending=()=>{/* paket yang sedang dibuka di sini tidak ikut pindah saat perangkat lain menyimpan */const c=cur;applyState(str);if(P.some(p=>p.id===c))cur=c;SAVE.last=snapState()};applyRemote()});
-    watch('anggaran',str=>{SAVE.pending=()=>{angApply(str);SAVE.ang=str};applyRemote()});
-    watch('gudang',str=>{SAVE.pending=()=>{gdgApply(str);SAVE.gdg=str};applyRemote()});
-    for(const k in IMG)watch('img_'+k,v=>{SAVE.pending=()=>{IMG[k].set(v);SAVE.img[k]=v};applyRemote()});
+    watch('data',(str,at)=>{JSON.parse(str);SAVE.pending.push(()=>dataMasuk(str,at));applyRemote()});
+    watch('anggaran',str=>{SAVE.pending.push(()=>{angApply(str);SAVE.ang=str});applyRemote()});
+    watch('gudang',str=>{SAVE.pending.push(()=>{gdgApply(str);SAVE.gdg=str});applyRemote()});
+    for(const k in IMG)watch('img_'+k,v=>{SAVE.pending.push(()=>{IMG[k].set(v);SAVE.img[k]=v});applyRemote()});
     return 'ok'})();
   let r;try{r=await Promise.race([run,tmo])}catch(e){r='error'}
   const msg={noid:'Anda belum masuk. Masuk ke claude.ai lalu buka kembali halaman ini.',full:'Dua admin sudah terdaftar. Minta pemilik halaman melepas satu slot.',busy:'Pendaftaran sedang diproses orang lain. Muat ulang halaman.'};
